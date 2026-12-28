@@ -1,9 +1,9 @@
 'use strict';
 /* The canvas: reactive garden, obstacles, bosses and camera work. */
 const cv=$('#c'),g=cv.getContext('2d');
-let VW=960,VH=540,sc=1,dpr=1;
-function size(){dpr=Math.min(2,devicePixelRatio||1);const w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;sc=Math.min(h/540,w/640);VW=w/sc;VH=h/sc;sc*=dpr}
-addEventListener('resize',size);size();
+let VW=960,VH=540,sc=1,dpr=1,maxDpr=2;
+function size(){dpr=Math.min(maxDpr,devicePixelRatio||1);const w=innerWidth,h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;sc=Math.min(h/540,w/640);VW=w/sc;VH=h/sc;sc*=dpr}
+addEventListener('resize',size);addEventListener('orientationchange',()=>setTimeout(size,250));size();
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)},ease=u=>1-(1-u)**3;
 let props=[]; /* what is on screen right now, so a tap can find it */
 const back=u=>u<=0?0:u>=1?1:1+2.2*(u-1)**3+1.2*(u-1)**2;
@@ -143,6 +143,6 @@ function render(dt){
 }
 /* tapping the scenery: it wobbles, wakes up and gives a berry the first time */
 function poke(ex,ey){const k=dpr/sc,x=ex*k,y=ey*k;
- if(mode==='title'&&Math.abs(x-VW*(VW<700?.5:.7))<90&&y>VH*.35){tapped.hero=clock;Snd.babble(S.hero.a,5);return true}
+ if(mode==='title'&&Math.abs(x-VW*(VW<700?.5:.7))<90&&y>VH*.35){tapped.hero=clock;Snd.kid(pick([...CHEERS.jump,...(like()?like().cheer:[])]),1);return true}
  for(const q of props)if(Math.abs(x-q.x)<q.r&&y>q.top-60&&y<q.top+90){const first=!tapped[q.i];tapped[q.i]=clock;Snd.fx('berry',(q.i%6+6)%6);if(first&&mode==='run'){cogs++;puff(p.x+(x-Math.min(VW*.27,250)),y-(VH*(VH>760?.6:.7)-camY),12,'#ffcf3f',220,'star')}return true}
  return false}

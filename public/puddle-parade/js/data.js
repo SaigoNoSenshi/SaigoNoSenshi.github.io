@@ -174,3 +174,10 @@ const LIKES=[
  {name:'Bugs',thing:'ladybird',things:'ladybirds',pic:'🐞',cheer:['Bug power!','Buzz buzz!'],moss:'My best friend is a ladybird. She is terrible at hide and seek.',gift:['e',1]},
  {name:'Art',thing:'paintbrush',things:'paintbrushes',pic:'🖌️',cheer:['A masterpiece!','So colourful!'],moss:'I painted my whole shell once. It rained.',gift:['p',2]}];
 const FEEL=[['Happy','Hooray! Happy boots make the biggest splashes.'],['Sleepy','Me too. Let us take it nice and slow.'],['Silly','Wibble wobble! Silly is my favourite.'],['A bit grumpy','That is okay. Everyone has grumpy days. Shall we stomp in a puddle?']];
+/* ---- recorded voice. Text is turned into clip keys the same way here and in tools/lines.js ---- */
+/* spoken lines leave the child's name out, so one recording fits every player */
+const spoken=s=>{s=s.replace(/^\{n\}, /,'').replace(/,? ?\{n\}/g,'').trim();return s[0].toUpperCase()+s.slice(1)};
+const mathBits=s=>s.replace(' and find','|and find').split(/\||(?<=[.?!]) (?=[A-Z0-9])/).filter(Boolean);
+const clipKey=(who,s)=>{let h=5381;for(const c of who+'|'+s)h=(h*33^c.charCodeAt(0))>>>0;return h.toString(36)};
+const FEELQ='Welcome back, {n}! How do you feel today?',SAY={again:'Good try! Have another look.',yes:['Yes!','You got it!','That is right!','Clever you!'],or:'or',age:'Hello! How old are you?',bells:'Catch the golden bells, {n}! Five rings will wake up the good mood.',open:i=>'The way to '+DIST[i].name+' is open!',keep:'I will remember that.',never:'Snails never forget. We are too slow.',gift:'I have a present for you!'};
+const CHATQ={name:'Hello! I am Moss the snail. What shall I call you?',age:'Lovely to meet you, {n}! How old are you?',animal:'Which animal would you like to be?',colour:'What is your favourite colour?',love:'What do you love most?',learn:'What would you like to get really good at?',play:'How shall we play?'};

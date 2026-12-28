@@ -1,10 +1,29 @@
 'use strict';
-/* All sound is synthesised here: music, effects, creature voices and the reading voice. */
+/* Real recordings: marimba, glockenspiel, chimes, harp, claps, water, birdsong, and a warm recorded reading voice.
+   Sounds live in a few MP3 packs. js/packs.js says where each clip starts; packs load only when needed. */
 const Snd=(()=>{
- let ac,mus,fx,wet,next=0,beat=0,scene=0,duck=1,playing=false,noise;
- const hz=n=>440*2**((n-69)/12),MAJ=[0,2,4,5,7,9,11],deg=(root,d)=>root+MAJ[((d%7)+7)%7]+12*Math.floor(d/7);
- /* one 32-step tune per place, in scale degrees; '.' rests. A second phrase answers the first. */
- const T=s=>s.split(' ').map(x=>x==='.'?null:+x);
+ let ac,mus,fx,vox,amb,bed=null,bedI=-1,next=0,beat=0,scene=5,duck=1,playing=false,talk=0,kidT=0,now=[],speaking=false;
+ const raw={},buf={},wait={};
+ const grab=n=>raw[n]||(raw[n]=fetch('audio/'+n+'.mp3?v=3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete raw[n];throw e}));
+ const decode=ab=>new Promise((ok,no)=>{const p=ac.decodeAudioData(ab,ok,no);p&&p.catch&&p.catch(no)});
+ const clip=(pack,k)=>{const id=pack+'/'+k;if(buf[id])return Promise.resolve(buf[id]);if(wait[id])return wait[id];const at=PACKS[pack]&&PACKS[pack][k];if(!at||!ac)return Promise.reject();return wait[id]=grab(pack).then(ab=>decode(ab.slice(at[0],at[0]+at[1]))).then(b=>{delete wait[id];if(pack[0]!=='v'||Object.keys(buf).length<400)buf[id]=b;return b},e=>{delete wait[id];throw e})};
+ const home=k=>{for(const p in PACKS)if(p[0]==='v'&&PACKS[p][k])return p;return null};
+ /* phones only allow sound after a touch, and iPhones suspend it after calls or locking: every touch wakes it again */
+ function on(){
+  if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+   const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;c.connect(ac.destination);[mus,fx,vox,amb]=[0,0,0,0].map(()=>{const g=ac.createGain();g.gain.value=0;g.connect(c);return g});
+   const s=ac.createBufferSource();s.buffer=ac.createBuffer(1,1,22050);s.connect(ac.destination);s.start(0);
+   for(const k in PACKS.fx)clip('fx',k).catch(()=>{});vol();if(playing)ambience()}
+  if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{})}
+ for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,on,{capture:true,passive:true});
+ function vol(){if(!ac)return;const t=ac.currentTime,q=(n,v,s)=>n.gain.setTargetAtTime(S.mute?0:v,t,s),d=duck*(speaking?.45:1);q(mus,S.music?.5*d:0,.15);q(fx,.8,.02);q(vox,1.25,.02);q(amb,.55*d,.3)}
+ function play(b,bus,v=1,rate=1,t=0){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(bus);s.start(t||ac.currentTime);return s}
+ const shot=(k,bus,v,r,t)=>{const b=buf['fx/'+k];if(b)play(b,bus,v,r,t)};
+ function ambience(){if(!ac||bedI===scene)return;bedI=scene;if(bed){const o=bed;bed=null;o.g.gain.setTargetAtTime(0,ac.currentTime,.4);setTimeout(()=>{try{o.s.stop()}catch(e){}},2000)}const i=scene<5?scene:0;
+  grab('amb'+i).then(ab=>decode(ab.slice(0))).then(b=>{if(bedI!==scene||bed)return;const g=ac.createGain(),s=ac.createBufferSource();g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.8);s.buffer=b;s.loop=true;s.loopStart=.2;s.loopEnd=Math.min(16.2,b.duration-.02);s.connect(g).connect(amb);s.start();bed={s,g}}).catch(()=>{})}
+ /* ---- music: one tune per place in scale degrees, '.' rests, played on sampled instruments ---- */
+ const MAJ=[0,2,4,5,7,9,11],deg=(root,d)=>root+MAJ[((d%7)+7)%7]+12*Math.floor(d/7),T=s=>s.split(' ').map(x=>x==='.'?null:+x);
  const TUNES=[
   {bpm:112,ch:[0,3,4,0],a:T('4 . 2 4 . 5 4 . 2 . 0 2 . 1 . . 1 . 3 1 . 4 3 . 2 1 . -1 0 . . .'),b:T('7 . 6 5 . 4 . 2 3 . 5 3 4 . . . 5 4 . 3 2 . 1 . 0 2 . 4 7 . . .')},
   {bpm:100,ch:[0,5,3,4],a:T('0 . 4 . 3 2 . 4 5 . 4 . 2 . . . 3 . 5 . 4 3 . 1 2 . -1 . 0 . . .'),b:T('5 5 . 7 . 5 4 . 5 . . 3 . 2 . . 3 3 . 5 . 3 2 . 1 . 2 . 0 . . .')},
@@ -12,36 +31,29 @@ const Snd=(()=>{
   {bpm:116,ch:[0,4,5,3],a:T('7 . 7 . 4 5 7 . 8 . 6 . 4 . . . 9 . 7 . 5 . 7 . 5 4 3 . 5 . . .'),b:T('2 4 7 . 9 7 . 4 6 . 4 6 8 . . . 7 5 . 9 . 7 5 . 3 . 4 5 7 . . .')},
   {bpm:122,ch:[3,4,0,5],a:T('5 . 3 5 7 . 9 . 8 . 6 4 6 . . . 7 . 9 7 4 . 2 . 5 . 4 2 0 . . .'),b:T('3 . 7 . 5 . 9 7 6 . 8 . 11 . . . 9 . 7 4 7 . . 4 5 7 . 9 7 . . .')},
   {bpm:92,ch:[0,3,5,4],a:T('4 . . 2 0 . . . 5 . . 3 . . 1 . 7 . . 5 4 . . . 4 . 3 . 1 . . .'),b:T('2 . 4 . 7 . . . 5 . 3 . 5 . . . 4 . 2 . 0 . 2 . 1 . 3 . 0 . . .')}];
- function on(){if(ac){ac.resume();return}try{
-  ac=new(window.AudioContext||window.webkitAudioContext)();mus=ac.createGain();fx=ac.createGain();wet=ac.createDelay(1);const fb=ac.createGain(),wg=ac.createGain(),cmp=ac.createDynamicsCompressor();
-  wet.delayTime.value=.26;fb.gain.value=.28;wg.gain.value=.22;mus.connect(cmp);fx.connect(cmp);mus.connect(wet);wet.connect(fb).connect(wet);wet.connect(wg).connect(cmp);cmp.connect(ac.destination);
-  noise=ac.createBuffer(1,ac.sampleRate*.5,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;next=ac.currentTime+.1;vol()}catch(e){ac=null}}
- function vol(){if(!ac)return;const t=ac.currentTime;mus.gain.setTargetAtTime(S.mute||!S.music?0:.42*duck,t,.12);fx.gain.setTargetAtTime(S.mute?0:.75,t,.02)}
- function tone(f,t,d,type,v,to,bus){const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(v,t+.008);a.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(a).connect(bus||fx);o.start(t);o.stop(t+d+.03)}
- function hiss(t,d,v,freq,q=1,bus){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=noise;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(f).connect(a).connect(bus||fx);s.start(t,Math.random()*.2,d+.02)}
- const marimba=(n,t,v,d=.42)=>{tone(hz(n),t,d,'sine',v,0,mus);tone(hz(n)*4,t,.09,'sine',v*.35,0,mus);tone(hz(n)*2,t,d*.5,'triangle',v*.18,0,mus)};
- function pump(){if(!ac||!playing||ac.state!=='running')return;if(next<ac.currentTime-.4)next=ac.currentTime+.05;const M=TUNES[scene],root=scene<5?DIST[scene].root:60,s=60/M.bpm/2;
-  while(next<ac.currentTime+.2){const i=beat%32,bar=beat>>5,part=bar%4,c=M.ch[i>>3],t=next+(i%2?s*.12:0);
-   const m=(part===2?M.b:M.a)[i];if(m!=null&&!(part===3&&i>15&&i%2))marimba(deg(root+12,m),t,.2);
-   if(part&&i%4===2&&m==null)marimba(deg(root+12,c+2),t,.07,.3);
-   if(i%8===0||i%8===5)tone(hz(deg(root-12,c)),t,.42,'triangle',.24,0,mus);
-   if(i%4===2)for(const k of[0,2,4])tone(hz(deg(root,c+k)),t,.2,'triangle',.045,0,mus);
-   if(scene!==2){if(i%8===0)tone(120,t,.13,'sine',.26,48,mus);if(i%8===4)hiss(t,.09,.14,1900,.8,mus);if(i%2)hiss(t,.03,.05,7500,1,mus)}else if(i%8===4)hiss(t,.3,.03,5200,3,mus);
+ const KEYS={m:[48,55,60,67,72,79,84],g:[79,84,91],h:[60,67,74,82]},note=(i,n,t,v)=>{const k=KEYS[i].reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);shot(i+k,mus,v*(.9+Math.random()*.2),2**((n-k)/12),t+Math.random()*.008)};
+ function pump(){if(!ac||!playing||ac.state!=='running'||!S.music||S.mute)return;if(next<ac.currentTime-.4)next=ac.currentTime+.05;const M=TUNES[scene],root=scene<5?DIST[scene].root:60,s=60/M.bpm/2,calmly=scene===2||scene===5;
+  while(next<ac.currentTime+.25){const i=beat%32,part=(beat>>5)%4,c=M.ch[i>>3],t=next+(i%2?s*.14:0),m=(part===2?M.b:M.a)[i];
+   if(m!=null){note(calmly?'h':'m',deg(root+12,m),t,.55);if(part===2||(part===3&&i>15))note('g',deg(root+24,m),t,.2)}
+   else if(part&&i%4===2)note('m',deg(root+12,c+2),t,.2);
+   if(i%8===0||i%8===5)note('m',deg(root-12,c),t,.75);
+   if(i%4===2)[0,2,4].forEach((k,j)=>note('h',deg(root,c+k),t+j*.018,.2));
+   if(!calmly){if(i%8===0)shot('kick',mus,.5,1,t);if(i%8===4)shot('snare',mus,.34,1,t);shot(scene===3?'sleigh':'shake',mus,i%2?.24:.12,1,t);if(part===3&&i%8===6)shot('tamb',mus,.2,1,t)}else if(i%8===4)shot('shake',mus,.12,.9,t);
    beat++;next+=s}}
- const seq=(ns,gap,type,v,d=.25)=>{const t=ac.currentTime;ns.forEach((n,i)=>tone(hz(n),t+i*gap,d,type,v))};
- const FX={
-  tap(t){tone(620,t,.07,'sine',.2,880)},back(t){tone(700,t,.09,'sine',.16,420)},page(t){hiss(t,.16,.18,2600,.7)},
-  jump(t){tone(300,t,.2,'sine',.24,640);tone(600,t,.12,'triangle',.06,1200)},jump2(t){tone(430,t,.24,'sine',.24,980);hiss(t,.14,.1,3200)},
-  slide(t){hiss(t,.4,.26,1100,.6)},stomp(t){tone(520,t,.15,'sine',.2,140)},land(t){hiss(t,.1,.2,700,.8);tone(150,t,.08,'sine',.2,80)},slam(t){hiss(t,.3,.4,500,.6);tone(120,t,.22,'sine',.4,45)},
-  berry(t,k){const n=76+[0,2,4,7,9,12][Math.min(5,k)];tone(hz(n),t,.13,'sine',.2);tone(hz(n)*2,t+.03,.1,'sine',.08)},
-  key(){seq([72,76,79,84,88],.06,'triangle',.18)},gear(){seq([79,83,86,91,86,91],.08,'sine',.2,.4)},letter(){seq([74,81],.09,'triangle',.22,.3)},word(){seq([72,74,76,79,84,79,84,88],.09,'triangle',.2,.35)},
-  crate(t){hiss(t,.2,.4,900,.7);tone(210,t,.12,'triangle',.25,90)},hurt(t){tone(330,t,.16,'sine',.24,200);tone(240,t+.13,.2,'sine',.2,150)},fall(t){tone(820,t,.55,'sine',.2,220)},pad(t){tone(180,t,.4,'sine',.34,960);tone(360,t+.04,.36,'triangle',.1,1500)},
-  brolly(t){hiss(t,.18,.2,1400,.7)},right(){seq([76,79,84],.1,'triangle',.24,.4)},wrong(){seq([67,64],.14,'sine',.2,.3)},buy(){seq([79,84,83,88],.07,'triangle',.2)},nope(t){tone(220,t,.14,'triangle',.16,190)},
-  star(t,k){tone(hz(79+k*4),t,.5,'triangle',.24);tone(hz(91+k*4),t,.4,'sine',.1)},bloom(t){for(let i=0;i<9;i++)tone(hz(60+[0,4,7,12,16,19,24,28,31][i]),t+i*.07,1.1,'triangle',.13);hiss(t,.7,.12,4200)},win(){seq([72,72,72,76,79,76,79,84],.12,'triangle',.22,.4)},whoosh(t){hiss(t,.35,.2,900,.5)}};
- const PIT=[70,78,74,55,60,50,72,64,58,76,80];
- return{on,vol,pump,scene(i){if(scene!==i){scene=i;beat=0}playing=true},duck(v){duck=v;vol()},fx(n,k=0){if(!ac||S.mute||!FX[n])return;FX[n](ac.currentTime,k)},
-  /* little creature noises so talking always has a sound, even with reading switched off */
-  babble(who,n=4){if(!ac||S.mute)return;const t=ac.currentTime,b=who<0?48:PIT[who]||66;for(let i=0;i<n;i++){const f=hz(b+Math.random()*7);tone(f,t+i*.085,.08,'triangle',.13,f*(1+Math.random()*.35))}},
-  say(s){try{const y=window.speechSynthesis;if(!y)return;y.cancel();if(S.mute||!S.voice)return;const u=new SpeechSynthesisUtterance(s.replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/ - (?=\d)/g,' minus ').replace(/=/g,' equals ').replace(/_+/g,' blank '));u.lang='en';u.rate=.9;u.pitch=1.15;y.speak(u)}catch(e){}},
-  hush(){try{window.speechSynthesis?.cancel()}catch(e){}},sleep(v){if(ac)v?ac.suspend():ac.resume()}};
+ /* ---- effects ---- */
+ const V={step:.3,snow:.4,land:.5,slam:.8,berry:.55,tap:.6,back:.6,jump:.6,jump2:.6,slide:.55,whoosh:.5,stomp:.5,boss:1,win:.9,bloom:.8};
+ function sfx(n,k=0){if(!ac||S.mute)return;if(n==='berry')n+=Math.min(5,k);else if(n==='star')n+=Math.min(2,k);else if(n==='step')n=scene===3?'snow'+(Math.random()*3|0):'step'+(Math.random()*4|0);
+  shot(n,fx,V[n]||V[n.replace(/\d$/,'')]||.75,/^(berry|star|gear|key|letter|word|right|win|bloom)/.test(n)?1:.95+Math.random()*.1)}
+ /* ---- voices ---- */
+ function hush(){talk++;speaking=false;for(const s of now)try{s.stop()}catch(e){}now=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}vol()}
+ function device(s,done){try{const y=window.speechSynthesis;if(!y)return done();const u=new SpeechSynthesisUtterance(s),L=y.getVoices().filter(v=>/^en/i.test(v.lang)),best=L.find(v=>/natural|neural|premium|enhanced|siri/i.test(v.name))||L.find(v=>/google|samantha|karen|serena|moira/i.test(v.name));if(best)u.voice=best;u.lang=best?best.lang:'en';u.rate=.92;u.onend=u.onerror=done;y.speak(u)}catch(e){done()}}
+ /* say(who, 'text') or say(who, ['one','two']): plays in order, with a natural breath between */
+ function say(who,list){hush();if(!ac||S.mute||!S.voice)return;const id=talk,q=(Array.isArray(list)?list:[list]).filter(Boolean).map(spoken),get=s=>{const k=clipKey(who,s),h=home(k);return h?clip(h,k):Promise.reject()};q.slice(0,3).forEach(s=>get(s).catch(()=>{}));speaking=true;vol();
+  const step=i=>{if(id!==talk)return;if(i>=q.length){speaking=false;vol();return}get(q[i]).then(b=>{if(id!==talk)return;const s=play(b,vox);now=[s];s.onended=()=>setTimeout(()=>step(i+1),q[i].length<14?110:190)},()=>id===talk&&device(q[i],()=>step(i+1)))};step(0)}
+ /* the hero's own little shouts */
+ function kid(s,force){if(!ac||S.mute||speaking||(!force&&ac.currentTime<kidT))return;const k=clipKey('kid',s),h=home(k);if(!h)return;clip(h,k).then(b=>{kidT=ac.currentTime+3.2;play(b,vox,.6,[1,1.07,1.04,.9,.94,.92,1.08,.97,.93,1.1,1.05][S.hero.a]||1)},()=>{})}
+ if(typeof PACKS!=='undefined'&&window.fetch)setTimeout(()=>grab('fx').catch(()=>{}),300);
+ return{on,vol,pump,scene(i){if(scene!==i){scene=i;beat=0}playing=true;ambience()},duck(v){duck=v;vol()},fx:sfx,say,hush,kid,
+  mumble(who){if(!ac||S.mute)return;if(who==='boss'){sfx(scene===1?'croak':scene===4?'thunder':'boss');return}const t=ac.currentTime;[0,1,2].forEach(i=>shot('m72',fx,.3,2**([0,4,2][i]/12),t+i*.1))},
+  sleep(v){if(ac)v?ac.suspend().catch(()=>{}):ac.resume().catch(()=>{})},state:()=>ac?{state:ac.state,fx:Object.keys(buf).filter(k=>k.startsWith('fx/')).length,bed:!!bed,speaking,now:now.length}:null};
 })();

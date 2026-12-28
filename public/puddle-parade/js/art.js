@@ -1,5 +1,7 @@
 'use strict';
 /* Drawing helpers, the hero rig, pets and Moss the snail. Every shape is drawn in code. */
+/* rounded rectangles for browsers from before 2022 */
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){let q=Array.isArray(r)?r:[r];if(q.length===1)q=[q[0],q[0],q[0],q[0]];if(q.length===2)q=[q[0],q[1],q[0],q[1]];const m=Math.min(Math.abs(w),Math.abs(h))/2,[a,b,c,d]=[0,1,2,3].map(i=>Math.max(0,Math.min(m,q[i]||0)));this.moveTo(x+a,y);this.arcTo(x+w,y,x+w,y+h,b);this.arcTo(x+w,y+h,x,y+h,c);this.arcTo(x,y+h,x,y,d);this.arcTo(x,y,x+w,y,a);this.closePath()};
 const TAU=Math.PI*2,INK='#16324a';
 const disc=(x,a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,Math.max(0,r),0,TAU);x.fill()};
 const oval=(x,a,b,rx,ry,r,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,Math.max(0,rx),Math.max(0,ry),r,0,TAU);x.fill()};

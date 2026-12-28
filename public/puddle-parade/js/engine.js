@@ -132,7 +132,7 @@ function start(i){
  inp.jump=inp.down=inp.held=inp.downHeld=false;Snd.scene(place);
 }
 const puff=(x,y,n,c,s,k)=>{if(parts.length<240)for(let i=0;i<n;i++){const a=Math.random()*TAU,q=Math.random()*s;parts.push({x,y,vx:Math.cos(a)*q,vy:Math.sin(a)*q-60,l:.35+Math.random()*.5,c,r:2+Math.random()*4,k,a})}};
-function cheer(k,force){if(bub&&bub.l>.5&&!force)return;const r=Math.random();bub={s:S.me.name&&r<.25?pick(['Go, {n}!','Yes, {n}!','Wow, {n}!']).replace('{n}',S.me.name):like()&&r<.45&&k!=='bump'?pick(like().cheer):pick(CHEERS[k]),l:1.5};Snd.babble(S.hero.a,3)}
+function cheer(k,force){if(bub&&bub.l>.5&&!force)return;const r=Math.random();bub={s:S.me.name&&r<.25?pick(['Go, {n}!','Yes, {n}!','Wow, {n}!']).replace('{n}',S.me.name):like()&&r<.45&&k!=='bump'?pick(like().cheer):pick(CHEERS[k]),l:1.5};Snd.kid(bub.s,force)}
 function hurt(e){if(inv>0)return;if(!S.easy)spring-=34;inv=1.6;hits++;streak=0;shake=calm?0:.3;anim.ouch=.5;Snd.fx(e);puff(p.x,p.y-28,12,'#bfeaff',240);cheer('bump',1)}
 function gain(n){cogs+=n;streak+=n;combo=comboT>0?combo+1:0;comboT=.6;Snd.fx('berry',combo);if(streak>=25){streak=0;cheer('berries')}}
 function tick(dt){
@@ -158,7 +158,7 @@ function tick(dt){
  W.G.forEach((c,i)=>{if(!c.off&&near(c,54)){c.off=1;gears.push(i);Snd.fx('gear');puff(c.x,c.y,20,'#ffcf3f',300,'star');cheer('gear',1)}});
  for(const c of W.N)if(!c.off&&near(c,62)){c.off=1;letters.push(c.i);Snd.fx('letter');puff(c.x,c.y,14,'#ffffff',240,'star');if(letters.length===W.word.length){Snd.fx('word');bub={s:W.word+'!',l:2.4};bonus+=10}else cheer('letter',1)}
  for(const c of W.E)if(!c.off&&near(c,64)&&W.boss.hp>0){c.off=1;Snd.fx('letter');ringing.push({x:c.x,y:c.y,u:0})}
- for(const r of ringing){r.u+=dt*1.7;if(r.u>=1&&!r.done){r.done=1;const b=W.boss;b.hp--;b.hurt=.6;Snd.fx('right');puff(bossX,-120,20,'#ffcf3f',340,'star');if(!calm)shake=.2;if(b.hp===2)b.ask=1;if(b.hp<=0){b.hp=0;bossMood=1;Snd.fx('win');for(const h of W.H)if(h.thrown)h.off=1}}}
+ for(const r of ringing){r.u+=dt*1.7;if(r.u>=1&&!r.done){r.done=1;const b=W.boss;b.hp--;b.hurt=.6;Snd.fx('bell');puff(bossX,-120,20,'#ffcf3f',340,'star');if(!calm)shake=.2;if(b.hp===2)b.ask=1;if(b.hp<=0){b.hp=0;bossMood=1;Snd.fx('win');for(const h of W.H)if(h.thrown)h.off=1}}}
  ringing=ringing.filter(r=>!r.done);
  if(W.boss){W.boss.hurt-=dt;if(!W.boss.on&&p.x>W.boss.x0-60*W.v/330&&p.on&&p.carry<=0){W.boss.on=true;UI.bossIn();return}
   if(W.boss.ask&&p.on&&p.carry<=0){W.boss.ask=0;UI.quiz(true);return}}
@@ -166,6 +166,7 @@ function tick(dt){
  if(p.x>W.end&&!endT){endT=t;inv=0;if(W.boss){W.boss.hp=0;bossMood=1}Snd.fx('bloom');bub=null}
  if(!endT&&spring<=0){spring=0;UI.finish(false);return}
  if(endT&&t-endT>3.6){UI.finish(true);return}
+ const stride=p.x*.052/Math.PI|0;if(stride!==W.stride){W.stride=stride;if(p.on&&p.sl<=0&&W.v>60)Snd.fx('step')}
  trail.push([p.x,p.y-20]);if(trail.length>90)trail.shift();
 }
 /* ---------- test bot: plans by simulating the same physics ---------- */
