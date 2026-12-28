@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "26", label: "live business apps built and maintained" },
+  { value: "30", label: "live business apps built and maintained" },
   { value: "90%", label: "less manual data work after joining 10+ sources in one warehouse" },
   { value: "75%", label: "faster reporting" },
   { value: "95%+", label: "data accuracy from automated checks" },
