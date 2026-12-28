@@ -67,7 +67,7 @@ export const experience = [
       "Integrated 10+ sources (CRM, ERP, property management, ad platforms) into BigQuery, cutting manual data work 90% and speeding up reporting 75%.",
       "Raised data accuracy to 95%+ with validation pipelines that catch discrepancies before they reach a report.",
       "Shipped production apps with React, Firebase, FastAPI and BigQuery using Claude Code, from a company-wide AI assistant to field operations and marketing intelligence suites.",
-      "Built agentic systems on Claude, OpenAI and n8n for loan analysis, campaign generation, investor-relations data extraction, transcription and an enterprise knowledge base.",
+      "Built agentic systems on Claude and OpenAI for loan analysis, campaign generation, investor-relations data extraction, transcription and an enterprise knowledge base.",
     ],
   },
   {
@@ -130,7 +130,7 @@ export const projects = [
     stack: ["Claude API", "Python", "JavaScript"] },
   { kind: "work", name: "Investor Update Studio", repo: "investor-update-studio-v2", public: false,
     summary: "Generates per-asset investor update reports from templates and data, with an approval step that hands off to automation.",
-    stack: ["Python", "n8n", "LLM"] },
+    stack: ["Python", "LLM"] },
   { kind: "work", name: "Project Command Center", repo: "app-command-center", public: false,
     summary: "Live catalog of every internal app: GitHub sync, automatic onboarding of new repos, site health checks and AI write-ups.",
     stack: ["React", "Firebase", "GitHub API"] },
@@ -189,7 +189,7 @@ export const projects = [
 
 export const skills = {
   "AI & LLMs": ["Claude (API, Code)", "OpenAI", "Gemini / Vertex AI", "DeepSeek", "Grok", "OpenRouter"],
-  "Agents & automation": ["Multi-agent orchestration", "RAG", "MCP servers", "n8n", "Make.com", "Prompt engineering"],
+  "Agents & automation": ["Multi-agent orchestration", "RAG", "MCP servers", "Make.com", "Prompt engineering"],
   "Apps": ["React", "Vite", "Tailwind", "shadcn/ui", "Python", "FastAPI", "Node.js", "Firebase"],
   "Cloud & data": ["GCP", "BigQuery", "Vertex AI", "Azure", "AWS S3", "dbt", "Airflow", "Fivetran", "Hevo", "Skyvia"],
   "Analytics": ["GA4", "GTM", "Google Ads", "Looker Studio", "Power BI", "Streamlit"],
@@ -206,7 +206,6 @@ export const certifications = [
   { name: "Power BI Data Analyst Associate", issuer: "Microsoft" },
   { name: "Google Analytics 4", issuer: "Google Skillshop" },
   { name: "Google Ads Search", issuer: "Google" },
-  { name: "n8n Beginner", issuer: "n8n" },
   { name: "Make.com Automation", issuer: "Make" },
 ];
 
