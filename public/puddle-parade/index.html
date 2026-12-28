@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Puddle Parade</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Puddle Parade is a children's running and learning game. The player dresses up an animal hero in a raincoat and wellies, then runs through five giant garden worlds, waking flowers, collecting letters, answering science, number, word and world questions, and ringing bells to befriend five grumpy sleepers. It has unlockable heroes, hats, pets and gadgets, a nature book, a snail guide who asks about the player to personalise the game, a gentle mode where you can't lose, and a grown-ups page. Also: kids' platformer, auto-runner, educational game, dress-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c" aria-label="The Puddle Parade garden"></canvas>
+
+<div id="hud" hidden>
+  <button id="bPause" class="ico" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+  <div class="petals" id="hPet" role="img"></div>
+  <div class="word" id="hWord"></div><span class="sp"></span>
+  <span class="chip" id="hGear"></span><span class="chip" id="hCog"></span>
+</div>
+<div id="bossbar" hidden><b></b><span></span></div>
+<div id="prog" hidden></div>
+<div id="pads"><button id="pDown">Slide</button><button id="pUp">Jump</button></div>
+<div id="card" aria-live="polite"><b></b><span></span></div>
+
+<main id="title" class="scr">
+  <h1>Puddle Parade</h1>
+  <p id="hello"></p>
+  <button class="go big" id="bPlay"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>Play</button>
+  <nav class="menu" id="menu"></nav>
+</main>
+
+<section id="chat" class="scr" hidden aria-labelledby="cQ">
+  <div class="cbox"><div class="chead"><canvas id="cM" width="300" height="300" aria-hidden="true"></canvas><h2 id="cQ" aria-live="polite"></h2></div>
+  <div id="cA"></div>
+  <div class="row"><button id="cB">Back</button><button id="cR">Read it to me</button><span class="pips" id="cN" aria-hidden="true"></span><span class="sp"></span><button id="cS">Skip</button></div></div>
+</section>
+
+<section id="map" class="scr" hidden>
+  <div class="top"><button class="ico home" aria-label="Home"></button><span class="purse"></span><span class="sp"></span><button id="bEase"></button></div>
+  <div class="world"><button class="ico" id="wPrev" aria-label="Previous world"><svg viewBox="0 0 24 24"><path d="M16 4l-9 8 9 8z"/></svg></button>
+    <div class="wn"><h2 id="wName"></h2><p id="wNote"></p></div>
+    <button class="ico" id="wNext" aria-label="Next world"><svg viewBox="0 0 24 24"><path d="M8 4l9 8-9 8z"/></svg></button></div>
+  <div class="stops" id="stops"></div>
+  <div class="row mid"><button id="rN" data-i="-1">Long ramble</button></div>
+</section>
+
+<section id="dress" class="scr sheet" hidden>
+  <div class="top"><button class="ico home" aria-label="Home"></button><h2>Dress up</h2><span class="sp"></span><span class="purse"></span></div>
+  <div class="mk"><div class="stage"><canvas id="look" width="640" height="640" aria-label="Your hero"></canvas>
+    <label for="nm">Hero's name</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false">
+    <button class="go" id="dPlay">Ready to splash!</button></div>
+  <div><div class="tabs" id="tabs" role="tablist"></div><div class="tiles" id="tiles"></div><div id="buy" aria-live="polite"></div></div></div>
+</section>
+
+<section id="tools" class="scr sheet" hidden>
+  <div class="top"><button class="ico home" aria-label="Home"></button><h2>Gadgets</h2><span class="sp"></span><span class="purse"></span></div>
+  <div class="gad" id="gad"></div>
+</section>
+
+<section id="book" class="scr sheet" hidden>
+  <div class="top"><button class="ico home" aria-label="Home"></button><h2>My book</h2><span class="sp"></span><span id="bkN"></span></div>
+  <div id="pages"></div>
+</section>
+
+<section id="grown" class="scr sheet" hidden>
+  <div class="top"><button class="ico home" aria-label="Home"></button><h2>Grown-ups</h2></div>
+  <div id="gate"><p>To open this page, type the answer.</p><label for="gA" id="gQ"></label><div class="row"><input id="gA" inputmode="numeric" autocomplete="off"><button class="go" id="gB">Open</button></div><p id="gE" role="alert"></p></div>
+  <div id="gIn" hidden></div>
+</section>
+
+<div id="talk" class="over" hidden role="dialog" aria-label="Talking"><div class="say"><canvas id="face" width="300" height="300" aria-hidden="true"></canvas><div class="bub"><b id="tW"></b><p id="tT"></p><div class="row"><button class="go" id="tN">Next</button><button id="tS">Skip</button></div></div></div></div>
+
+<div id="quiz" class="modal" hidden role="dialog" aria-labelledby="qQ"><div class="box q"><div class="qt"><span id="qS"></span><button id="qR">Read it to me</button></div><h2 id="qQ"></h2><div id="qP" aria-hidden="true"></div><div id="qA"></div><p id="qF" role="status"></p><button class="go" id="qC" hidden>Keep running</button></div></div>
+
+<div id="pause" class="modal" hidden role="dialog" aria-label="Paused"><div class="box"><h2>Having a rest</h2><p>Jump: tap, Space or up. Jump again in the air. Slide: down.</p>
+  <div class="row"><button class="go" id="bRes">Keep going</button><button class="again">Start again</button><button class="routes">Paths</button></div><div class="row"><button class="tog" data-k="music"></button><button class="tog" data-k="voice"></button><button class="tog" data-k="mute"></button></div></div></div>
+
+<div id="end" class="modal" hidden role="dialog" aria-labelledby="eT"><div class="box"><div id="eS"></div><h2 id="eT"></h2><p id="eP"></p><div id="eW"></div><dl id="eD"></dl><p id="eU"></p>
+  <div class="row"><button class="go" id="bNext">Next path</button><button class="again">Play again</button><button class="routes">Paths</button></div></div></div>
+
+<canvas id="iris" aria-hidden="true"></canvas>
+<script src="js/data.js"></script><script src="js/engine.js"></script><script src="js/audio.js"></script><script src="js/art.js"></script><script src="js/scene.js"></script><script src="js/ui.js"></script>
+</body>
+</html>
