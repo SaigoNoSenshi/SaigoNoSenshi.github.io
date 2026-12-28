@@ -43,7 +43,7 @@ for (const [slug, t] of Object.entries(TRADES)) {
 <section class="panel team" aria-labelledby="th"><h2 id="th">What your ${t.team.toLowerCase()} sees</h2><p id="told" role="status">Every request in one list, with the next step ready.</p><div id="board"></div></section>
 </main>
 <footer class="foot"><div><h2>Want one with your real services?</h2><p>I can make a free one-page sample with your own prices, hours and photos. Reply to my message and tell me what to change.</p><p class="links"><a href="/">See my portfolio</a><a href="mailto:jpaulbetis@gmail.com">jpaulbetis@gmail.com</a></p></div></footer>
-<script type="module" src="/demo/app.js?v=1"></script>
+<script type="module" src="/demo/app.js?v=2"></script>
 </body></html>
 `)
 }

@@ -22,6 +22,7 @@ form.addEventListener('input', sum); sum()
 let mine = null
 const fill = (m) => m.replaceAll('{t}', mine.t).replaceAll('{n}', mine.n).replaceAll('{s}', mine.s[0].toLowerCase().replace('cctv', 'CCTV'))
 const say = (m, me) => chat.append(el('li', { className: me ? 'me' : '', textContent: m }))
+const PAST = { Confirm: 'Confirmed', Remind: 'Reminded', 'Offer a visit': 'Visit offered', 'Send directions': 'Directions sent', 'Send proof': 'Proof sent' }
 const names = ['New', ...T.steps.map((s) => s[0])]
 const view = (v) => { work.dataset.view = v; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.v === v)) }
 document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => view(b.dataset.v))
@@ -33,7 +34,7 @@ function draw(focus) {
     if (next) act(next[0], true, () => { j.step++; if (j.mine) { say(fill(next[1])); $('#told').textContent = `Sent to ${j.n}: ${fill(next[1])}` } })
     if (j.mine && next && j.step && !j.late) act('Tell them about a delay', false, () => { j.late = true; say(fill(T.late)); $('#told').textContent = `Sent to ${j.n}: ${fill(T.late)}` })
     if (j.mine && !next && !j.after) act(T.after[0], true, () => { j.after = true; say(fill(T.after[1])); $('#told').textContent = `Sent to ${j.n}: ${fill(T.after[1])}` })
-    const a = el('article', { className: 'job' + (j.mine ? ' new' : '') }, el('header', {}, el('h3', { textContent: j.n }), el('em', { textContent: j.step ? (j.step === T.steps.length ? 'Finished' : names[j.step] === 'Confirm' ? 'Confirmed' : names[j.step]) : 'New' })),
+    const a = el('article', { className: 'job' + (j.mine ? ' new' : '') }, el('header', {}, el('h3', { textContent: j.n }), el('em', { textContent: j.step ? (j.step === T.steps.length ? 'Finished' : PAST[names[j.step]] || names[j.step]) : 'New' })),
       el('p', { textContent: [j.s, j.o, j.t].filter(Boolean).join(', ') }), el('div', { className: 'bar', ariaHidden: 'true' }, ...names.map((_, i) => el('i', { className: i <= j.step ? 'on' : '' }))), acts)
     return a
   }))
