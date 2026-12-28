@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { Check, Confetti } from './bits'
 
 // Small working illustrations with invented data. None of this is employer code, data or screens.
 
@@ -10,19 +11,44 @@ const CHAT = {
 
 export function Assistant() {
   const [q, setQ] = useState('Which reports are late?')
+  const [thinking, setThinking] = useState(false)
+  const timer = useRef(0)
   const [answer, source] = CHAT[q]
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const ask = (k) => {
+    setQ(k)
+    setThinking(true)
+    clearTimeout(timer.current)
+    timer.current = setTimeout(() => setThinking(false), 650)
+  }
   return (
     <div className="demo assistant">
       <div className="ask" role="group" aria-label="Sample questions">
         {Object.keys(CHAT).map((k) => (
-          <button key={k} type="button" aria-pressed={k === q} onClick={() => setQ(k)}>
+          <button key={k} type="button" aria-pressed={k === q} onClick={() => ask(k)}>
             {k}
           </button>
         ))}
       </div>
-      <div className="reply" aria-live="polite">
-        <p>{answer}</p>
-        <small>{source}</small>
+      <div className={`reply ${!thinking && answer.startsWith('You don’t') ? 'no' : ''}`} aria-live="polite" aria-busy={thinking}>
+        {thinking ? (
+          <span className="bones" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        ) : (
+          <>
+            <p key={q}>
+              {answer.split(' ').map((w, i) => (
+                <span key={i} style={{ '--n': i }}>
+                  {w}{' '}
+                </span>
+              ))}
+            </p>
+            <small>{source}</small>
+          </>
+        )}
       </div>
     </div>
   )
@@ -56,36 +82,56 @@ export function Drawing() {
   )
 }
 
-const MONTHS = [38, 44, 41, 52, 58, 55, 67, 74]
+const MONTHS = [['Jan', 38], ['Feb', 44], ['Mar', 41], ['Apr', 52], ['May', 58], ['Jun', 55], ['Jul', 67], ['Aug', 74]]
 export function Marketing() {
+  const [m, setM] = useState(7)
+  const [name, leads] = MONTHS[m]
   return (
-    <div className="demo marketing" role="img" aria-label="Sample chart of leads rising over eight months">
-      <p>
-        <b>74</b> leads last month
+    <div className="demo marketing">
+      <p aria-live="polite">
+        <b key={m}>{leads}</b> leads in {name}
       </p>
       <div className="bars">
-        {MONTHS.map((v, i) => (
-          <span key={i} style={{ height: `${(v / 74) * 100}%` }} />
+        {MONTHS.map(([k, v], i) => (
+          <button key={k} type="button" aria-label={`${k}: ${v} leads`} aria-pressed={i === m} onClick={() => setM(i)} onPointerEnter={() => setM(i)}>
+            <span style={{ height: `${(v / 74) * 100}%`, '--n': i }} />
+          </button>
         ))}
       </div>
     </div>
   )
 }
 
-const RANKS = [['Ana', 920], ['Marco', 780], ['Lea', 640]]
+const START = { Ana: 920, Marco: 780, Lea: 640 }
 export function Academy() {
+  const [xp, setXp] = useState(START)
+  const [fire, setFire] = useState(0)
+  const order = Object.keys(xp).sort((a, b) => xp[b] - xp[a])
+  const full = xp.Lea >= 1000
+  const learn = () => {
+    if (full) return setXp(START)
+    const next = { ...xp, Lea: xp.Lea + 120 }
+    setXp(next)
+    if (next.Lea > 920 && xp.Lea <= 920) setFire(fire + 1)
+  }
   return (
-    <ol className="demo academy" aria-label="Sample leaderboard">
-      {RANKS.map(([name, xp]) => (
-        <li key={name}>
-          <span>{name}</span>
-          <span className="xp">
-            <i style={{ width: `${xp / 10}%` }} />
-          </span>
-          <span>{xp}</span>
-        </li>
-      ))}
-    </ol>
+    <div className="demo academy">
+      <ol aria-label="Sample leaderboard">
+        {Object.keys(START).map((name) => (
+          <li key={name} style={{ transform: `translateY(${order.indexOf(name) * 100}%)` }}>
+            <span>{name}</span>
+            <span className="xp">
+              <i style={{ width: `${xp[name] / 10}%` }} />
+            </span>
+            <span className="pop" key={xp[name]}>{xp[name]}</span>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={learn}>
+        {full ? 'Start again' : 'Lea finishes a lesson'}
+        <Confetti fire={fire} />
+      </button>
+    </div>
   )
 }
 
@@ -98,6 +144,7 @@ export function Helpdesk() {
       <div className="steps">
         {['New', 'Assigned', 'Solved'].map((s, i) => (
           <span key={s} className={i <= n ? 'on' : ''}>
+            <Check on={i <= n} />
             {s}
           </span>
         ))}
@@ -110,13 +157,30 @@ export function Helpdesk() {
 }
 
 export function Diamond() {
+  const [pick, setPick] = useState(null)
+  const [fire, setFire] = useState(0)
+  const answer = (v) => {
+    setPick(v)
+    if (v === 7) setFire(fire + 1)
+  }
   return (
-    <svg className="demo diamond" viewBox="0 0 400 200" aria-hidden="true">
+    <div className="demo diamond">
+    <svg viewBox="0 0 400 200" aria-hidden="true">
       <path d="M0 150Q100 120 200 150T400 150V200H0Z" fill="#0a7fb5" />
       <path d="M60 150q50-62 100 0z" fill="#ffcf24" /><path d="M250 152q45-52 90 0z" fill="#ffcf24" />
       <path d="M110 128V84" stroke="#7a4a12" strokeWidth="7" /><path d="M110 86q-34-20-46 8q26-12 46-8q30-26 48 4q-28-8-48-4" fill="#13824b" />
-      <path d="M205 30l26 26-36 48-36-48 26-26z" transform="translate(8 6)" fill="#fff" /><path d="M167 62h72M195 36l-10 26 18 46 18-46-10-26" fill="none" stroke="#0a7fb5" strokeWidth="3" />
+      <g className="gem"><path d="M205 30l26 26-36 48-36-48 26-26z" transform="translate(8 6)" fill="#fff" /><path d="M167 62h72M195 36l-10 26 18 46 18-46-10-26" fill="none" stroke="#0a7fb5" strokeWidth="3" /></g>
       <path d="M295 128l22-30 22 30z" fill="#d3122f" />
     </svg>
+      <p aria-live="polite">{pick === 7 ? 'Yes, 7! You found a gem.' : pick ? 'Not quite. Try again.' : 'What is 3 + 4?'}</p>
+      <div className="answers">
+        {[6, 7, 8].map((v) => (
+          <button key={v} type="button" className={pick === v ? (v === 7 ? 'yes' : 'no') : ''} onClick={() => answer(v)}>
+            {v}
+            {v === 7 && <Confetti fire={fire} />}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }

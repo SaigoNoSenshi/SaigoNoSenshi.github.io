@@ -1,5 +1,8 @@
 import Clock from './components/Clock'
+import { CopyEmail, Magnetic } from './components/bits'
+import Flow from './components/Flow'
 import { Academy, Assistant, Diamond, Drawing, Helpdesk, Marketing } from './components/Demos'
+import { Count, Name, Nav } from './motion'
 import { certifications, education, experience, howIWork, profile, projects, skills, stats } from './content'
 
 const { links } = profile
@@ -14,7 +17,6 @@ const DEMOS = {
 const key = (name) => name.replace("'", '’')
 const featured = Object.keys(DEMOS).map((n) => projects.find((p) => key(p.name) === n))
 const more = projects.filter((p) => !p.featured)
-const nav = [['Work', '#work'], ['Experience', '#experience'], ['Skills', '#skills'], ['Contact', '#contact']]
 const Out = ({ href, children }) => (
   <a href={href} target="_blank" rel="noopener noreferrer">
     {children}
@@ -44,21 +46,14 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <Nav />
       <header className="hero" id="top">
-        <nav aria-label="Main">
-          <a href="#top">JP Betis</a>
-          <span>
-            {nav.map(([t, h]) => (
-              <a key={h} href={h}>{t}</a>
-            ))}
-          </span>
-        </nav>
         <div className="intro">
-          <h1>{profile.name}</h1>
+          <Name text={profile.name} />
           <div>
             <p>{profile.pitch}</p>
             <p className="cta">
-              <a href={`mailto:${links.email}`}>Email me</a>
+              <Magnetic href={`mailto:${links.email}`}>Email me</Magnetic>
               <a href="#work">Try the demos</a>
             </p>
           </div>
@@ -71,7 +66,7 @@ export default function App() {
           <dl>
             {stats.map((s) => (
               <div key={s.label}>
-                <dt>{s.value}</dt>
+                <dt><Count value={s.value} /></dt>
                 <dd>{s.label}</dd>
               </div>
             ))}
@@ -86,25 +81,16 @@ export default function App() {
               <Project key={p.name} p={p} />
             ))}
           </ul>
-          <h3 className="sub">Also built</h3>
-          <ul className="more">
-            {more.map((p) => (
-              <li key={p.name}>
-                <b>{p.name}</b>
-                <span>
-                  {p.summary}{' '}
-                  {p.live && <Out href={p.live}>Open the app</Out>}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <h3 className="sub">See how the rest work</h3>
+          <p className="lead">Pick an app and watch what goes in, what it does and what comes out.</p>
+          <Flow projects={more} />
         </section>
 
         <section className="how">
           <h2>How I work</h2>
           <ul>
-            {howIWork.map((h) => (
-              <li key={h.title}>
+            {howIWork.map((h, i) => (
+              <li key={h.title} style={{ '--i': i }}>
                 <h3>{h.title}</h3>
                 <p>{h.body}</p>
               </li>
@@ -168,6 +154,7 @@ export default function App() {
         <h2>Tell me which task eats your week</h2>
         <p>I’ll reply with a simple plan and what I’d build first.</p>
         <a className="mail" href={`mailto:${links.email}`}>{links.email}</a>
+        <CopyEmail email={links.email} />
         <p className="foot">
           <Out href={links.linkedin}>LinkedIn</Out>
           <Out href={links.github}>GitHub</Out>

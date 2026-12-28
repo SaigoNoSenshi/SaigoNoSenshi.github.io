@@ -69,7 +69,7 @@ export default function Clock() {
           const c = clientHour(h)
           const office = c >= 9 && c < 17
           return (
-            <span key={h} className={`hour ${h >= 6 && h < 18 ? 'light' : 'dark'} ${office ? 'office' : ''}`}>
+            <span key={h} style={{ '--n': h }} className={`hour ${h >= 6 && h < 18 ? 'light' : 'dark'} ${office ? 'office' : ''}`}>
               <i>{h % 3 === 0 ? short(h) : ''}</i>
               {office && <u className={c === 16 ? 'end' : ''}>{c === 9 ? <b>9</b> : c === 16 ? <b>5</b> : ''}</u>}
             </span>
