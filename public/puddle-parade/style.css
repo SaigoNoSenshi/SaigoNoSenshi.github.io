@@ -116,3 +116,8 @@ button{white-space:nowrap}.tile,.stop,.fact,#qA button,#cA button,.menu button,.
 @media(max-width:700px){.word{width:auto;margin-right:auto}}
 @media(max-width:360px){#cN{visibility:hidden}.top h2{font-size:18px}.stage input{padding:6px 10px;font-size:16px}#eU,#eP{display:none}#eS svg{width:46px;height:46px}}
 @media(max-height:460px){.tile{height:150px}.tile canvas{width:70px;height:70px}}
+
+.togs{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:520px){.togs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mid .tog{padding:6px 18px}#map .tog[aria-pressed=false]{background:#dfe6ea}#cJ{justify-self:stretch}
+@media(max-height:460px){#cJ{min-height:44px;padding-block:4px}}
+@media(max-height:460px){#cA.name{grid-template-columns:minmax(0,1fr) 190px;gap:6px 12px}#cA.name label{grid-column:1/-1}}

@@ -5,12 +5,12 @@ const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.random()*a.length|0];
 /* ---------- save: same key as the first Puddle Parade, so earlier heroes and berries carry over ---------- */
 const KEY='puddle-parade-v1';
-const FRESH=()=>({cogs:0,open:1,gears:{},best:{},easy:true,night:0,mute:false,hero:{name:'',a:0,f:0,c:0,b:0,h:1,p:0,t:0,e:0},own:{a:[],h:[],p:[],t:[],e:[]},tools:{},band:-1,subj:{sci:1,math:1,words:1,world:1},stats:{},book:[],miss:[],seen:[],words:[],told:{},friends:[],me:{name:'',like:-1,learn:'',met:0,day:''},voice:true,music:true,rest:true});
+const FRESH=()=>({cogs:0,open:1,gears:{},best:{},easy:true,night:0,mute:false,hero:{name:'',a:0,f:0,c:0,b:0,h:1,p:0,t:0,e:0},own:{a:[],h:[],p:[],t:[],e:[]},tools:{},band:-1,subj:{sci:1,math:1,words:1,world:1},stats:{},book:[],miss:[],seen:[],words:[],told:{},friends:[],me:{name:'',like:-1,learn:'',met:0,day:''},voice:true,music:true,rest:true,quiz:true});
 let S=FRESH();
 /* saves can be pasted in by hand, so every field is checked before it is trusted */
 function clean(o){const n=FRESH(),I=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&typeof v!=='object'?clamp(Math.round(+v),a,b):d,L=(v,ok)=>Array.isArray(v)?[...new Set(v.filter(ok))].slice(0,400):[],obj=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},T=(v,m)=>typeof v==='string'?v.replace(/[<>&"]/g,'').slice(0,m).trim():'';
  if(!o||typeof o!=='object')return n;n.cogs=I(o.cogs,0,999999,0);n.open=I(o.open,1,20,1);n.night=I(o.night,0,999999,0);n.band=I(o.band,-1,2,-1);
- for(const k of['easy','mute','voice','music','rest'])if(typeof o[k]==='boolean')n[k]=o[k];
+ for(const k of['easy','mute','voice','music','rest','quiz'])if(typeof o[k]==='boolean')n[k]=o[k];
  for(let i=0;i<20;i++){const q=L(obj(o.gears)[i],v=>[0,1,2].includes(v));if(q.length)n.gears[i]=q;const b=I(obj(o.best)[i],0,99999,0);if(b)n.best[i]=b;if(obj(o.told)[i])n.told[i]=1}
  for(const k in WARD)n.own[k]=L(obj(o.own)[k],v=>Number.isInteger(v)&&v>=0&&v<WARD[k].length);
  const h=obj(o.hero);n.hero.name=T(h.name,18);for(const[k,l]of[['f',FUR],['c',COAT],['b',BOOT]])n.hero[k]=I(h[k],0,l.length-1,0);for(const k in WARD){const v=I(h[k],0,WARD[k].length-1,n.hero[k]);n.hero[k]=!WARD[k][v][1]||n.own[k].includes(v)?v:0}
@@ -161,8 +161,8 @@ function tick(dt){
  for(const r of ringing){r.u+=dt*1.7;if(r.u>=1&&!r.done){r.done=1;const b=W.boss;b.hp--;b.hurt=.6;Snd.fx('bell');puff(bossX,-120,20,'#ffcf3f',340,'star');if(!calm)shake=.2;if(b.hp===2)b.ask=1;if(b.hp<=0){b.hp=0;bossMood=1;Snd.fx('win');for(const h of W.H)if(h.thrown)h.off=1}}}
  ringing=ringing.filter(r=>!r.done);
  if(W.boss){W.boss.hurt-=dt;if(!W.boss.on&&p.x>W.boss.x0-60*W.v/330&&p.on&&p.carry<=0){W.boss.on=true;UI.bossIn();return}
-  if(W.boss.ask&&p.on&&p.carry<=0){W.boss.ask=0;UI.quiz(true);return}}
- if(!endT)for(const a of W.A)if(!a.off&&p.x>a.x&&p.on&&p.carry<=0){a.off=1;UI.quiz(false);return}
+  if(W.boss.ask&&S.quiz&&p.on&&p.carry<=0){W.boss.ask=0;UI.quiz(true);return}}
+ if(!endT&&S.quiz)for(const a of W.A)if(!a.off&&p.x>a.x&&p.on&&p.carry<=0){a.off=1;UI.quiz(false);return}
  if(p.x>W.end&&!endT){endT=t;inv=0;if(W.boss){W.boss.hp=0;bossMood=1}Snd.fx('bloom');bub=null}
  if(!endT&&spring<=0){spring=0;UI.finish(false);return}
  if(endT&&t-endT>3.6){UI.finish(true);return}
