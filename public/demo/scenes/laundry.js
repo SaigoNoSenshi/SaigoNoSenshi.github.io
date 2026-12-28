@@ -1,0 +1,33 @@
+const ITEMS = { shirt: ['shirts', .2, 5], jeans: ['jeans', .7, 2], towel: ['towels', .5, 2], sheet: ['bedsheets', .9, 1], uniform: ['uniforms', .35, 5], blanket: ['comforter', 2.5, 1] }
+const D = '#0c2d57'
+const ART = {
+  shirt: `<path d="M-26-34l-34 20 14 28 14-8v52h64V6l14 8 14-28-34-20c-8 14-44 14-52 0z" fill="#ff5a4e"/>`, jeans: `<path d="M-32-42h64l8 96H8L0-8l-8 62h-32z" fill="#2856b8"/><path d="M-32-30h64" stroke="#fff" stroke-width="4"/>`, towel: `<path d="M-34-44h68v88h-68z" fill="#ffd23e"/><path d="M-34 20h68M-34 30h68" stroke="#fff" stroke-width="6"/>`,
+  sheet: `<path d="M-48-36h96v64q-12 12-24 0t-24 0-24 0-24 0z" fill="#b9a6ff"/><path d="M-24-36v60M24-36v60" stroke="#fff" stroke-width="4"/>`, uniform: `<path d="M-24-40h48l10 90h-68z" fill="#fff" stroke="${D}" stroke-width="5"/><path d="M-10-40l10 18 10-18M0-22v66" fill="none" stroke="${D}" stroke-width="5"/>`, blanket: `<rect x="-52" y="-38" width="104" height="76" rx="26" fill="#36c98f"/><path d="M-52 0h104M-18-38v76M18-38v76" stroke="#fff" stroke-width="5"/>`,
+}
+export default {
+  owner: 'laundry shops', name: 'Kanto Laundry', face: 'grandstander', fw: 800, fs: .98, layout: 'right', ticket: 'zig',
+  vars: { bg: '#5ec7f2', ink: '#0c2d57', pop: '#ff5a4e', popink: '#0c1d38', paper: '#ffffff', pink: '#0c2d57', desk: '#ffd23e', dink: '#0c2d57', bub: '#d6f1fd', bubink: '#0c2d57', r: '18px' },
+  head: 'Throw it in, see what it costs', lead: 'Tap the clothes. The machine weighs them as they drop.', cta: 'Book a pickup',
+  formh: 'When should we pick it up?', team: 'shop', crewh: 'What your shop sees', job: 'Claim stub', whatLabel: 'Load',
+  steps: [['Confirm', 'Confirmed for {t}. Please leave your bag tied.', 'Pickup set'], ['Start the wash', 'Your clothes are in the wash.', 'Washing'], ['Mark as folded', 'Your laundry is folded and ready.', 'Folded and ready']],
+  late: 'The last load is taken at 7 PM today, so yours will be ready tomorrow at 9 AM.', after: ['Offer a weekly pickup', 'Hi {n}, same pickup this week? Reply yes and we’ll come by.'],
+  rest: [['Room 304, 6 kg', 'In the dryer'], ['Aling Beth, 9 kg', 'Folded']],
+  mark: '<path d="M36 14l24 12 24-12 28 22-14 18-10-6v58H32V48l-10 6L8 36z"/><path class="b" d="M46 60h28v8H46zM46 76h28v8H46z"/>',
+  css: `[data-k] g{transform-box:fill-box;transform-origin:center;transition:transform .2s var(--spring)}[data-k]:hover g{transform:scale(1.1) rotate(-4deg)}[data-k]:active g{transform:scale(.9)}.drum{transform-origin:310px 372px}.tumble{animation:turn 2.6s linear infinite}@keyframes turn{to{transform:rotate(1turn)}}.in{animation:in .55s cubic-bezier(.4,0,.6,1) both}@keyframes in{from{transform:translate(var(--fx),var(--fy)) scale(1.6);opacity:1}}.scale{font:800 44px grandstander,sans-serif;fill:#c6ffd9}.suds circle{fill:#fff;opacity:.75;animation:sud 3s ease-in infinite}@keyframes sud{from{transform:translateY(0)}to{transform:translateY(-190px);opacity:0}}.cnt{font:800 25px grandstander,sans-serif;fill:#0c2d57}@media(max-width:860px){.cnt{font-size:29px}}`,
+  onstep(s, c) { c.q('.drum').classList.toggle('tumble', s === 2) },
+  mount(c) {
+    const n = Object.fromEntries(Object.keys(ITEMS).map((k) => [k, 0])), pos = { shirt: [655, 76], uniform: [815, 76], jeans: [655, 256], towel: [815, 256], sheet: [655, 430], blanket: [815, 430] }; let seed = 5; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    c.svg(`<path d="M20 604h880v16H20z" fill="${D}"/><rect x="60" y="60" width="500" height="546" rx="34" fill="#fff" stroke="${D}" stroke-width="11"/><path d="M60 170h500" stroke="${D}" stroke-width="9"/><rect x="92" y="88" width="190" height="58" rx="12" fill="${D}"/><text class="scale" x="187" y="133" text-anchor="middle"></text><circle cx="470" cy="116" r="28" fill="#ff5a4e" stroke="${D}" stroke-width="8"/><path d="M470 116l12-18" stroke="${D}" stroke-width="7" stroke-linecap="round"/><rect x="330" y="98" width="90" height="36" rx="18" fill="#ffd23e"/><circle cx="310" cy="388" r="190" fill="${D}"/><circle cx="310" cy="388" r="156" fill="#bdeaff"/><clipPath id="glass"><circle cx="310" cy="388" r="156"/></clipPath><g clip-path="url(#glass)"><path id="tide" d="M120 0q48-22 95 0t95 0 95 0 95 0V400H120z" fill="#2ea6e0" style="transition:transform .7s var(--e)"/><g class="drum"><circle cx="310" cy="388" r="156" fill="none"/><g id="load"></g></g><g class="suds">${Array.from({ length: 9 }, (_, i) => `<circle cx="${186 + i * 31}" cy="${540 - (i % 3) * 18}" r="${7 + (i * 5) % 9}" style="animation-delay:-${i * .37}s"/>`).join('')}</g></g><path d="M214 300q40-52 100-56" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M462 372h34v40h-34z" fill="#ffd23e"/>
+${Object.entries(pos).map(([k, [x, y]]) => `<g data-k="${k}" aria-label="Add ${ITEMS[k][0]}"><rect x="${x - 58}" y="${y - 62}" width="116" height="148" fill="transparent"/><g transform="translate(${x} ${y})"><g>${ART[k]}</g></g><text class="cnt" x="${x}" y="${y + 86}" text-anchor="middle"></text></g>`).join('')}`, '0 0 910 630', 'A washing machine and a pile of clothes')
+    const draw = () => {
+      const kg = Object.entries(n).reduce((a, [k, v]) => a + v * ITEMS[k][1], 0), loads = Math.max(1, Math.ceil(kg / 7 - 1e-6)), what = Object.entries(n).filter((x) => x[1])
+      c.q('.scale').textContent = kg.toFixed(1) + ' kg'; c.q('#tide').style.transform = `translateY(${544 - Math.min(kg, 14) / 14 * 250}px)`; c.all('[data-k]').forEach((g) => { g.querySelector('.cnt').textContent = n[g.dataset.k] ? `${n[g.dataset.k]}` : ITEMS[g.dataset.k][0] })
+      c.set({ title: kg ? `${kg.toFixed(1)} kg, ${loads} load${loads > 1 ? 's' : ''}` : 'Empty machine', cost: kg ? 'about ' + c.peso(loads * 220) : '', info: kg ? 'Wash, dry and fold, up to 7 kg a load. Detergent is included.' : 'Tap some clothes to start.', ask: `${loads} load${loads > 1 ? 's' : ''} of laundry`, short: 'laundry', rows: [['Inside', what.map(([k, v]) => `${v} ${ITEMS[k][0]}`).join(', ')]] })
+    }
+    const add = (k, quiet) => {
+      if (Object.values(n).reduce((a, b) => a + b, 0) >= 60) return; n[k] += ITEMS[k][2]; const x = 225 + r() * 170, y = 420 + r() * 86
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('transform', `translate(${x} ${y}) rotate(${r() * 360}) scale(.72)`); g.innerHTML = `<g class="${quiet ? '' : 'in'}" style="--fx:${(r() - .5) * 80}px;--fy:-260px">${ART[k]}</g>`; c.q('#load').append(g); if (c.q('#load').children.length > 12) c.q('#load').firstChild.remove(); draw()
+    }
+    c.tap((k) => add(k)); add('jeans', 1); add('towel', 1); add('shirt', 1); c.chips('Machine', ['Empty the machine'], () => { for (const k in n) n[k] = 0; c.q('#load').replaceChildren(); draw() }, -1)
+  },
+}

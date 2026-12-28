@@ -4,37 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A working sample for aircon services, by JP Betis</title>
-<meta name="description" content="Send a request as a customer, then answer it as the office.">
+<meta name="description" content="When was it last cleaned? Drag it and watch what the dust does to your cooling.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#075e73">
+<meta name="theme-color" content="#a8e6ff">
 <meta property="og:title" content="A working sample for aircon services, by JP Betis">
-<meta property="og:description" content="Send a request as a customer, then answer it as the office.">
+<meta property="og:description" content="When was it last cleaned? Drag it and watch what the dust does to your cooling.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saigonosenshi.github.io/demo/aircon/">
-<meta property="og:image" content="https://saigonosenshi.github.io/demo/aircon/og.png">
+<meta property="og:image" content="https://saigonosenshi.github.io/demo/aircon/og.png?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
-<link rel="stylesheet" href="/demo/style.css?v=1">
+<link rel="stylesheet" href="/demo/core.css?v=6">
+<link rel="preload" href="/demo/fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:unbounded;src:url(/demo/fonts/unbounded.woff2) format("woff2");font-weight:100 900;font-display:swap}:root{--face:unbounded;--fw:700;--fs:0.74;--mk1:#07263a;--mk2:#1b1b1b;--bg:#a8e6ff;--ink:#07263a;--pop:#07263a;--popink:#ffffff;--paper:#eafaff;--pink:#07263a;--desk:#ff5b34;--dink:#220700;--bub:#ffffff;--bubink:#07263a;--r:40px}.hero{--ar:1.63}.wind path{fill:none;stroke:#fff;stroke-width:12;stroke-linecap:round;stroke-dasharray:70 60;animation:wind 1.1s linear infinite}@keyframes wind{to{stroke-dashoffset:-130}}.temp{font:700 92px unbounded,sans-serif;fill:#fff}.unit{transform-origin:400px 120px}.clean .dust{transition:opacity .8s}.hero .pick b,.hero .pick .p{font-size:22px}</style>
 </head>
-<body data-trade="aircon" style="--a:#075e73;--b:#b9f3ff">
+<body data-trade="aircon">
 <p class="note" id="note">A sample by JP Betis for aircon services. The business is made up, and nothing you enter is sent.</p>
-<header class="top"><div><p class="biz" id="biz">Kanto Aircon</p><h1>Book a cleaning before the heat does</h1><p class="how">Send a request like a customer would, then answer it from the office side. All prices are samples.</p></div><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="18" width="100" height="40" rx="8"/><path class="b" d="M20 44h80v6H20zM30 68q-8 12 0 24t0 20M60 68q-8 12 0 24t0 20M90 68q-8 12 0 24t0 20" fill="none" stroke-width="7" stroke-linecap="round"/></svg></header>
-<div class="tabs" aria-label="Side to show"><button type="button" data-v="customer" aria-pressed="true">Customer</button><button type="button" data-v="team" aria-pressed="false">Office</button></div>
-<main class="work" data-view="customer">
-<section class="panel customer" aria-labelledby="ch"><h2 id="ch">What your customer sees</h2>
-<form id="form" novalidate>
-<fieldset><legend>What do you need?</legend><div class="svc" id="svc"></div></fieldset>
-<fieldset><legend id="ask"></legend><div class="chips" id="opts"></div></fieldset>
-<fieldset><legend>When?</legend><div class="chips" id="slots"></div></fieldset>
-<fieldset><legend><label for="n" id="wholabel">Your name</label></legend><input type="text" id="n" name="n" maxlength="30" autocomplete="off" aria-describedby="err"></fieldset>
-<p class="total"><span>Sample price</span><span id="sum"></span></p><p class="err" id="err" role="alert"></p>
-<button class="go">Send request</button></form>
-<div id="done" tabindex="-1" hidden><ul class="chat" id="chat" aria-live="polite"></ul><div class="acts"><button type="button" class="main" id="see">Answer it as the office</button><button type="button" id="again">Start over</button></div></div>
+<header class="bar" id="top"><span class="biz" id="biz">Kanto Aircon</span><a class="btn" href="#request">Book a cleaning</a></header>
+<main>
+<section class="hero top" aria-labelledby="h1"><div class="say"><h1 id="h1">When was it last cleaned?</h1><p class="lead">Drag it and watch what the dust does to your cooling.</p><div class="ctl" id="ctl"></div><p class="pick" aria-live="polite"><b id="what"></b><span class="p" id="cost"></span><small id="more"></small></p></div><div class="stage" id="stage"></div></section>
+<section class="flow flip" id="request">
+<div class="cust"><form id="form" novalidate><h2>Pick a cooler day</h2><fieldset><legend>Pick a time</legend><div class="chips" id="slots"></div></fieldset><label class="lab" for="n">Your name</label><input type="text" id="n" maxlength="30" autocomplete="off" aria-describedby="err"><p class="err" id="err" role="alert"></p><button class="btn send" id="send"><i></i><span>Send request</span></button></form>
+<div class="done" id="done" tabindex="-1" hidden><h2>On the customer’s phone</h2><ul class="thread" id="chat" aria-live="polite"></ul><button type="button" class="btn line" id="again">Start over</button></div></div>
+<div class="crew" id="crew"><h2>What your office sees</h2><p class="sub" id="crewsub">The service tag fills in while the customer is still choosing.</p>
+<article class="tk tag"><header><h3 id="tkname"></h3><em id="tkstate"></em></header><dl id="rows"></dl><ol class="track" id="track"></ol><div class="acts" id="acts"></div></article>
+<p class="told" id="told" role="status"></p><ul class="rest" aria-label="Other jobs today"><li><span>Tess, 2 split types</span><span>On the way</span></li><li><span>Ramon, no cooling</span><span>Tomorrow, 9 AM</span></li></ul></div>
 </section>
-<section class="panel team" aria-labelledby="th"><h2 id="th">What your office sees</h2><p id="told" role="status">Every request in one list, with the next step ready.</p><div id="board"></div></section>
+<section class="mine"><h2 id="yours">Want one for your business?</h2><p>This one uses made-up prices. I’m JP Betis, a Manager of AI and Data Architecture based in Las Piñas. I can make a free one-page version with your real services, prices and photos, so you can decide from something real.</p><div class="links"><a class="btn" href="mailto:jpaulbetis@gmail.com?subject=A%20sample%20for%20my%20business">Email me about yours</a><a class="btn line" href="/">See my other work</a></div></section>
 </main>
-<footer class="foot"><div><h2>Want one with your real services?</h2><p>I can make a free one-page sample with your own prices, hours and photos. Reply to my message and tell me what to change.</p><p class="links"><a href="/">See my portfolio</a><a href="mailto:jpaulbetis@gmail.com">jpaulbetis@gmail.com</a></p></div></footer>
-<script type="module" src="/demo/app.js?v=2"></script>
+<script type="module">import T from '/demo/scenes/aircon.js?v=6';import{run}from'/demo/core.js?v=6';run(T)</script>
 </body></html>

@@ -1,0 +1,28 @@
+const COL = [['Natural black', '#231a1c', 0], ['Chestnut', '#7a3b1e', 1800], ['Copper', '#d4601f', 2400], ['Ash', '#a79fa3', 3200], ['Cherry', '#b3123f', 2600], ['Midnight blue', '#22348f', 2900]]
+const LEN = ['Pixie', 'Bob', 'Lob', 'Long', 'Very long'], WHO = ['Ben', 'Ally', 'Anyone free']
+export default {
+  owner: 'salons and spas', name: 'Kanto Salon', face: 'syne', fw: 800, fs: .74, layout: 'left', ticket: 'fold', flip: true,
+  vars: { bg: '#cbb8f0', ink: '#1a0d33', pop: '#1a0d33', popink: '#ffffff', paper: '#1a0d33', pink: '#ffffff', desk: '#f0e94a', dink: '#1a0d33', bub: '#3a2a5e', bubink: '#ffffff', r: '40px' },
+  head: 'Try the cut before the scissors do', lead: 'Pull the length, change the color, then show your stylist exactly this.', cta: 'Book this look',
+  formh: 'Save your chair', team: 'front desk', crewh: 'What your front desk sees', job: 'Look card', whatLabel: 'Look',
+  steps: [['Confirm', 'Confirmed for {t}. Your stylist has seen your look.', 'Confirmed'], ['Remind', 'A reminder: we’ll see you {t}. Please come with dry hair.', 'Reminded'], ['Finish', 'Looking good! Thank you for coming.', 'Out the door, happy']],
+  late: 'Your stylist is running about 20 minutes late. Please come a little later.', after: ['Send the refresh date', 'Hi {n}, it’s been about three months since your {s}. Time for a refresh?'],
+  rest: [['Mia, copper bob', 'With Ally'], ['Santos family, 3 cuts', '2 of 3 done']],
+  mk: ['#7a5cff', '#ffd23e'], mark: '<path d="M30 12l36 56M90 12L54 68" fill="none" stroke-width="12" stroke-linecap="round"/><circle class="b" cx="42" cy="88" r="17"/><circle class="b" cx="78" cy="88" r="17"/>',
+  css: `.hair{transition:fill .35s,d .35s var(--e)}.sw{display:flex;flex-wrap:wrap;gap:10px}.sw button{width:50px;height:50px;border-radius:50%;border:4px solid #cbb8f0;box-shadow:0 0 0 3px transparent;background:var(--c);transition:transform .25s var(--spring),box-shadow .2s}.sw button[aria-pressed=true]{box-shadow:0 0 0 4px #1a0d33;transform:scale(1.08)}.stage svg{max-width:640px;margin:auto}.snip{animation:snip .35s 2}@keyframes snip{50%{opacity:0;transform:translateY(8px)}}`,
+  mount(c) {
+    let col = 2, len = 2, who = 0
+    c.svg(`<circle cx="320" cy="310" r="292" fill="#f0e94a"/><clipPath id="mir"><path d="M28-60h584v370a292 292 0 0 1-584 0z"/></clipPath><g clip-path="url(#mir)"><path class="hair" id="back"/><path d="M272 380h96v86c60 16 118 34 142 150H130c24-116 82-134 142-150z" fill="#c98560"/><path d="M272 400q48 40 96 0v32q-48 40-96 0z" fill="#a96643"/><path d="M130 620c10-76 60-104 112-120 24 34 132 34 156 0 52 16 102 44 112 120z" fill="#1a0d33"/><path d="M214 236c0-76 40-126 106-126s106 50 106 126c0 92-46 172-106 172s-106-80-106-172z" fill="#dd9a72"/><path d="M244 236q24-16 46 0M350 236q22-16 46 0" stroke="#1a0d33" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M248 266q20 18 42 0M350 266q22 18 42 0" stroke="#1a0d33" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M322 262q12 40-8 46" stroke="#b56f49" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M288 344q32 24 64 0-32-12-64 0z" fill="#b3123f"/><circle cx="246" cy="312" r="17" fill="#e9836b" opacity=".5"/><circle cx="394" cy="312" r="17" fill="#e9836b" opacity=".5"/><path class="hair" id="front"/><path id="hl" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".28"/></g>`, '0 0 640 620', 'A portrait showing the hair you chose')
+    const y = [250, 372, 456, 556, 660]
+    const shape = () => {
+      const b = y[len], w = [118, 150, 158, 166, 172][len], v = COL[col][1]
+      c.q('#back').setAttribute('d', `M320 62C228 62 ${320 - w} 130 ${320 - w} 236C${318 - w} ${b - 60} ${300 - w} ${b - 30} ${316 - w} ${b}C${360 - w} ${b + 20} 256 ${b + 6} 262 ${Math.min(b, 400)}L378 ${Math.min(b, 400)}C384 ${b + 6} ${280 + w} ${b + 20} ${324 + w} ${b}C${340 + w} ${b - 30} ${322 + w} ${b - 60} ${320 + w} 236C${320 + w} 130 412 62 320 62z`)
+      c.q('#front').setAttribute('d', len ? `M320 78C226 76 198 146 196 250C${200} 300 ${206} 330 214 ${Math.min(b - 30, 420)}C228 330 226 268 246 218C300 206 338 176 352 136C372 180 400 204 416 226C424 280 420 330 428 ${Math.min(b - 30, 420)}C440 330 444 300 444 250C442 146 414 76 320 78z` : 'M320 66C226 62 198 136 206 246C216 236 220 226 228 206C292 212 368 190 396 146C402 180 412 200 424 210L434 246C446 140 414 64 320 66z')
+      c.q('#hl').setAttribute('d', len ? `M232 168q22-52 70-62M${336 - w} ${Math.min(b - 40, 440)}q-14-70 2-150` : 'M240 150q24-44 70-50'); c.all('.hair').forEach((h) => { h.style.fill = v })
+    }
+    const draw = () => { shape(); const p = 350 + (COL[col][2] ? COL[col][2] + [0, 0, 300, 700, 1200][len] : 0), [n] = COL[col]; c.set({ title: `${LEN[len]}, ${n.toLowerCase()}`, price: p, info: COL[col][2] ? 'Cut and color. Longer hair uses more color, so we confirm after a look at yours.' : 'Wash, cut and blow-dry.', ask: `a ${LEN[len].toLowerCase()} cut in ${n.toLowerCase()}`, short: COL[col][2] ? 'cut and color' : 'haircut', rows: [['Stylist', WHO[who]], ['Time', COL[col][2] ? 'About 3 hours' : 'About 1 hour']] }) }
+    c.range('Length', 0, 4, 2, (v) => LEN[v], (v) => { len = v; draw() })
+    const sw = c.el('div', { className: 'sw' }); sw.setAttribute('role', 'group'); sw.setAttribute('aria-label', 'Color'); COL.forEach(([n, v], i) => { const b = c.el('button', { type: 'button', onclick: () => { col = i; [...sw.children].forEach((x, j) => x.setAttribute('aria-pressed', i === j)); draw() } }); b.style.setProperty('--c', v); b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', i === col); sw.append(b) }); c.ctl.append(sw)
+    c.chips('Stylist', WHO, (i) => { who = i; draw() })
+  },
+}
