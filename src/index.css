@@ -25,6 +25,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:non
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;align-items:end}
 h1{font-size:clamp(52px,9.6vw,136px);line-height:.88}
 .intro p{font-size:clamp(18px,1.7vw,22px);line-height:1.4}
+.clinic{margin-top:16px;font-size:18px}.clinic a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .cta a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:4px;font-size:17px;font-weight:700;text-decoration:none;border:2px solid #fff}
 .cta a:first-child{background:var(--sun);border-color:var(--sun);color:var(--ink)}.cta a:hover{background:#fff;border-color:#fff;color:var(--ink)}

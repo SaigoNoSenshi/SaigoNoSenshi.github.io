@@ -56,6 +56,9 @@ export default function App() {
               <Magnetic href={`mailto:${links.email}`}>Email me</Magnetic>
               <a href="#work">Try the demos</a>
             </p>
+            <p className="clinic">
+              Run a clinic? <a href="/clinic/">See a sample clinic website</a>
+            </p>
           </div>
         </div>
         <Clock />

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanto Dental, a sample clinic website by JP Betis</title>
+<meta name="description" content="A working sample website for a made-up neighborhood dental clinic. Tap the tooth, pick a time, and see exactly what the front desk receives.">
+<meta name="theme-color" content="#ffb9c1">
+<meta property="og:title" content="Tap the tooth. The dentist knows before you arrive.">
+<meta property="og:description" content="A working sample website for a made-up dental clinic, by JP Betis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saigonosenshi.github.io/clinic/">
+<meta property="og:image" content="https://saigonosenshi.github.io/clinic/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237d1231'/%3E%3Cpath d='M9 7c3-2 4 0 7 0s4-2 7 0c4 3 1 9 0 12-1 4-1 7-3 7s-2-6-4-6-2 6-4 6-2-3-3-7C8 16 5 10 9 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="sample">This is a sample website for a made-up clinic. <a href="#owners">Want one for yours?</a></p>
+<header>
+  <a class="brand" href="#top">Kanto Dental</a>
+  <nav aria-label="Main"><a href="#prices">Prices</a><a href="#find">Hours and location</a></nav>
+  <a class="btn" href="#visit">Request a visit</a>
+</header>
+<main id="top">
+  <section class="mouth" aria-labelledby="h1">
+    <svg id="chart" role="group" aria-label="Tooth chart. Use the arrow keys to move between teeth and Enter to mark one."></svg>
+    <div class="inside">
+      <h1 id="h1">Tap the tooth that bothers you</h1>
+      <p id="picked" aria-live="polite">The dentist will know which one before you arrive.</p>
+      <a class="btn mint" id="go" href="#visit">Just need a cleaning?</a>
+    </div>
+  </section>
+  <p class="mirror">Like a mirror, your right is on the right.</p>
+
+  <section id="visit" class="visit">
+    <form id="form" novalidate>
+      <h2>Request a visit</h2>
+      <p class="lead">Pick what suits you. It’s final once our front desk confirms.</p>
+      <fieldset id="f-why"><legend>What’s it for?</legend><div class="opts" id="why"></div><p class="err" id="e-why"></p></fieldset>
+      <p id="care" class="care" hidden>If you have trouble breathing or swallowing, or bleeding that won’t stop, don’t wait for a visit. Call 911 or go to the nearest emergency room.</p>
+      <div class="teeth"><b>Marked teeth</b><p id="marked"></p></div>
+      <fieldset id="f-day"><legend>Which day?</legend><div class="opts days" id="day"></div><p class="err" id="e-day"></p></fieldset>
+      <fieldset id="f-time"><legend>What time?</legend><div class="opts" id="time"></div><p class="err" id="e-time"></p></fieldset>
+      <div class="name"><label for="who">First name</label><input id="who" name="who" autocomplete="off" maxlength="30" aria-describedby="hint e-who"><small id="hint">Use a made-up name. Nothing you type leaves this page.</small><p class="err" id="e-who"></p></div>
+      <button class="btn big">Request this visit</button>
+      <p id="sent" class="sent" role="status"></p>
+    </form>
+    <div class="desk"><div class="stay">
+      <h2 id="deskh">What the front desk gets</h2>
+      <p class="lead">Patients wouldn’t see this part. It’s here so clinic owners can.</p>
+      <div id="inbox"></div>
+    </div></div>
+  </section>
+
+  <section id="prices" class="prices">
+    <div><h2>What it costs</h2><p class="lead">Open any treatment to see what moves the price up or down. The dentist tells you the final amount before starting.</p><p class="lead">All prices here are made up.</p></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="find" class="find">
+    <div>
+      <h2 id="open">Open Monday to Saturday</h2>
+      <table><caption class="vh">Clinic hours</caption><tbody id="hours"></tbody></table>
+      <p>We’re on the corner, across from the jeepney stop and beside the bakery. Come up the ramp on the bakery side if stairs are difficult.</p>
+    </div>
+    <svg class="map" viewBox="0 0 640 440" role="img" aria-label="Sketch map. The clinic is on the corner of two streets, beside a bakery and across from a jeepney stop.">
+      <rect width="640" height="440" fill="#ffd9dd"/>
+      <path d="M-20 286L660 226M214 -20L262 460" stroke="#fff" stroke-width="66"/>
+      <path d="M-20 286L660 226M214 -20L262 460" stroke="#f3a9b2" stroke-width="3" stroke-dasharray="16 14"/>
+      <path d="M278 82l112-9 9 124-112 9z" fill="#7d1231"/><path d="M416 72l110-9 9 122-110 9z" fill="#ffc83d"/>
+      <path d="M568 60l90-7 9 121-90 7zM40 40l126-10 11 208-126 11zM300 300l130-11 7 160-130 0zM462 286l190-16 6 180-186 0zM50 334l146-13 6 130-146 0z" fill="#ffb9c1"/>
+      <path d="M318 122c10-7 14 0 24-1s13-9 23-3c13 9 4 28 1 38s-2 23-9 24-8-19-15-18-5 20-12 20-9-10-13-22-13-30 1-38z" fill="#fff"/>
+      <g font-family="Gabarito,sans-serif" font-weight="700" font-size="21" fill="#3a0a1a"><text x="434" y="135" transform="rotate(-5 434 135)">Bakery</text><text x="296" y="368" transform="rotate(-5 296 368)">Jeepney stop</text></g>
+      <g transform="translate(298 302) rotate(-5)"><path d="M0 6a6 6 0 016-6h64a6 6 0 016 6v6h18a6 6 0 016 6v12H0z" fill="#0c7a63"/><path d="M-3 0h82" stroke="#ffc83d" stroke-width="5" stroke-linecap="round"/><rect x="8" y="6" width="16" height="10" fill="#c9f5e6"/><rect x="29" y="6" width="16" height="10" fill="#c9f5e6"/><rect x="50" y="6" width="16" height="10" fill="#c9f5e6"/><circle cx="20" cy="31" r="7" fill="#3a0a1a"/><circle cx="80" cy="31" r="7" fill="#3a0a1a"/></g>
+    </svg>
+  </section>
+
+  <section id="owners" class="owners">
+    <h2>Own a clinic? This could carry your name.</h2>
+    <div class="cols">
+      <p>Yours would have your real services, prices, branches, photos, dentists and Google reviews. Requests would reach your staff by email or in a simple list, and nothing would be booked until they confirm it.</p>
+      <p>I’m JP Betis, a web developer from Las Piñas. I’ll make a free one-page sample for your clinic first, so you can decide from something real.</p>
+    </div>
+    <a class="btn mint big" href="mailto:jpaulbetis@gmail.com?subject=A%20sample%20website%20for%20my%20clinic">Email me about your clinic</a>
+    <a class="plain" href="https://saigonosenshi.github.io/">See my other work</a>
+  </section>
+</main>
+
+<button id="ask" class="btn ask" type="button" aria-haspopup="dialog">Ask<span>&nbsp;a question</span></button>
+<dialog id="chat" aria-labelledby="chath">
+  <div class="bar"><div><h2 id="chath">Ask Kanto Dental</h2><small>Automated assistant. Staff answer health questions.</small></div><button type="button" id="shut" aria-label="Close chat">Close</button></div>
+  <div id="log" role="log" aria-live="polite"></div>
+  <div id="quick"></div>
+  <form id="say"><input id="msg" maxlength="300" autocomplete="off" aria-label="Your question" placeholder="Magkano po ang cleaning?"><button class="btn mint">Send</button></form>
+</dialog>
+<noscript><p class="sample">The tooth chart and request form need JavaScript.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
