@@ -13,11 +13,11 @@ function clean(o){const n=FRESH(),I=(v,a,b,d)=>Number.isFinite(+v)&&v!==null&&ty
  for(const k of['easy','mute','voice','music','rest'])if(typeof o[k]==='boolean')n[k]=o[k];
  for(let i=0;i<20;i++){const q=L(obj(o.gears)[i],v=>[0,1,2].includes(v));if(q.length)n.gears[i]=q;const b=I(obj(o.best)[i],0,99999,0);if(b)n.best[i]=b;if(obj(o.told)[i])n.told[i]=1}
  for(const k in WARD)n.own[k]=L(obj(o.own)[k],v=>Number.isInteger(v)&&v>=0&&v<WARD[k].length);
- const h=obj(o.hero);n.hero.name=T(h.name,14);for(const[k,l]of[['f',FUR],['c',COAT],['b',BOOT]])n.hero[k]=I(h[k],0,l.length-1,0);for(const k in WARD){const v=I(h[k],0,WARD[k].length-1,n.hero[k]);n.hero[k]=!WARD[k][v][1]||n.own[k].includes(v)?v:0}
+ const h=obj(o.hero);n.hero.name=T(h.name,18);for(const[k,l]of[['f',FUR],['c',COAT],['b',BOOT]])n.hero[k]=I(h[k],0,l.length-1,0);for(const k in WARD){const v=I(h[k],0,WARD[k].length-1,n.hero[k]);n.hero[k]=!WARD[k][v][1]||n.own[k].includes(v)?v:0}
  for(const t of TOOLS){const v=I(obj(o.tools)[t.id],0,t.cost.length,0);if(v)n.tools[t.id]=v}
  for(const k in SUBJ){if(k in obj(o.subj))n.subj[k]=o.subj[k]?1:0;const s=obj(o.stats)[k];if(Array.isArray(s)){const a=I(s[0],0,99999,0);n.stats[k]=[a,I(s[1],0,a,0)]}}
  const q=v=>Q.some(x=>x.id===v);n.book=L(o.book,q);n.miss=L(o.miss,q);n.seen=L(o.seen,q);n.words=L(o.words,v=>WORDS.flat().some(w=>w[0]===v));n.friends=L(o.friends,v=>[0,1,2,3,4].includes(v));
- const m=obj(o.me);n.me={name:T(m.name,14),like:I(m.like,-1,LIKES.length-1,-1),learn:SUBJ[m.learn]?m.learn:'',met:m.met?1:0,day:T(m.day,12)};return n}
+ const m=obj(o.me);n.me={name:T(m.name,18),like:I(m.like,-1,LIKES.length-1,-1),learn:SUBJ[m.learn]?m.learn:'',met:m.met?1:0,day:T(m.day,12)};return n}
 try{S=clean(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const nm=()=>S.hero.name||ANIMALS[S.hero.a][0],kid=()=>S.me.name||nm(),like=()=>LIKES[S.me.like]||null,fill=s=>s.replace(/\{n\}/g,kid()),tool=k=>S.tools[k]||0,who=()=>S.easy||tool('brolly')?'float':'plain',owns=(k,i)=>!WARD[k][i][1]||S.own[k].includes(i);
@@ -123,7 +123,7 @@ function danger(p,W,t){
 let mode='title',W,p,t=0,spring=100,cogs=0,gears=[],letters=[],inv=0,hits=0,combo=0,comboT=0,streak=0,right=0,cam=0,camY=0,shake=0,parts=[],lvl=0,endT=0,clock=0,trail=[],place=0,cut=null,bub=null,anim={spin:0,sq:0,sv:0,ouch:0},Z=1,bar=0,ringing=[],bossX=0,bossMood=0,tapped={},bonus=0;
 const inp={jump:false,down:false,held:false,downHeld:false};
 const inRun=()=>['run','cut','talk','quiz','pause','end'].includes(mode)&&!!W&&!W.show;
-function scene(i){place=i;W=build({...LV[i*4],n:4,d:1},9);W.show=1;W.T=[];p=spawn();cam=0;camY=0;tapped={}}
+function scene(i){place=i;W=build({...LV[i*4],n:4,d:1},9);W.show=1;W.T=[];W.P=[{x:-400,y:0,w:4e5,g:1}];W.end=39e4;p=spawn();cam=0;camY=0;tapped={}}
 function start(i){
  lvl=i;const L={...(i<0?NIGHT:LV[i])};if(i<0)L.dist=Math.random()*5|0;L.boss=i>=0&&i%4===3;if(S.easy)L.v*=.8;
  const b=Math.max(0,S.band),un=WORDS[b].filter(w=>!S.words.includes(w[0])),w=i<0?null:un[0]&&i%7<5?un[0]:WORDS[b][i%WORDS[b].length];

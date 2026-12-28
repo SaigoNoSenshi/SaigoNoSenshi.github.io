@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Puddle Parade is a children's running and learning game. The player dresses up an animal hero in a raincoat and wellies, then runs through five giant garden worlds, waking flowers, collecting letters, answering science, number, word and world questions, and ringing bells to befriend five grumpy sleepers. It has unlockable heroes, hats, pets and gadgets, a nature book, a snail guide who asks about the player to personalise the game, a gentle mode where you can't lose, and a grown-ups page. Also: kids' platformer, auto-runner, educational game, dress-up.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Nunito:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <meta name="theme-color" content="#58bfe0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Puddle Parade">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 </head>
@@ -35,7 +35,7 @@
 <section id="chat" class="scr" hidden aria-labelledby="cQ">
   <div class="cbox"><div class="chead"><canvas id="cM" width="300" height="300" aria-hidden="true"></canvas><h2 id="cQ" aria-live="polite"></h2></div>
   <div id="cA"></div>
-  <div class="row"><button id="cB">Back</button><button id="cR">Read it to me</button><span class="pips" id="cN" aria-hidden="true"></span><span class="sp"></span><button id="cS">Skip</button></div></div>
+  <div class="row cnav"><button id="cB">Back</button><button id="cR" class="ico" aria-label="Read it to me"></button><span class="pips" id="cN" aria-hidden="true"></span><span class="sp"></span><button id="cS">Skip</button></div></div>
 </section>
 
 <section id="map" class="scr" hidden>
@@ -50,7 +50,7 @@
 <section id="dress" class="scr sheet" hidden>
   <div class="top"><button class="ico home" aria-label="Home"></button><h2>Dress up</h2><span class="sp"></span><span class="purse"></span></div>
   <div class="mk"><div class="stage"><canvas id="look" width="640" height="640" aria-label="Your hero"></canvas>
-    <label for="nm">Hero's name</label><input id="nm" maxlength="14" autocomplete="off" spellcheck="false">
+    <label for="nm">Hero's name</label><input id="nm" maxlength="18" autocomplete="off" spellcheck="false">
     <button class="go" id="dPlay">Ready to splash!</button></div>
   <div><div class="tabs" id="tabs" role="tablist"></div><div class="tiles" id="tiles"></div><div id="buy" aria-live="polite"></div></div></div>
 </section>
@@ -73,15 +73,15 @@
 
 <div id="talk" class="over" hidden role="dialog" aria-label="Talking"><div class="say"><canvas id="face" width="300" height="300" aria-hidden="true"></canvas><div class="bub"><b id="tW"></b><p id="tT"></p><div class="row"><button class="go" id="tN">Next</button><button id="tS">Skip</button></div></div></div></div>
 
-<div id="quiz" class="modal" hidden role="dialog" aria-labelledby="qQ"><div class="box q"><div class="qt"><span id="qS"></span><button id="qR">Read it to me</button></div><h2 id="qQ"></h2><div id="qP" aria-hidden="true"></div><div id="qA"></div><p id="qF" role="status"></p><button class="go" id="qC" hidden>Keep running</button></div></div>
+<div id="quiz" class="modal" hidden role="dialog" aria-labelledby="qQ"><div class="box q"><div class="qt"><span id="qS"></span><button id="qR" class="ico" aria-label="Read it to me"></button></div><h2 id="qQ"></h2><div id="qP" aria-hidden="true"></div><div id="qA"></div><p id="qF" role="status"></p><button class="go" id="qC" hidden>Keep running</button></div></div>
 
 <div id="pause" class="modal" hidden role="dialog" aria-label="Paused"><div class="box"><h2>Having a rest</h2><p>Jump: tap, Space or up. Jump again in the air. Slide: down.</p>
-  <div class="row"><button class="go" id="bRes">Keep going</button><button class="again">Start again</button><button class="routes">Paths</button></div><div class="row"><button class="tog" data-k="music"></button><button class="tog" data-k="voice"></button><button class="tog" data-k="mute"></button></div></div></div>
+  <div class="acts"><button class="go" id="bRes">Keep going</button><button class="again">Start again</button><button class="routes">Paths</button></div><div class="togs"><button class="tog" data-k="music"></button><button class="tog" data-k="voice"></button><button class="tog" data-k="mute"></button></div></div></div>
 
 <div id="end" class="modal" hidden role="dialog" aria-labelledby="eT"><div class="box"><div id="eS"></div><h2 id="eT"></h2><p id="eP"></p><div id="eW"></div><dl id="eD"></dl><p id="eU"></p>
-  <div class="row"><button class="go" id="bNext">Next path</button><button class="again">Play again</button><button class="routes">Paths</button></div></div></div>
+  <div class="acts"><button class="go" id="bNext">Next path</button><button class="again">Play again</button><button class="routes">Paths</button></div></div></div>
 
 <canvas id="iris" aria-hidden="true"></canvas>
-<script src="js/data.js?v=3"></script><script src="js/engine.js?v=3"></script><script src="js/packs.js?v=3"></script><script src="js/audio.js?v=3"></script><script src="js/art.js?v=3"></script><script src="js/scene.js?v=3"></script><script src="js/ui.js?v=3"></script>
+<script src="js/data.js?v=4"></script><script src="js/engine.js?v=4"></script><script src="js/packs.js?v=4"></script><script src="js/audio.js?v=4"></script><script src="js/art.js?v=4"></script><script src="js/scene.js?v=4"></script><script src="js/ui.js?v=4"></script>
 </body>
 </html>
