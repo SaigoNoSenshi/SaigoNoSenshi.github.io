@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A working sample for caterers, by JP Betis</title>
+<meta name="description" content="Send a request as a customer, then answer it as the kitchen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#8a3208">
+<meta property="og:title" content="A working sample for caterers, by JP Betis">
+<meta property="og:description" content="Send a request as a customer, then answer it as the kitchen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://saigonosenshi.github.io/demo/catering/">
+<meta property="og:image" content="https://saigonosenshi.github.io/demo/catering/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/demo/style.css?v=1">
+</head>
+<body data-trade="catering" style="--a:#8a3208;--b:#ffe9a6">
+<p class="note" id="note">A sample by JP Betis for caterers. The business is made up, and nothing you enter is sent.</p>
+<header class="top"><div><p class="biz" id="biz">Kanto Kitchen Catering</p><h1>Pick the menu, see the price</h1><p class="how">Send a request like a customer would, then answer it from the kitchen side. All prices are samples.</p></div><svg class="art" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 84a48 48 0 0 1 96 0z"/><circle class="b" cx="60" cy="28" r="9"/><rect class="b" x="4" y="88" width="112" height="13" rx="6"/></svg></header>
+<div class="tabs" aria-label="Side to show"><button type="button" data-v="customer" aria-pressed="true">Customer</button><button type="button" data-v="team" aria-pressed="false">Kitchen</button></div>
+<main class="work" data-view="customer">
+<section class="panel customer" aria-labelledby="ch"><h2 id="ch">What your customer sees</h2>
+<form id="form" novalidate>
+<fieldset><legend>What do you need?</legend><div class="svc" id="svc"></div></fieldset>
+<fieldset><legend id="ask"></legend><div class="chips" id="opts"></div></fieldset>
+<fieldset><legend>When?</legend><div class="chips" id="slots"></div></fieldset>
+<fieldset><legend><label for="n" id="wholabel">Your name</label></legend><input type="text" id="n" name="n" maxlength="30" autocomplete="off" aria-describedby="err"></fieldset>
+<p class="total"><span>Sample price</span><span id="sum"></span></p><p class="err" id="err" role="alert"></p>
+<button class="go">Send request</button></form>
+<div id="done" tabindex="-1" hidden><ul class="chat" id="chat" aria-live="polite"></ul><div class="acts"><button type="button" class="main" id="see">Answer it as the kitchen</button><button type="button" id="again">Start over</button></div></div>
+</section>
+<section class="panel team" aria-labelledby="th"><h2 id="th">What your kitchen sees</h2><p id="told" role="status">Every request in one list, with the next step ready.</p><div id="board"></div></section>
+</main>
+<footer class="foot"><div><h2>Want one with your real services?</h2><p>I can make a free one-page sample with your own prices, hours and photos. Reply to my message and tell me what to change.</p><p class="links"><a href="/">See my portfolio</a><a href="mailto:jpaulbetis@gmail.com">jpaulbetis@gmail.com</a></p></div></footer>
+<script type="module" src="/demo/app.js?v=1"></script>
+</body></html>

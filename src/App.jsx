@@ -57,7 +57,7 @@ export default function App() {
               <a href="#work">Try the demos</a>
             </p>
             <p className="clinic">
-              Run a clinic? <a href="/clinic/">See a sample clinic website</a>
+              Run a local business? <a href="/demo/">Try a working sample for your trade</a>
             </p>
           </div>
         </div>
