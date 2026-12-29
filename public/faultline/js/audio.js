@@ -3,7 +3,9 @@
 const Snd = {
   c: null, on: false,
   init() {
-    if (this.c) { if (this.c.state !== 'running') this.c.resume().catch(() => { }); return; }
+    /* Phones only unlock audio on touch release, click or key press, so ui.js calls this on every one of those. */
+    this.media(); if (this.c && this.on) { if (this.c.state !== 'running') this.c.resume().catch(() => { }); return; }
+    if (this.c) { this.c.close?.().catch?.(() => { }); this.c = null; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let c; try { c = this.c = new AC(); } catch (e) { return; }
     c.resume().catch(() => { });
     const G = (v, to) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
@@ -21,6 +23,15 @@ const Snd = {
     this.tb = c.createOscillator(); this.tb.type = 'sine'; this.tbg = G(0, this.world); this.tb.connect(this.tbg); this.tb.start();
     this.on = true; this.nextT = c.currentTime + .1; this.step = 0;
   },
+  /* iPhone: play as media, so the ring/silent switch does not mute the game */
+  media() {
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) { }
+    if (!/iP(hone|ad|od)/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) return;
+    if (!this.tag) { const n = 4000, b = new DataView(new ArrayBuffer(44 + n)), w = (o, s) => { for (let i = 0; i < s.length; i++) b.setUint8(o + i, s.charCodeAt(i)); }; w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true); for (let i = 0; i < n; i++) b.setUint8(44 + i, 128); const a = this.tag = document.createElement('audio'); a.src = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); a.loop = true; a.setAttribute('playsinline', ''); }
+    if (this.tag.paused) this.tag.play().catch(() => { });
+  },
+  status() { return !this.c ? 'Sound has not started yet.' : this.c.state === 'running' ? 'Sound is running. If you hear nothing, raise the media volume and check Bluetooth.' : 'Your browser is still blocking sound. Tap Test sound again.'; },
+  test() { this.init(); this.vol(); this.pick(); setTimeout(() => this.boost(), 350); setTimeout(() => this.boom(.6), 900); },
   vol() { if (!this.c) return; this.sfx.gain.value = Save.d.opt.sfx; this.mus.gain.value = Save.d.opt.music * .55; },
   set(p, v, k = .05) { p.setTargetAtTime(v, this.c.currentTime, k); },
   /* continuous vehicle sound */
