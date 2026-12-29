@@ -7,8 +7,8 @@
    - tyres:     friction circle, sqrt(ax^2 + ay^2) <= mu*N/m, with mu falling off when cold or cooked
    - heat:      C dT/dt = work done by friction - h(v)(T - Tair), Newton's law of cooling, for tyres, brakes and engine
    - impacts:   impulse J = (1+e) vrel m1 m2/(m1+m2); damage comes from the kinetic energy that disappears */
-const G0 = 9.81, SURF = {
-  meridian: { T: 19, mu: .93, n: 'Wet asphalt' }, saltline: { T: 41, mu: .97, n: 'Dusty asphalt' }, whiteout: { T: -14, mu: .93, n: 'Studded, packed snow' }, caldera: { T: 58, mu: .98, n: 'Hot basalt' }, zeromercy: { T: 4, mu: 1, n: 'Magnetic deck' },
+let G0 = 9.81; const SURF = {
+  meridian: { T: 19, mu: 1, n: 'Wet asphalt' }, saltline: { T: 41, mu: 1, n: 'Dusty asphalt' }, whiteout: { T: -14, mu: .97, n: 'Studded, packed snow' }, caldera: { T: 58, mu: .98, n: 'Hot basalt' }, zeromercy: { T: 4, mu: 1, n: 'Magnetic deck' },
 };
 const MASS = { kestrel: 1050, morrow: 1260, vulk: 1480, sable: 950, oni: 1120, zero: 900 };
 /* wings are real trade-offs: extra downforce area, extra drag area (m^2) */
@@ -26,7 +26,7 @@ const Phys = {
   load(c, f, air) { const v2 = c.v * c.v, df = .5 * air.rho * c.ph.cl * v2 / c.ph.m; c.df = df; return G0 * f.U.y + v2 * f.kU + df + (f.mag ? 7 : 0); },
   muT: T => clamp(1 - ((T - 92) / 150) ** 2 * .55, .72, 1),
   heat(c, dt, air, q) {
-    const v = c.v, m = c.ph.m, h = c.heat; h.tyre += dt * ((.014 * m * q.N * v + m * q.lat * v * Math.sin(Math.min(1, q.slip)) * .12 + q.spin * 60000) / 30000 - (160 + 4.5 * v) * (h.tyre - air.T) / 30000);
+    const v = c.v, m = c.ph.m, h = c.heat; h.tyre += dt * ((.014 * m * q.N * v + m * q.lat * v * Math.sin(Math.min(1, q.slip)) * .12 + q.spin * 60000) / 30000 - (160 + 4.5 * v + (air.wet || 0) * 170) * (h.tyre - air.T) / 30000);
     h.brake += dt * (m * q.brk * v * .9 / 17000 - (45 + 3.4 * v) * (h.brake - air.T) / 17000);
     h.engine += dt * ((q.P * .24 + 9000) / 52000 - clamp((h.engine - 76) / 24, .15, 1) * (620 + 30 * v) * (h.engine - air.T) / 52000); h.engine = Math.max(h.engine, air.T);
   },

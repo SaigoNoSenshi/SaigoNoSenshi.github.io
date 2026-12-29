@@ -43,15 +43,15 @@ class World {
     const t = this.t, d = this.def, [map, rm, nm] = roadTextures(d.road), n = t.n, NX = 4;
     /* tiles are unshared so the surface can break apart behind you; vS = distance, vT = surface kind */
     const mat = this.roadMat = stdMat({ map, roughnessMap: rm, normalMap: nm, normalScale: new THREE.Vector2(.55, .55), metalness: d.road.wet ? .12 : 0, roughness: 1, envMapIntensity: d.road.wet ? 1.5 : .8, side: THREE.DoubleSide }, {
-      vp: 'attribute vec4 aD;varying vec4 vD;', fp: 'varying vec4 vD;uniform vec3 uAcc,uWall;uniform float uSpd;',
-      v: `vD=aD;{float s=aD.x;if(s<uFront.x&&s>uFront.y&&s<uFront.z){float r=aD.w;float k=max(0.,(uFront.x-s)*.045-r*.9);transformed.y-=k*k*7.+k*fract(r*17.3+aD.z)*3.;transformed.x+=k*(fract(r*7.7)-.5)*5.;transformed.z+=k*(fract(r*13.1)-.5)*5.;}}`,
+      vp: 'attribute vec4 aD;varying vec4 vD;uniform vec2 uWave;', fp: 'varying vec4 vD;uniform vec3 uAcc,uWall;uniform float uSpd,uWet;',
+      v: `vD=aD;{float wd=(aD.x-uWave.x)/9.;transformed.y+=uWave.y*exp(-wd*wd)*(1.5+aD.w*.8);}{float s=aD.x;if(s<uFront.x&&s>uFront.y&&s<uFront.z){float r=aD.w;float k=max(0.,(uFront.x-s)*.045-r*.9);transformed.y-=k*k*7.+k*fract(r*17.3+aD.z)*3.;transformed.x+=k*(fract(r*7.7)-.5)*5.;transformed.z+=k*(fract(r*13.1)-.5)*5.;}}`,
       c: `float kd=vD.y;if(kd>1.5&&kd<2.5){float st=step(.5,fract(vD.x/7.));diffuseColor.rgb=uWall*(.62+.5*vn(vec2(vD.x*.8,vD.z*9.)));if(vD.z>.62)diffuseColor.rgb=mix(uWall*.4,uAcc,st);diffuseColor.rgb*=.8+.2*step(.03,fract(vD.x/3.5));}
           else if(kd>2.5&&kd<3.5){diffuseColor.rgb=uWall*.35;}else if(kd>3.5){float rb=step(.86,fract(vD.x/10.5));diffuseColor.rgb=mix(uWall*.3,uWall*.6,rb);}`,
-      r: 'if(vD.y>1.5)roughnessFactor=.72;',
+      r: 'if(vD.y>1.5)roughnessFactor=.72;else{float pd=smoothstep(.35,.62,fbm(vWp.xz*.11)+uWet*.35-.12)*uWet;roughnessFactor=mix(roughnessFactor,.07,pd*.92);diffuseColor.rgb*=1.-.42*uWet*.6-.25*pd;}',
       e: `if(kd>.5&&kd<1.5){float x=vD.z*2.-1.;float ed=smoothstep(.06,.0,abs(abs(x)-.93));float ch=step(.72,fract(vD.x/14.-abs(x)*.55-uTime*1.6))*step(abs(x),.5)*step(.12,abs(x));totalEmissiveRadiance+=uAcc*(ed*2.6+ch*.75);}
           if(kd>1.5&&kd<2.5&&vD.z>.93)totalEmissiveRadiance+=uAcc*.55;
           if(kd>3.5){float l=smoothstep(.045,.02,abs(vD.z-.25))+smoothstep(.045,.02,abs(vD.z-.75));totalEmissiveRadiance+=mix(vec3(1.,.8,.55),uAcc,.35)*l*step(.35,fract(vD.x/21.))*3.2;}` });
-    mat.userData.u = { uAcc: { value: new C3(d.accent) }, uWall: { value: new C3(d.wall) }, uSpd: { value: 0 } };
+    mat.userData.u = { uAcc: { value: new C3(d.accent) }, uWall: { value: new C3(d.wall) }, uSpd: { value: 0 }, uWet: { value: 0 } };
     const CH = 88, P = (i, x, y, o) => { const a = i * 3; o.push(t.P[a] + t.R[a] * x + t.U[a] * y, t.P[a + 1] + t.R[a + 1] * x + t.U[a + 1] * y, t.P[a + 2] + t.R[a + 2] * x + t.U[a + 2] * y); };
     for (let c = 0; c < n - 1; c += CH) {
       const pos = [], nor = [], uv = [], ad = [], idx = []; const N3 = (i, sg, w) => { const A = w === 'U' ? t.U : t.R; return [A[i * 3] * sg, A[i * 3 + 1] * sg, A[i * 3 + 2] * sg]; };
@@ -181,7 +181,7 @@ class World {
     this.sky.position.copy(cam.position); if (this.liquid) { this.liquid.position.x = cam.position.x; this.liquid.position.z = cam.position.z; }
     FogU.uTime.value = time; FogU.uFogP.value.y = cam.position.y; FogU.uFogP.value.z = focus.P.y - 6; const v = cam.matrixWorldInverse; FogU.uSunV.value.copy(this.sunDir).transformDirection(v); FogU.uUpV.value.set(0, 1, 0).transformDirection(v);
     this.sun.target.position.copy(focus.P).addScaledVector(focus.T, 16); this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 200);
-    if (this.def.type === 'city' || this.def.type === 'lava') { this.flashN -= dt; if (this.flashN < 0) { this.flashN = 5 + Math.random() * 11; this.flash = 1; if (Snd.on) Snd.thunder(); } } this.flash = Math.max(0, this.flash - dt * 2.4); FogU.uFlash.value = this.flash * (Math.sin(time * 60) > -.3 ? 1 : .35) * .8;
+    if (this.bolt) { this.flashN -= dt; if (this.flashN < 0) { this.flashN = 5 + Math.random() * 11; this.flash = 1; if (Snd.on) Snd.thunder(); } } this.flash = Math.max(0, this.flash - dt * 2.4); FogU.uFlash.value = this.flash * (Math.sin(time * 60) > -.3 ? 1 : .35) * .8;
     if (this.turbines) for (const m of this.turbines) m.rotation.z = time * .8;
     const cp = cam.position; for (const d of this.dyn) d.x.visible = d.c.distanceTo(cp) - d.r < this.q.far;
   }

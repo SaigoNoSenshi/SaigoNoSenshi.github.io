@@ -22,7 +22,7 @@ const mmss = t => { if (t == null || !isFinite(t)) return '--:--.--'; const m = 
 const SAVE_KEY = 'faultline.v1';
 const Save = {
   d: null,
-  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1 }, stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
+  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1, mrace: 'track', mmenu: 'embers', adapt: 1 }, cup: { r: 0, pts: {}, won: 0 }, daily: { last: '', streak: 0 }, tyre: 'all', stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
   load() { const f = this.fresh(); try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j) { for (const k in f) if (k in j) f[k] = (f[k] && typeof f[k] === 'object' && !Array.isArray(f[k])) ? { ...f[k], ...j[k] } : j[k]; } } catch (e) { } this.d = f; if (!f.cars[f.car]) f.car = 'kestrel'; for (const id in f.cars) this.fix(id); },
   fix(id) { const c = CARS.find(c => c.id === id); if (!c) { delete this.d.cars[id]; return; } const base = { up: { engine: 0, turbo: 0, tyres: 0, nitro: 0, armor: 0 }, look: { ...c.look } }; const o = this.d.cars[id] || {}; this.d.cars[id] = { up: { ...base.up, ...o.up }, look: { ...base.look, ...o.look } }; },
   put() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.d)); } catch (e) { } },
@@ -69,7 +69,7 @@ function roadTextures(o) {
 }
 
 /* ---------- material patch: height fog with sun scatter + custom hooks ---------- */
-const FogU = { uFogC: { value: new C3() }, uSunC: { value: new C3() }, uSunV: { value: new V3(0, 1, 0) }, uUpV: { value: new V3(0, 1, 0) }, uFogP: { value: new THREE.Vector4(.001, 0, 0, .6) }, uTime: { value: 0 }, uFront: { value: new THREE.Vector4(-1e6, -1, -1, 0) }, uFlash: { value: 0 } };
+const FogU = { uFogC: { value: new C3() }, uSunC: { value: new C3() }, uSunV: { value: new V3(0, 1, 0) }, uUpV: { value: new V3(0, 1, 0) }, uFogP: { value: new THREE.Vector4(.001, 0, 0, .6) }, uTime: { value: 0 }, uFront: { value: new THREE.Vector4(-1e6, -1, -1, 0) }, uFlash: { value: 0 }, uWave: { value: new THREE.Vector2(-1e6, 0) } };
 const GLSL_NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
