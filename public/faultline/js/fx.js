@@ -35,7 +35,7 @@ class Particles {
 
 class Weather {
   constructor(kind, n) {
-    this.kind = kind; const K = { rain: { v: [2, -46, 0], box: 46, w: .012, st: .02, c: [.75, .82, .95, .42] }, snow: { v: [-9, -7, 3], box: 52, w: .045, st: .006, c: [1, 1, 1, .85] }, ash: { v: [3, -3, 2], box: 56, w: .05, st: .004, c: [.55, .3, .22, .7] }, ember: { v: [9, 5, -4], box: 56, w: .035, st: .012, c: [7, 1.9, .35, .9] }, dust: { v: [17, 0, 6], box: 60, w: .03, st: .012, c: [.9, .72, .5, .35] } }[kind]; this.k = K;
+    this.kind = kind; const K = { rain: { v: [2, -46, 0], box: 46, w: .009, st: .02, c: [.75, .82, .95, .3] }, snow: { v: [-9, -7, 3], box: 52, w: .045, st: .006, c: [1, 1, 1, .85] }, ash: { v: [3, -3, 2], box: 56, w: .05, st: .004, c: [.55, .3, .22, .7] }, ember: { v: [9, 5, -4], box: 56, w: .035, st: .012, c: [7, 1.9, .35, .9] }, dust: { v: [17, 0, 6], box: 60, w: .03, st: .012, c: [.9, .72, .5, .35] } }[kind]; this.k = K;
     const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); const s = new Float32Array(n * 3); for (let i = 0; i < s.length; i++) s[i] = Math.random(); g.setAttribute('seed', new THREE.InstancedBufferAttribute(s, 3)); g.instanceCount = n;
     this.off = new V3(); this.u = { uOff: { value: this.off }, uCam: { value: new V3() }, uSt: { value: new V3() }, uB: { value: K.box }, uW: { value: K.w }, uC: { value: new THREE.Vector4(...K.c) }, uDim: { value: 1 } };
     this.mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: `attribute vec3 seed;uniform vec3 uOff,uCam,uSt;uniform float uB,uW;varying float vA;varying vec2 vU;
