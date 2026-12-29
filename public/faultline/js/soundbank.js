@@ -63,5 +63,8 @@ const STYLES = {
   nightline: { name: 'Night drive', bpm: 112, prog: [0, 0, -4, -4, 3, 3, -2, -2], kick: 'x...x...x...x...', snare: '....X.......X...', hat: '..x...x...x...x.', bass: 'xxxxxxxxxxxxxxxx', arp: [0, 12, 7, 12, 15, 12, 7, 12], pad: 1.5, cut: .7 },
   siege: { name: 'Siege', bpm: 140, prog: [0, 1, 0, 1, 0, -2, 1, 0], kick: 'x..x..x...x..x..', snare: '........X.......', hat: 'xoxoxoxoxoxoxoxo', bass: 'x.xx.x.xx.xx.x.x', arp: [0, 1, 0, 7, 0, 8, 7, 1], pad: .8, cut: 1.5 },
   pulse: { name: 'Pulse', bpm: 128, prog: [0, 0, 3, 3, -4, -4, -2, -2], kick: 'x...x...x...x...', snare: '....x.......x...', hat: '..x...x...x...xo', bass: '..x...x...x..xx.', arp: [0, 3, 7, 10, 12, 10, 7, 3], pad: 1, cut: 1 },
+  deep: { name: 'Deep', bpm: 118, prog: [0, 0, -5, -5, -4, -4, -2, -7], kick: 'x.....x...x.....', snare: '....x.......x.o.', hat: '..o...x...o...x.', bass: 'x.....x.x.......', arp: [0, 7, 14, 12, 19, 14, 12, 7], pad: 1.9, cut: .55 },
+  clockwork: { name: 'Clockwork', bpm: 120, prog: [0, 0, 1, 1, -4, -4, -5, -5], kick: 'x...x...x...x.x.', snare: '........X......o', hat: 'x.x.x.x.x.x.x.x.', bass: 'x.x..x.xx.x..x.x', arp: [0, 3, 7, 11, 12, 11, 7, 3], pad: .8, cut: 1.1 },
+  horizon: { name: 'Horizon', bpm: 150, prog: [0, 0, -4, -4, -7, -7, -2, 1], kick: 'x.....x.x.......', snare: '........X.....o.', hat: 'x.oxx.oxx.oxx.ox', bass: 'xxx.xxx.xxx.xxx.', arp: [0, 12, 19, 24, 19, 12, 7, 12], pad: 2, cut: 1.2 },
   embers: { name: 'Embers', bpm: 88, prog: [0, -4, 3, -2, 0, -4, 5, 3], kick: 'x......x..x.....', snare: '....x.......x...', hat: 'x.o.x.o.x.o.x.oo', bass: 'x.....x...x.....', arp: [0, 7, 15, 14, 12, 7, 3, 7], pad: 1.7, cut: .5 },
 };

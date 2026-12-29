@@ -23,7 +23,7 @@ const Phys = {
     return { m, P, eff, cd, cl, mu, Crr, v, a: P / m / 26, g: mu * 24, n: s.n + up.nitro * .16, h: s.h + up.armor * 22, shift: .11 - up.turbo * .016, flat: .8 + up.turbo * .035, Iz: m * 1.75, brake: 3.1 + up.tyres * .12 };
   },
   /* normal load per kilogram (m/s^2) at the contact patches */
-  load(c, f, air) { const v2 = c.v * c.v, df = .5 * air.rho * c.ph.cl * v2 / c.ph.m; c.df = df; return G0 * f.U.y + v2 * f.kU + df + (f.mag ? 7 : 0); },
+  load(c, f, air) { const v2 = c.v * c.v, df = .5 * air.rho * c.ph.cl * v2 / c.ph.m; c.df = df; return G0 * f.gU + v2 * f.kU + df + (f.mag ? 7 : 0); },
   muT: T => clamp(1 - ((T - 92) / 150) ** 2 * .55, .72, 1),
   heat(c, dt, air, q) {
     const v = c.v, m = c.ph.m, h = c.heat; h.tyre += dt * ((.014 * m * q.N * v + m * q.lat * v * Math.sin(Math.min(1, q.slip)) * .12 + q.spin * 60000) / 30000 - (160 + 4.5 * v + (air.wet || 0) * 170) * (h.tyre - air.T) / 30000);

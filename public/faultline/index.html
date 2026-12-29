@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Faultline Racing</title>
-<meta name="claude:search" content="Faultline Racing is a 3D arcade racing game played in the browser with touch, keyboard or gamepad. The player races rivals, sets time-attack ghosts or outruns a collapsing road across five disaster-themed point-to-point tracks with loops, corkscrews, jumps and moving obstacles, then spends credits on cars, upgrades and paint. Red studio garage, realistic dashboard gauge. Car game, driving game, racer.">
+<meta name="claude:search" content="Faultline Racing is a 3D arcade racing game played in the browser with touch, keyboard or gamepad. The player races rivals, sets time-attack ghosts or outruns a collapsing road across nine disaster-themed point-to-point tracks with loops, corkscrews, jumps and moving obstacles, then spends credits on cars, upgrades and paint. Red studio garage, realistic dashboard gauge. Car game, driving game, racer.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#d8371c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Faultline">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/game.css?v=4">
+<link rel="stylesheet" href="css/game.css?v=5">
 </head>
 <body>
 <canvas id="gl" aria-label="Race view"></canvas>
@@ -43,19 +43,21 @@
 <script>
   window.addEventListener('error', e => { const m = document.getElementById('bootmsg'); if (m && document.getElementById('boot').classList.contains('on')) m.textContent = 'Could not start: ' + (e.message || 'a file did not load') + '. Reload to try again.'; }, true);
 </script>
-<script src="js/three.min.js?v=4"></script>
-<script src="js/core.js?v=4"></script>
-<script src="js/track.js?v=4"></script>
-<script src="js/car.js?v=4"></script>
-<script src="js/physics.js?v=4"></script>
-<script src="js/soundbank.js?v=4"></script>
-<script src="js/audio.js?v=4"></script>
-<script src="js/fx.js?v=4"></script>
-<script src="js/world.js?v=4"></script>
-<script src="js/game.js?v=4"></script>
-<script src="js/weather.js?v=4"></script>
-<script src="js/compete.js?v=4"></script>
-<script src="js/ui.js?v=4"></script>
-<script src="js/main.js?v=4"></script>
+<script src="js/three.min.js?v=5"></script>
+<script src="js/core.js?v=5"></script>
+<script src="js/track.js?v=5"></script>
+<script src="js/car.js?v=5"></script>
+<script src="js/physics.js?v=5"></script>
+<script src="js/worlds2.js?v=5"></script>
+<script src="js/soundbank.js?v=5"></script>
+<script src="js/audio.js?v=5"></script>
+<script src="js/fx.js?v=5"></script>
+<script src="js/world.js?v=5"></script>
+<script src="js/game.js?v=5"></script>
+<script src="js/weather.js?v=5"></script>
+<script src="js/compete.js?v=5"></script>
+<script src="js/trials.js?v=5"></script>
+<script src="js/ui.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>

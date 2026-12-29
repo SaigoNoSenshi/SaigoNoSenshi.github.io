@@ -4,16 +4,17 @@
 const DS = 3.5, GRAV = 24;
 
 class Path {
-  constructor() { this.segs = []; this.obs = []; this.ev = []; this.s = 0; this.w = 9; this.wall = 1; this.mag = 0; this.tun = 0; this.k = 1; }
-  seg(L, o = {}) { this.segs.push({ L, yaw: 0, pf: null, rf: null, shift: 0, gap: 0, w0: this.w, w1: o.w ?? this.w, wall: this.wall, mag: this.mag, tun: this.tun, flat: 0, ...o }); this.w = o.w ?? this.w; this.s += L; return this; }
+  constructor() { this.segs = []; this.obs = []; this.ev = []; this.s = 0; this.w = 9; this.wall = 1; this.mag = 0; this.tun = 0; this.k = 1; this.r0 = 0; }
+  seg(L, o = {}) { this.segs.push({ L, yaw: 0, pf: null, rf: null, shift: 0, gap: 0, w0: this.w, w1: o.w ?? this.w, wall: this.wall, mag: this.mag, tun: this.tun, flat: 0, r0: this.r0, ...o }); this.w = o.w ?? this.w; this.s += L; return this; }
   set(o) { Object.assign(this, o); return this; }
+  get sg() { return Math.cos(this.r0) < 0 ? -1 : 1; }
   st(L, o) { return this.seg(L, o); }
-  turn(deg, L, bank = Math.abs(deg) * .22, o = {}) { L *= this.k; const b = clamp(bank, 0, 85) * Math.sign(deg) * Math.PI / 180; return this.seg(L, { yaw: deg * Math.PI / 180, rf: t => b * Math.min(smooth(t * 3.4), smooth((1 - t) * 3.4)), ...o }); }
+  turn(deg, L, bank = Math.abs(deg) * .22, o = {}) { L *= this.k; const b = clamp(bank, 0, 85) * Math.sign(deg) * this.sg * Math.PI / 180; return this.seg(L, { yaw: deg * Math.PI / 180, rf: t => b * Math.min(smooth(t * 3.4), smooth((1 - t) * 3.4)), ...o }); }
   climb(h, L, o = {}) { const A = 2 * h / L; return this.seg(L, { pf: t => A * Math.sin(Math.PI * t) ** 2, ...o }); }
-  crest(h, L, o = {}) { const A = Math.PI * h / L; return this.seg(L, { pf: t => A * Math.sin(TAU * t), ...o }); }
-  jump(gap, p = .2, land = .22, o = {}) { const w = this.wall; this.seg(56, { pf: t => p * smooth(t), wall: 1 }); this.ev.push({ type: 'gap', s: this.s, len: gap, ...o }); this.seg(gap, { gap: 1, pf: t => lerp(p, -land, t) }); return this.seg(80, { pf: t => -land * (1 - smooth(t)), wall: w }); }
-  loop(r = 42, dir = 1, o = {}) { const m = this.mag; this.mag = 1; this.seg(TAU * r * 1.12, { pf: t => TAU * (t < .12 ? t * t / .24 : t > .88 ? .88 - (1 - t) * (1 - t) / .24 : t - .06) / .88, shift: dir * 27, flat: 1, wall: 1, ...o }); this.mag = m; return this; }
-  cork(L = 260, turns = 1, o = {}) { const m = this.mag; this.mag = 1; this.seg(L, { rf: t => TAU * turns * smooth(t), wall: 1, ...o }); this.mag = m; return this; }
+  crest(h, L, o = {}) { const A = Math.PI * h / L * this.sg; return this.seg(L, { pf: t => A * Math.sin(TAU * t), ...o }); }
+  jump(gap, p = .2, land = .22, o = {}) { const w = this.wall; p *= this.sg; land *= this.sg; this.seg(56, { pf: t => p * smooth(t), wall: 1 }); this.ev.push({ type: 'gap', s: this.s, len: gap, ...o }); this.seg(gap, { gap: 1, pf: t => lerp(p, -land, t) }); return this.seg(80, { pf: t => -land * (1 - smooth(t)), wall: w }); }
+  loop(r = 42, dir = 1, o = {}) { const m = this.mag; this.mag = 1; const q = this.sg; this.seg(TAU * r * 1.12, { pf: t => q * TAU * (t < .12 ? t * t / .24 : t > .88 ? .88 - (1 - t) * (1 - t) / .24 : t - .06) / .88, shift: dir * 27, flat: 1, wall: 1, ...o }); this.mag = m; return this; }
+  cork(L = 260, turns = 1, o = {}) { const m = this.mag; this.mag = 1; this.seg(L, { rf: t => TAU * turns * smooth(t), wall: 1, ...o }); this.r0 += TAU * turns; this.mag = m; return this; }
   wallride(deg, L, o = {}) { const m = this.mag; this.mag = 1; this.turn(deg, L, 78, { wall: 1, ...o }); this.mag = m; return this; }
   ob(type, ds, x = 0, o = {}) { this.obs.push({ type, s: this.s + ds, x, ...o }); return this; }
   event(type, ds = 0, o = {}) { this.ev.push({ type, s: this.s + ds, ...o }); return this; }
@@ -27,7 +28,7 @@ class Track {
     const pos = new V3(0, def.y0 || 0, 0), T = new V3(), R0 = new V3(), U0 = new V3(), R = new V3(), U = new V3(); let yaw = 0, si = 0, sAcc = 0, g0 = pos.y;
     for (let i = 0; i < n; i++) {
       const s = i * DS; while (si < b.segs.length - 1 && s >= sAcc + b.segs[si].L) { sAcc += b.segs[si].L; si++; g0 = pos.y; }
-      const g = b.segs[si], t = clamp((s - sAcc) / g.L), p = g.pf ? g.pf(t) : 0, r = g.rf ? g.rf(t) : 0;
+      const g = b.segs[si], t = clamp((s - sAcc) / g.L), p = g.pf ? g.pf(t) : 0, r = g.r0 + (g.rf ? g.rf(t) : 0);
       T.set(Math.sin(yaw) * Math.cos(p), Math.sin(p), -Math.cos(yaw) * Math.cos(p)); R0.set(Math.cos(yaw), 0, Math.sin(yaw)); U0.crossVectors(R0, T);
       R.copy(R0).multiplyScalar(Math.cos(r)).addScaledVector(U0, -Math.sin(r)); U.copy(U0).multiplyScalar(Math.cos(r)).addScaledVector(R0, Math.sin(r));
       this.P.set([pos.x, pos.y, pos.z], i * 3); this.T.set([T.x, T.y, T.z], i * 3); this.R.set([R.x, R.y, R.z], i * 3); this.U.set([U.x, U.y, U.z], i * 3);
@@ -46,11 +47,11 @@ class Track {
     this.cells = new Map(); for (let i = 0; i < n; i++) { const k = (Math.floor(this.P[i * 3] / 60)) + ',' + (Math.floor(this.P[i * 3 + 2] / 60)); let l = this.cells.get(k); if (!l) this.cells.set(k, l = []); l.push(i); }
     this.box = [1e9, -1e9, 1e9, -1e9]; for (let i = 0; i < n; i++) { const x = this.P[i * 3], z = this.P[i * 3 + 2]; this.box = [Math.min(this.box[0], x), Math.max(this.box[1], x), Math.min(this.box[2], z), Math.max(this.box[3], z)]; }
   }
-  frame() { return { P: new V3(), T: new V3(), R: new V3(), U: new V3(), kR: 0, kU: 0, hw: 9, gap: 0, wall: 1, mag: 0, tun: 0, i: 0 }; }
+  frame() { return { P: new V3(), T: new V3(), R: new V3(), U: new V3(), kR: 0, kU: 0, hw: 9, gap: 0, wall: 1, mag: 0, tun: 0, i: 0, gU: 1, gR: 0, gT: 0 }; }
   at(s, o) {
     const f = clamp(s / DS, 0, this.n - 1.001), i = Math.floor(f), t = f - i, a = i * 3, b = a + 3, L = (A, v) => v.set(A[a] + (A[b] - A[a]) * t, A[a + 1] + (A[b + 1] - A[a + 1]) * t, A[a + 2] + (A[b + 2] - A[a + 2]) * t);
     L(this.P, o.P); L(this.T, o.T).normalize(); L(this.R, o.R).normalize(); L(this.U, o.U).normalize(); if (s < 0) o.P.addScaledVector(o.T, s);
-    o.kR = lerp(this.kR[i], this.kR[i + 1], t); o.kU = lerp(this.kU[i], this.kU[i + 1], t); o.hw = lerp(this.hw[i], this.hw[i + 1], t); o.gap = this.gap[i]; o.wall = this.wall[i]; o.mag = this.mag[i]; o.tun = this.tun[i]; o.i = i; return o;
+    o.kR = lerp(this.kR[i], this.kR[i + 1], t); o.kU = lerp(this.kU[i], this.kU[i + 1], t); o.hw = lerp(this.hw[i], this.hw[i + 1], t); o.gap = this.gap[i]; o.wall = this.wall[i]; o.mag = this.mag[i]; o.tun = this.tun[i]; o.i = i; const fl = this.def.law === 'flip'; o.gU = fl ? 1 : o.U.y; o.gR = fl ? 0 : o.R.y; o.gT = fl ? 0 : o.T.y; return o;
   }
   /* horizontal distance from a point to the nearest road station, within ~120 m */
   dist(x, z) { let d = 1e9; const cx = Math.floor(x / 60), cz = Math.floor(z / 60); for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) { const l = this.cells.get((cx + i) + ',' + (cz + j)); if (l) for (const k of l) { const e = Math.hypot(this.P[k * 3] - x, this.P[k * 3 + 2] - z); if (e < d) d = e; } } return d; }
