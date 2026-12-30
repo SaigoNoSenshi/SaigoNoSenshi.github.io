@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Downdraft</title>
+<meta name="claude:search" content="Downdraft is a 3D jet combat game played in the browser with touch, keyboard or gamepad. The player flies low through eroded valleys, sea stacks, canyons, ice and lava to break six giant weather machines, across 18 missions with bosses, obstacles, storms, upgrades, contracts, a daily sortie and an endless storm chase. Weather chart campaign map. Flight game, plane game, shooter.">
+<meta name="description" content="Someone built machines that make weather. Fly in and break them.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16283c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Downdraft">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="css/game.css?v=1">
+</head>
+<body>
+<canvas id="gl" aria-label="Flight view"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+
+<section id="boot" class="scr on"><h1>Downdraft</h1><p id="bootmsg">Loading the renderer</p><div class="ld"><i id="bootbar"></i></div></section>
+
+<section id="menu" class="scr">
+  <header><h1>Downdraft</h1><nav id="tabs" role="tablist"></nav><div id="purse"></div></header>
+  <div id="chart"><canvas id="map"></canvas><div id="pins"></div></div>
+  <div id="panel" tabindex="-1"></div>
+</section>
+
+<section id="pads" class="scr" aria-label="Flight controls">
+  <div id="stick"><i></i><b></b></div>
+  <button id="bPause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+  <div id="btns">
+    <button data-k="loop">Loop</button><button data-k="special" id="bSp">Special</button><button data-k="fire" id="bFire">Fire</button>
+    <button data-k="brake">Brake</button><button data-k="roll">Roll</button><button data-k="missile">Missile</button>
+    <button data-k="boost" class="w">Boost</button>
+  </div>
+</section>
+
+<section id="sheet" class="scr"><div id="card" role="dialog" aria-modal="true"></div></section>
+<div id="wipe" aria-hidden="true"><span></span></div>
+
+<script>window.addEventListener('error', e => { const m = document.getElementById('bootmsg'); if (m && document.getElementById('boot').classList.contains('on')) m.textContent = 'Could not start: ' + (e.message || 'a file did not load') + '. Reload to try again.'; }, true);</script>
+<script type="module" src="js/main.js?v=1"></script>
+</body>
+</html>
