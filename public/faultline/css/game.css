@@ -99,3 +99,10 @@ kbd{font:600 14px inherit;background:var(--ink2);padding:2px 8px}.keys{display:g
 
 #fps{position:absolute;left:50%;transform:translateX(-50%);top:calc(28px + var(--st));font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.85}#fps[hidden]{display:none}
 @media(orientation:portrait) and (max-width:899px){#fps{top:calc(66px + var(--st));left:auto;right:var(--sr);transform:none}#task{top:calc(88px + var(--st))}}
+
+#pads #bQ.hi{color:var(--ink);text-shadow:none}
+/* phone, upright: gauge sits over the steering buttons so nothing covers the car */
+@media(orientation:portrait) and (max-width:899px){.touch #dash{left:calc(var(--sl) + 28px);margin-left:0;width:124px;height:124px;bottom:calc(168px + var(--sb))}#toast{top:calc(186px + var(--st))}#pads button{background:#14110f59;border-color:#ffffff40}#pads #bN{background:#d8371cb3}#tele{font-size:15px;margin-top:4px}}
+@media(orientation:portrait) and (max-width:389px),(orientation:portrait) and (max-height:700px){.touch #dash{left:calc(var(--sl) + 24px);width:106px;height:106px;margin-left:0;bottom:calc(142px + var(--sb))}#toast{top:calc(176px + var(--st))}}
+#hud::before{content:"";position:absolute;inset:0 0 auto;height:calc(190px + var(--st));background:linear-gradient(#0a0807a8,#0a080766 45%,#0a080700);pointer-events:none}.intro#hud::before,.cine#hud::before{display:none}
+@media(max-height:640px) and (orientation:landscape){#hud::before{height:130px}}

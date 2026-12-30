@@ -72,14 +72,20 @@ function roadTextures(o) {
 /* ---------- material patch: height fog with sun scatter + custom hooks ---------- */
 const FogU = { uFogC: { value: new C3() }, uSunC: { value: new C3() }, uSunV: { value: new V3(0, 1, 0) }, uUpV: { value: new V3(0, 1, 0) }, uFogP: { value: new THREE.Vector4(.001, 0, 0, .6) }, uTime: { value: 0 }, uFront: { value: new THREE.Vector4(-1e6, -1, -1, 0) }, uFlash: { value: 0 }, uWave: { value: new THREE.Vector2(-1e6, 0) }, uLP: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 1e6)) }, uLC: { value: Array.from({ length: 8 }, () => new V3()) }, uLW: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } };
 /* live graphics switches: nl = local lights per pixel, the rest can change mid-race */
-const GFX = { nl: 6, mirror: 1, mirEvery: 1, mirScale: .5, beams: 1, streaks: 1 };
+const GFX = { nl: 6, mirror: 1, mirEvery: 1, mirScale: .5, beams: 1, streaks: 1, kit: 1, shEvery: 1, wx: 1, lite: 0 };
+/* Noise is read from one small tiling texture (red = four octaves, green = one). The maths version cost phones dozens of
+   operations per pixel; this is a single lookup with the same smooth shape. */
+const NoiseTex = (() => { const N = 512, d = new Uint8Array(N * N * 4); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const i = (y * N + x) * 4; d[i] = fbm2(x / 8, y / 8, 4, 64) * 255; d[i + 1] = noise2(x / 8, y / 8, 64) * 255; d[i + 3] = 255; } const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true; t.userData.keep = 1; return t; })();
+FogU.uNz = { value: NoiseTex };
 const GLSL_NOISE = `
+uniform sampler2D uNz;
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
-float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.;a*=.5;}return s/.9375;}
+vec2 nz2(vec2 p){p*=8.;vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture2D(uNz,(i+f+.5)/512.).rg;}
+float vn(vec2 p){return nz2(p).g;}
+float fbm(vec2 p){return nz2(p).r;}
 `;
 function patch(mat, o = {}) {
-  const key = GFX.nl + JSON.stringify(o), NL = GFX.nl; mat.customProgramCacheKey = () => key;
+  const lite = !!mat.isMeshPhongMaterial, RF = lite ? 'roughnessFactor' : 'material.roughness', key = GFX.nl + (lite ? 'L' + mat.userData.rf : '') + JSON.stringify(o), NL = GFX.nl; mat.customProgramCacheKey = () => key;
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, FogU, mat.userData.u || {}, { uA: mat.userData.uA || (mat.userData.uA = { value: 1 }) });
     sh.vertexShader = sh.vertexShader
@@ -94,11 +100,11 @@ function patch(mat, o = {}) {
         #endif`);
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vFV;varying vec3 vWp;uniform vec3 uFogC,uSunC,uSunV,uUpV;uniform vec4 uFogP;uniform float uTime,uFlash,uA;uniform vec4 uLP[' + NL + '];uniform vec3 uLC[' + NL + '];' + GLSL_NOISE + (o.fp || ''))
-      .replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.c || ''))
+      .replace('#include <color_fragment>', '#include <color_fragment>\n' + (lite ? 'float roughnessFactor=' + mat.userData.rf + ';\n' : '') + (o.c || '') + (lite ? '\n' + (o.r || '') : ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.r || ''))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (o.e || ''))
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-        for(int i=0;i<${NL};i++){vec3 ld=uLP[i].xyz-vFV;float q=dot(ld,ld)*uLP[i].w;if(q<1.){float at=(1.-q)*(1.-q);vec3 l=normalize(ld);float nl=max(dot(geometry.normal,l),0.);float hp=max(dot(geometry.normal,normalize(l+geometry.viewDir)),0.);reflectedLight.directDiffuse+=uLC[i]*at*nl*material.diffuseColor;reflectedLight.directSpecular+=uLC[i]*at*nl*pow(hp,mix(120.,6.,material.roughness))*(1.-material.roughness)*.55;}}`)
+        if(vFV.z>-190.)for(int i=0;i<${NL};i++){vec3 ld=uLP[i].xyz-vFV;float q=dot(ld,ld)*uLP[i].w;if(q<1.){float at=(1.-q)*(1.-q);vec3 l=normalize(ld);float nl=max(dot(geometry.normal,l),0.);float hp=max(dot(geometry.normal,normalize(l+geometry.viewDir)),0.);reflectedLight.directDiffuse+=uLC[i]*at*nl*material.diffuseColor;reflectedLight.directSpecular+=uLC[i]*at*nl*pow(hp,mix(120.,6.,${RF}))*(1.-${RF})*.55;}}`)
       .replace('#include <fog_fragment>', (o.p || '') + '\n#ifdef OPAQUE\ngl_FragColor.a=uA;\n#endif\n' + (o.nofog ? '' : `{float d=length(vFV);float hy=uFogP.y+dot(vFV,uUpV)-uFogP.z;
         float f=1.-exp(-d*d*uFogP.x*uFogP.x);f=clamp(f*mix(1.25,uFogP.w,smoothstep(0.,130.,hy)),0.,1.);
         vec3 fc=mix(uFogC,uSunC,pow(max(dot(normalize(vFV),uSunV),0.),6.)*.75)*(1.+uFlash);
@@ -106,5 +112,10 @@ function patch(mat, o = {}) {
   };
   return mat;
 }
-const stdMat = (p, o) => patch(new THREE.MeshStandardMaterial(p), o);
+/* Phones get a lighter lighting model for road and scenery: same colours, textures, lamps and reflections, without the
+   image-based lighting that costs the most. Shiny metal keeps the full model, because it looks wrong without it. */
+const stdMat = (p, o) => {
+  if (!GFX.lite || (p.metalness || 0) > .65) return patch(new THREE.MeshStandardMaterial(p), o); const q = {}, r = p.roughness ?? 1; for (const k of ['color', 'map', 'normalMap', 'normalScale', 'vertexColors', 'flatShading', 'side', 'transparent', 'opacity', 'depthWrite', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits']) if (p[k] !== undefined) q[k] = p[k];
+  q.shininess = lerp(90, 6, r); q.specular = new C3(.22, .22, .22).multiplyScalar(1 - r); const m = new THREE.MeshPhongMaterial(q); m.userData.rf = Math.min(.98, r).toFixed(3); return patch(m, o);
+};
 function disposeTree(root) { root.traverse(o => { if (o.geometry) o.geometry.dispose(); const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k in m) if (m[k] && m[k].isTexture && !m[k].userData?.keep) m[k].dispose(); m.dispose(); } if (o.isInstancedMesh) o.dispose(); }); }

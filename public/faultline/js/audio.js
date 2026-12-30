@@ -6,19 +6,20 @@ const Snd = {
     /* Phones only unlock audio on touch release, click or key press, so ui.js calls this on every one of those. */
     this.media(); if (this.c && this.on) { if (this.c.state !== 'running') this.c.resume().catch(() => { }); return; }
     if (this.c) { this.c.close?.().catch?.(() => { }); this.c = null; }
-    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let c; try { c = this.c = new AC(); } catch (e) { return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; let c; try { c = this.c = new AC({ latencyHint: 'balanced' }); } catch (e) { return; }
     c.resume().catch(() => { });
     const G = (v, to) => { const g = c.createGain(); g.gain.value = v; g.connect(to); return g; };
     this.comp = c.createDynamicsCompressor(); this.comp.threshold.value = -14; this.comp.ratio.value = 5; this.comp.connect(c.destination);
     this.master = G(1, this.comp); this.sfx = G(Save.d.opt.sfx, this.master); this.dk = G(1, this.master); this.mus = G(Save.d.opt.music * .55, this.dk); this.world = G(1, this.sfx); this.ed = G(1, this.world); this.eng = G(0, this.ed);
     const sr = c.sampleRate, noise = c.createBuffer(1, sr * 2, sr), nd = noise.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1; this.noise = noise;
-    const ir = c.createBuffer(2, sr * 2.2, sr); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); } this.rev = c.createConvolver(); this.rev.buffer = ir; const rg = G(.35, this.master); this.rev.connect(rg); this.send = G(.5, this.rev);
+    const ir = c.createBuffer(2, sr * 1.3, sr); for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); } this.rev = c.createConvolver(); this.rev.buffer = ir; const rg = G(.35, this.master); this.rev.connect(rg); this.send = G(.5, this.rev);
     const nf = (type, f, q) => { const b = c.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; b.connect(this.world); const l = this.loop(noise, 0, b); return { f: b.frequency, g: l.g }; };
     this.wind = nf('bandpass', 600, .5); this.nos = nf('bandpass', 420, .7); this.jet = nf('highpass', 2400, .6); this.amb = nf('lowpass', 500, .4); this.rum = nf('lowpass', 90, .8); this.spool = nf('bandpass', 4200, 14);
     const tx = (t, g, to = this.world) => this.loop(this.buf(t), g, to); this.tyre = tx(Bank.squeal, 0); this.scr = tx(Bank.scrapeT, 0); { const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.Q.value = .3; lp.connect(this.world); this.rain = tx(Bank.rainT, 0, lp); }
     /* engine bus: gentle saturation, throttle-controlled low-pass, and a presence lift so small speakers carry it */
     const ws = c.createWaveShaper(), cv = new Float32Array(513); for (let i = 0; i < 513; i++) cv[i] = Math.tanh((i / 256 - 1) * 1.5); ws.curve = cv; this.elp = c.createBiquadFilter(); this.elp.type = 'lowpass'; this.elp.frequency.value = 1500; this.elp.Q.value = .5; const pr = c.createBiquadFilter(); pr.type = 'peaking'; pr.frequency.value = 1900; pr.gain.value = 4; pr.Q.value = .8; this.ein = ws; ws.connect(this.elp); this.elp.connect(pr); pr.connect(this.eng); const es = G(.12, this.rev); this.eng.connect(es);
     this.pan = c.createStereoPanner ? c.createStereoPanner() : c.createGain(); this.riv = G(0, this.pan); this.pan.connect(this.world); this.el = null; if (this.wantCar) this.setEngine(this.wantCar);
+    if (!this.timer) this.timer = setInterval(() => this.tick(.35), 80); /* music keeps time even if a frame is late */
     this.on = true; this.nextT = c.currentTime + .1; this.step = 0;
   },
   /* iPhone: play as media, so the ring/silent switch does not mute the game */
@@ -31,7 +32,9 @@ const Snd = {
   status() { return !this.c ? 'Sound has not started yet.' : this.c.state === 'running' ? 'Sound is running. If you hear nothing, raise the media volume and check Bluetooth.' : 'Your browser is still blocking sound. Tap Test sound again.'; },
   test() { this.init(); this.vol(); this.pick(); setTimeout(() => this.boost(), 350); setTimeout(() => this.boom(.6), 900); },
   vol() { if (!this.c) return; this.sfx.gain.value = Save.d.opt.sfx; this.mus.gain.value = Save.d.opt.music * .55; },
-  set(p, v, k = .05) { p.setTargetAtTime(v, this.c.currentTime, k); },
+  /* Move a sound control smoothly. Each control keeps at most two scheduled events: the old version queued a new one every
+     frame and never cleared them, which made the sound engine slower and slower the longer you played. */
+  set(p, v, k = .05) { const n = this.c.currentTime, q = p.q || (p.q = { a: p.value, b: p.value, s: n - 1, e: n - 1 }); if (!this.force && (n - q.s < .04 || Math.abs(v - q.b) <= 1e-4 + Math.abs(q.b) * .004)) return; const c = n >= q.e ? q.b : q.a + (q.b - q.a) * clamp((n - q.s) / (q.e - q.s)); q.a = c; q.b = v; q.s = n; q.e = n + Math.max(.045, k * 1.5); p.cancelScheduledValues(0); p.setValueAtTime(c, n); p.linearRampToValueAtTime(v, q.e); },
   buf(o) { if (!o.b || o.c !== this.c) { o.b = this.c.createBuffer(1, o.d.length, o.sr || Bank.sr); o.b.getChannelData(0).set(o.d); o.c = this.c; } return o.b; },
   loop(buf, g, to, rate = 1) { const c = this.c, s = c.createBufferSource(); s.buffer = buf; s.loop = true; s.playbackRate.value = rate; const q = c.createGain(); q.gain.value = g; s.connect(q); q.connect(to); s.start(0, Math.random() * buf.duration * .9); return { s, g: q.gain, q }; },
   play1(o, g = 1, rate = 1, pan = 0, rev = 0, delay = 0) { if (!this.on) return; const c = this.c, s = c.createBufferSource(), a = c.createGain(); s.buffer = this.buf(o); s.playbackRate.value = rate; a.gain.value = g; s.connect(a); let e = a; if (pan && c.createStereoPanner) { e = c.createStereoPanner(); e.pan.value = clamp(pan, -1, 1); a.connect(e); } e.connect(this.world); if (rev) { const r = c.createGain(); r.gain.value = rev; e.connect(r); r.connect(this.rev); } s.start(c.currentTime + delay); },
@@ -49,7 +52,7 @@ const Snd = {
     this.sp = damp(this.sp || 0, ld * o.rpm, 1.6, .016); this.set(this.spool.g, o.on ? this.sp ** 2 * .5 * E.turbo : 0, .05); this.set(this.spool.f, 2600 + this.sp * 4200, .08);
     const R = o.rival; if (R) { this.set(this.riv.gain, R.g * .34, .05); this.set(this.rv.s.playbackRate, clamp(R.rate, .4, 1.8), .04); if (this.pan.pan) this.set(this.pan.pan, clamp(R.pan, -1, 1), .05); } else this.set(this.riv.gain, 0, .1);
   },
-  quiet() { if (this.on) this.drive({ on: 0, rpm: 0, load: 0, v: 0, slip: 0, nos: 0, scrape: 0, rumble: 0, amb: 0 }); },
+  quiet() { if (!this.on) return; this.force = 1; this.drive({ on: 0, rpm: 0, load: 0, v: 0, slip: 0, nos: 0, scrape: 0, rumble: 0, amb: 0 }); this.force = 0; },
   burst({ f = 800, f2 = 100, t = .5, g = .6, type = 'lowpass', q = .7, delay = 0, rev = 0 }) { if (!this.on) return; const c = this.c, n = c.currentTime + delay, s = c.createBufferSource(), b = c.createBiquadFilter(), a = c.createGain(); s.buffer = this.noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, n); b.frequency.exponentialRampToValueAtTime(Math.max(20, f2), n + t); a.gain.setValueAtTime(g, n); a.gain.exponentialRampToValueAtTime(.001, n + t); s.connect(b); b.connect(a); a.connect(this.world); if (rev) a.connect(this.send); s.start(n, Math.random()); s.stop(n + t + .05); },
   tone({ f = 440, f2, t = .2, g = .2, type = 'sine', delay = 0, to, rev = 0 }) { if (!this.on) return; const c = this.c, n = c.currentTime + delay, o = c.createOscillator(), a = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, n); if (f2) o.frequency.exponentialRampToValueAtTime(f2, n + t); a.gain.setValueAtTime(.0001, n); a.gain.linearRampToValueAtTime(g, n + .006); a.gain.exponentialRampToValueAtTime(.0008, n + t); o.connect(a); a.connect(to || this.sfx); if (rev) a.connect(this.send); o.start(n); o.stop(n + t + .05); },
   boom(k = 1) { if (!this.gate('boom', 90)) return; this.burst({ f: 900, f2: 38, t: 1.9 * k, g: 1 * k, rev: 1 }); this.tone({ f: 62, f2: 24, t: 1.1 * k, g: .85 * k }); this.burst({ f: 2600, f2: 320, t: .3, g: .5 * k }); for (let i = 0; i < 6; i++) this.burst({ f: 500 + Math.random() * 1200, f2: 120, t: .09, g: .16 * k, delay: .25 + Math.random() * 1.1 }); this.duck(.35, .9); },
@@ -66,10 +69,10 @@ const Snd = {
   whale() { if (!this.on) return; const c = this.c, n = c.currentTime; for (const [d, f, h] of [[0, 92, .5], [.02, 184, .22], [.04, 277, .1]]) { const o = c.createOscillator(), a = c.createGain(), v = c.createOscillator(), vg = c.createGain(); v.frequency.value = 5.2; vg.gain.value = f * .02; v.connect(vg); vg.connect(o.frequency); o.type = 'triangle'; o.frequency.setValueAtTime(f * 1.5, n + d); o.frequency.exponentialRampToValueAtTime(f * .72, n + 1.5); o.frequency.exponentialRampToValueAtTime(f * 1.12, n + 2.5); o.frequency.exponentialRampToValueAtTime(f * .5, n + 4); a.gain.setValueAtTime(.0001, n + d); a.gain.linearRampToValueAtTime(h, n + .5); a.gain.linearRampToValueAtTime(h * .6, n + 2.4); a.gain.exponentialRampToValueAtTime(.001, n + 4.2); o.connect(a); a.connect(this.sfx); a.connect(this.rev); o.start(n); v.start(n); o.stop(n + 4.3); v.stop(n + 4.3); } this.duck(.3, 2.5); },
   rumbleBy(pan = 0) { this.play1(Bank.con[0], .6, .5, pan, .3); this.burst({ f: 340, f2: 60, t: 1.1, g: .5 }); },
   /* pull the engine back for a moment so an impact is not buried under it */
-  dip(to, hold) { if (!this.on) return; const g = this.ed.gain, n = this.c.currentTime; g.cancelScheduledValues(n); g.setTargetAtTime(to, n, .008); g.setTargetAtTime(1, n + hold, .16); },
+  dip(to, hold) { if (!this.on) return; const g = this.ed.gain, n = this.c.currentTime; g.cancelScheduledValues(0); g.setTargetAtTime(to, n, .008); g.setTargetAtTime(1, n + hold, .16); },
   wreck() { this.gate('crash', 0); this.gt.crash = performance.now(); this.play1(Bank.big[Math.random() * 2 | 0], 1.05, .97 + Math.random() * .06, 0, .22); this.dip(.05, 2.6); this.duck(.22, 2.4); },
   bounce(k = 1) { if (!this.gate('bounce', 160)) return; this.play1(Bank.bounce[Math.random() * 3 | 0], .3 + k * .5, .92 + Math.random() * .16, 0, .2); },
-  duck(to, back) { if (!this.on) return; const g = this.dk.gain, n = this.c.currentTime; g.cancelScheduledValues(n); g.setTargetAtTime(to, n, .02); g.setTargetAtTime(1, n + .25, back / 2); },
+  duck(to, back) { if (!this.on) return; const g = this.dk.gain, n = this.c.currentTime; g.cancelScheduledValues(0); g.setTargetAtTime(to, n, .02); g.setTargetAtTime(1, n + .25, back / 2); },
   whoosh() { this.burst({ f: 500, f2: 3200, t: .3, g: .35, type: 'bandpass', q: 1.2 }); },
   boost() { this.tone({ f: 170, f2: 900, t: .4, g: .18, type: 'sawtooth' }); this.burst({ f: 700, f2: 4200, t: .5, g: .4, type: 'bandpass', q: .8 }); },
   pick() { [784, 1175, 1568].forEach((f, i) => this.tone({ f, t: .16, g: .12, type: 'triangle', delay: i * .05 })); },
