@@ -22,7 +22,7 @@ const mmss = t => { if (t == null || !isFinite(t)) return '--:--.--'; const m = 
 const SAVE_KEY = 'faultline.v1';
 const Save = {
   d: null,
-  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1, mrace: 'track', mmenu: 'embers', adapt: 1 }, cup: { r: 0, pts: {}, won: 0 }, cup2: { r: 0, pts: {}, won: 0 }, trials: {}, duels: {}, daily: { last: '', streak: 0 }, tyre: 'all', stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
+  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1, fps: 0, mrace: 'track', mmenu: 'embers', adapt: 1 }, cup: { r: 0, pts: {}, won: 0 }, cup2: { r: 0, pts: {}, won: 0 }, trials: {}, duels: {}, daily: { last: '', streak: 0 }, tyre: 'all', stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
   load() { const f = this.fresh(); try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j) { for (const k in f) if (k in j) f[k] = (f[k] && typeof f[k] === 'object' && !Array.isArray(f[k])) ? { ...f[k], ...j[k] } : j[k]; } } catch (e) { } this.d = f; if (!f.cars[f.car]) f.car = 'kestrel'; for (const id in f.cars) this.fix(id); },
   fix(id) { const c = CARS.find(c => c.id === id); if (!c) { delete this.d.cars[id]; return; } const base = { up: { engine: 0, turbo: 0, tyres: 0, nitro: 0, armor: 0 }, look: { ...c.look } }; const o = this.d.cars[id] || {}; this.d.cars[id] = { up: { ...base.up, ...o.up }, look: { ...base.look, ...o.look } }; },
   put() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.d)); } catch (e) { } },
@@ -53,9 +53,10 @@ function roadTextures(o) {
   const base = new C3(o.base).convertLinearToSRGB(), tint = new C3(o.tint || o.base).convertLinearToSRGB();
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const i = y * W + x, grain = hash2(x, y), big = fbm2(x / 64, y / 64, 4, 8), crack = Math.abs(noise2(x / 40, y / 40 + big * 2, 0) - .5);
-    const lane = Math.min(Math.abs(x / W - .27), Math.abs(x / W - .73), Math.abs(x / W - .5) + .03);
+    const rp = o.patches && o.patches.find(q => x > q[0] && x < q[0] + q[2] && y > q[1] && y < q[1] + q[3]), mh = o.patches && Math.min(...[[140, 120], [372, 330]].map(q => Math.hypot((x - q[0]) / 11, (y - q[1]) / 9))); const lane = Math.min(Math.abs(x / W - .27), Math.abs(x / W - .73), Math.abs(x / W - .5) + .03);
     let l = .8 + grain * .28 + (big - .5) * .5 - .16 * smooth(1 - lane / .06); let cr = o.cracks && crack < .006 && big > .45 && y > 20 && y < H - 20 ? 1 : 0;
     ht[i] = grain * .5 + big * 1.2 - cr * 2.5; if (cr) l *= .45;
+    if (rp) { const e = Math.min(x - rp[0], rp[0] + rp[2] - x, y - rp[1], rp[1] + rp[3] - y); l *= e < 2.5 ? .5 : rp[4]; ht[i] += e < 2.5 ? -1.6 : .5; } if (mh < 1) { l *= mh > .86 ? .4 : .62 + .3 * ((x >> 1) + (y >> 1) & 1); ht[i] += mh > .86 ? -2 : ((x >> 1) + (y >> 1) & 1) * .9; }
     const wet = o.wet ? smooth((big - .42) * 5) * o.wet : 0; l *= 1 - wet * .45;
     let r = lerp(base.r, tint.r, big) * l, g = lerp(base.g, tint.g, big) * l, bl = lerp(base.b, tint.b, big) * l;
     let rough = lerp(o.rough ?? .85, .06, wet) + grain * .08;
@@ -69,16 +70,18 @@ function roadTextures(o) {
 }
 
 /* ---------- material patch: height fog with sun scatter + custom hooks ---------- */
-const FogU = { uFogC: { value: new C3() }, uSunC: { value: new C3() }, uSunV: { value: new V3(0, 1, 0) }, uUpV: { value: new V3(0, 1, 0) }, uFogP: { value: new THREE.Vector4(.001, 0, 0, .6) }, uTime: { value: 0 }, uFront: { value: new THREE.Vector4(-1e6, -1, -1, 0) }, uFlash: { value: 0 }, uWave: { value: new THREE.Vector2(-1e6, 0) } };
+const FogU = { uFogC: { value: new C3() }, uSunC: { value: new C3() }, uSunV: { value: new V3(0, 1, 0) }, uUpV: { value: new V3(0, 1, 0) }, uFogP: { value: new THREE.Vector4(.001, 0, 0, .6) }, uTime: { value: 0 }, uFront: { value: new THREE.Vector4(-1e6, -1, -1, 0) }, uFlash: { value: 0 }, uWave: { value: new THREE.Vector2(-1e6, 0) }, uLP: { value: Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, 0, 1e6)) }, uLC: { value: Array.from({ length: 8 }, () => new V3()) }, uLW: { value: Array.from({ length: 8 }, () => new THREE.Vector4()) } };
+/* live graphics switches: nl = local lights per pixel, the rest can change mid-race */
+const GFX = { nl: 6, mirror: 1, mirEvery: 1, mirScale: .5, beams: 1, streaks: 1 };
 const GLSL_NOISE = `
 float h21(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.;a*=.5;}return s/.9375;}
 `;
 function patch(mat, o = {}) {
-  const key = JSON.stringify(o); mat.customProgramCacheKey = () => key;
+  const key = GFX.nl + JSON.stringify(o), NL = GFX.nl; mat.customProgramCacheKey = () => key;
   mat.onBeforeCompile = sh => {
-    Object.assign(sh.uniforms, FogU, mat.userData.u || {});
+    Object.assign(sh.uniforms, FogU, mat.userData.u || {}, { uA: mat.userData.uA || (mat.userData.uA = { value: 1 }) });
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vFV;varying vec3 vWp;uniform float uTime;uniform vec4 uFront;' + (o.vp || ''))
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.v || ''))
@@ -90,14 +93,16 @@ function patch(mat, o = {}) {
         vWp=(modelMatrix*vec4(transformed,1.)).xyz;
         #endif`);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vFV;varying vec3 vWp;uniform vec3 uFogC,uSunC,uSunV,uUpV;uniform vec4 uFogP;uniform float uTime,uFlash;' + GLSL_NOISE + (o.fp || ''))
+      .replace('#include <common>', '#include <common>\nvarying vec3 vFV;varying vec3 vWp;uniform vec3 uFogC,uSunC,uSunV,uUpV;uniform vec4 uFogP;uniform float uTime,uFlash,uA;uniform vec4 uLP[' + NL + '];uniform vec3 uLC[' + NL + '];' + GLSL_NOISE + (o.fp || ''))
       .replace('#include <color_fragment>', '#include <color_fragment>\n' + (o.c || ''))
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n' + (o.r || ''))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + (o.e || ''))
-      .replace('#include <fog_fragment>', o.nofog ? '' : `{float d=length(vFV);float hy=uFogP.y+dot(vFV,uUpV)-uFogP.z;
+      .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        for(int i=0;i<${NL};i++){vec3 ld=uLP[i].xyz-vFV;float q=dot(ld,ld)*uLP[i].w;if(q<1.){float at=(1.-q)*(1.-q);vec3 l=normalize(ld);float nl=max(dot(geometry.normal,l),0.);float hp=max(dot(geometry.normal,normalize(l+geometry.viewDir)),0.);reflectedLight.directDiffuse+=uLC[i]*at*nl*material.diffuseColor;reflectedLight.directSpecular+=uLC[i]*at*nl*pow(hp,mix(120.,6.,material.roughness))*(1.-material.roughness)*.55;}}`)
+      .replace('#include <fog_fragment>', (o.p || '') + '\n#ifdef OPAQUE\ngl_FragColor.a=uA;\n#endif\n' + (o.nofog ? '' : `{float d=length(vFV);float hy=uFogP.y+dot(vFV,uUpV)-uFogP.z;
         float f=1.-exp(-d*d*uFogP.x*uFogP.x);f=clamp(f*mix(1.25,uFogP.w,smoothstep(0.,130.,hy)),0.,1.);
         vec3 fc=mix(uFogC,uSunC,pow(max(dot(normalize(vFV),uSunV),0.),6.)*.75)*(1.+uFlash);
-        gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,f);}`);
+        gl_FragColor.rgb=mix(gl_FragColor.rgb,fc,f);}`));
   };
   return mat;
 }

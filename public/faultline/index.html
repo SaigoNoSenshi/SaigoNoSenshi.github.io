@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/game.css?v=5">
+<link rel="stylesheet" href="css/game.css?v=6">
 </head>
 <body>
 <canvas id="gl" aria-label="Race view"></canvas>
@@ -27,7 +27,7 @@
   <div id="topl"><div id="pos"><b>1</b><span>/6</span></div><div id="gapt"></div><div id="tele"></div></div>
   <div id="topc"><div id="prog"><i></i></div></div>
   <div id="topr"><div id="clock">0:00.00</div><button id="pause" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
-  <div id="task" hidden><b></b><i><u></u></i></div><div id="qk"></div>
+  <div id="task" hidden><b></b><i><u></u></i></div><div id="qk"></div><div id="fps" hidden></div>
   <div id="toast" aria-live="polite"></div><div id="big"></div>
   <canvas id="dash"></canvas>
   <div id="pads">
@@ -43,21 +43,22 @@
 <script>
   window.addEventListener('error', e => { const m = document.getElementById('bootmsg'); if (m && document.getElementById('boot').classList.contains('on')) m.textContent = 'Could not start: ' + (e.message || 'a file did not load') + '. Reload to try again.'; }, true);
 </script>
-<script src="js/three.min.js?v=5"></script>
-<script src="js/core.js?v=5"></script>
-<script src="js/track.js?v=5"></script>
-<script src="js/car.js?v=5"></script>
-<script src="js/physics.js?v=5"></script>
-<script src="js/worlds2.js?v=5"></script>
-<script src="js/soundbank.js?v=5"></script>
-<script src="js/audio.js?v=5"></script>
-<script src="js/fx.js?v=5"></script>
-<script src="js/world.js?v=5"></script>
-<script src="js/game.js?v=5"></script>
-<script src="js/weather.js?v=5"></script>
-<script src="js/compete.js?v=5"></script>
-<script src="js/trials.js?v=5"></script>
-<script src="js/ui.js?v=5"></script>
-<script src="js/main.js?v=5"></script>
+<script src="js/three.min.js?v=6"></script>
+<script src="js/core.js?v=6"></script>
+<script src="js/track.js?v=6"></script>
+<script src="js/car.js?v=6"></script>
+<script src="js/physics.js?v=6"></script>
+<script src="js/worlds2.js?v=6"></script>
+<script src="js/soundbank.js?v=6"></script>
+<script src="js/audio.js?v=6"></script>
+<script src="js/fx.js?v=6"></script>
+<script src="js/world.js?v=6"></script>
+<script src="js/gfx.js?v=6"></script>
+<script src="js/game.js?v=6"></script>
+<script src="js/weather.js?v=6"></script>
+<script src="js/compete.js?v=6"></script>
+<script src="js/trials.js?v=6"></script>
+<script src="js/ui.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
 </body>
 </html>

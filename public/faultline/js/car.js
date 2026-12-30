@@ -99,7 +99,7 @@ function liveryTex(look, plate) {
 function buildCar(id, look, detail = 1) {
   const def = CARS.find(c => c.id === id), b = def.b, root = new THREE.Group(), [bg, f] = buildBody(b), body = new THREE.Group(); root.add(body);
   const fin = FINISH[look.finish] || FINISH.gloss, map = liveryTex(look), Mat = detail ? THREE.MeshPhysicalMaterial : THREE.MeshStandardMaterial, pp = { map, vertexColors: true, envMapIntensity: 1.15, metalness: fin.metalness, roughness: detail ? fin.roughness : fin.roughness * .6 }; if (detail) Object.assign(pp, { clearcoat: fin.clearcoat, clearcoatRoughness: fin.clearcoatRoughness });
-  const paint = patch(new Mat(pp), look.finish === 'pearl' ? { c: 'float pr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.gbr*.8+vec3(.12,.05,.2),pr*.75);' } : {});
+  const paint = patch(new Mat(pp), { vp: 'varying float vLy;', v: 'vLy=position.y;', fp: 'varying float vLy;uniform vec4 uDirt;', c: (look.finish === 'pearl' ? 'float pr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.gbr*.8+vec3(.12,.05,.2),pr*.75);' : '') + 'if(uDirt.a>.01){float dn=smoothstep(.62,.12,vLy+(vn(vWp.xz*3.+vLy*9.)-.5)*.3)*uDirt.a;diffuseColor.rgb=mix(diffuseColor.rgb,uDirt.rgb,dn*.8);}' }); paint.userData.u = { uDirt: { value: new THREE.Vector4(.2, .16, .12, 0) } };
   const mk = (g, m, sh = true) => { const x = new THREE.Mesh(g, m); x.castShadow = sh && !!detail || sh; body.add(x); return x; };
   mk(bg, paint); mk(buildCabin(b, f, true), paint);
   mk(buildCabin(b, f, false), stdMat({ color: new C3('#0a0d10').lerp(new C3('#33424a'), 1 - look.tint), metalness: .4, roughness: .05, envMapIntensity: 1.6 }));

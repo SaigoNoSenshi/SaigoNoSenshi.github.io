@@ -22,14 +22,14 @@ function makeLiquid(kind, y, k) {
 
 class World {
   constructor(track, renderer, q) {
-    this.t = track; this.def = track.def; this.q = q; const S = this.scene = new THREE.Scene(), d = this.def; this.type = d.type; this.dyn = []; this.events = []; this.R = rng(d.seed);
+    this.t = track; this.def = track.def; this.q = q; const S = this.scene = new THREE.Scene(), d = this.def; this.type = d.type; this.dyn = []; this.lamps = []; this.events = []; this.R = rng(d.seed);
     S.fog = new THREE.FogExp2(d.fog[0], d.fog[1]); FogU.uFogC.value.set(d.fog[0]); FogU.uSunC.value.set(d.sky.sun).multiplyScalar(.95); FogU.uFogP.value.set(d.fog[1], 0, 0, d.fog[2]); this.sunDir = new V3(...d.sky.dir).normalize();
     this.sky = makeSky({ ...d.sky, star: { sky: .6 }[d.type] || 0, fs: SKIES[d.type] }); S.add(this.sky);
     const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene(); es.add(this.sky.clone()); const gnd = new THREE.Mesh(new THREE.CircleGeometry(3000, 24), new THREE.MeshBasicMaterial({ color: new C3(d.road.base).multiplyScalar(d.type === 'lava' ? 1 : .8) })); gnd.rotation.x = -Math.PI / 2; gnd.position.y = -120; es.add(gnd); this.env = pm.fromScene(es, 0, 1, 9000); S.environment = this.env.texture; pm.dispose();
     const [lc, li, ac, ai] = d.light; this.sun = new THREE.DirectionalLight(lc, li); this.sun.castShadow = q.shadow > 0; const sh = this.sun.shadow; sh.mapSize.set(q.shadow || 256, q.shadow || 256); Object.assign(sh.camera, { left: -38, right: 38, top: 38, bottom: -38, near: 10, far: 420 }); sh.bias = -.0006; sh.normalBias = .06; S.add(this.sun, this.sun.target); this.hemi = new THREE.HemisphereLight(ac, d.type === 'lava' ? '#a03a14' : d.road.base, ai * .55); S.add(this.hemi);
     this.lightDir = this.sunDir.clone(); this.lightDir.y = Math.max(this.lightDir.y, .38); this.lightDir.normalize();
     if (d.sea != null) S.add(this.liquid = makeLiquid({ city: 'sea', lava: 'lava', sky: 'cloud' }[d.type] || 'sea', d.sea, d.sky));
-    this.road(); if (!FLOATS[d.type]) this.terrain(); this.scenery(); this.obstacles(); this.setpieces();
+    this.road(); if (!FLOATS[d.type]) this.terrain(); this.scenery(); this.obstacles(); this.setpieces(); this.buildLights();
     this.fogBase = d.fog[1]; this.flash = 0; this.flashN = 6;
   }
   mesh(g, m, sh = 0) { const x = new THREE.Mesh(g, m); x.castShadow = !!(sh & 1); x.receiveShadow = !!(sh & 2); this.scene.add(x); return x; }
@@ -40,18 +40,19 @@ class World {
 
   /* ---------- road ribbon ---------- */
   road() {
-    const t = this.t, d = this.def, [map, rm, nm] = roadTextures(d.road), n = t.n, NX = 4;
+    const t = this.t, d = this.def, [map, rm, nm] = roadTextures({ ...d.road, patches: { city: 1, canyon: 1, mirror: 1 }[d.type] && [[60, 200, 92, 150, .7], [330, 40, 74, 210, .8], [210, 400, 120, 70, .66], [420, 300, 60, 120, 1.18]] }), n = t.n, NX = 4;
     /* tiles are unshared so the surface can break apart behind you; vS = distance, vT = surface kind */
     const mat = this.roadMat = stdMat({ map, roughnessMap: rm, normalMap: nm, normalScale: new THREE.Vector2(.55, .55), metalness: d.road.wet ? .12 : 0, roughness: 1, envMapIntensity: d.road.wet ? 1.5 : .8, side: THREE.DoubleSide }, {
-      vp: 'attribute vec4 aD;varying vec4 vD;uniform vec2 uWave;', fp: 'varying vec4 vD;uniform vec3 uAcc,uWall;uniform float uSpd,uWet;',
+      vp: 'attribute vec4 aD;varying vec4 vD;uniform vec2 uWave;', fp: 'varying vec4 vD;uniform vec3 uAcc,uWall;uniform float uSpd,uWet,uMirA,uShine,uRain;uniform sampler2D uMir;uniform mat4 uMirM;uniform vec3 uMirP,uMirN;float wetP=0.;vec2 rip=vec2(0.);vec2 ring(vec2 p,float t){vec2 i=floor(p),f=fract(p)-.5;float h=h21(i);vec2 o=(vec2(h21(i+3.),h21(i+8.))-.5)*.5;float k=fract(t+h);vec2 d=f-o;float r=length(d);float w=sin((r-k*.42)*46.)*smoothstep(.075,.0,abs(r-k*.42))*(1.-k);return d/max(r,.01)*w;}',
       v: `vD=aD;{float wd=(aD.x-uWave.x)/9.;transformed.y+=uWave.y*exp(-wd*wd)*(1.5+aD.w*.8);}{float s=aD.x;if(s<uFront.x&&s>uFront.y&&s<uFront.z){float r=aD.w;float k=max(0.,(uFront.x-s)*.045-r*.9);transformed.y+=(uFront.w>.5?1.:-1.)*(k*k*7.+k*fract(r*17.3+aD.z)*3.);transformed.x+=k*(fract(r*7.7)-.5)*5.;transformed.z+=k*(fract(r*13.1)-.5)*5.;}}`,
       c: `float kd=vD.y;if(kd>1.5&&kd<2.5){float st=step(.5,fract(vD.x/7.));diffuseColor.rgb=uWall*(.62+.5*vn(vec2(vD.x*.8,vD.z*9.)));if(vD.z>.62)diffuseColor.rgb=mix(uWall*.4,uAcc,st);diffuseColor.rgb*=.8+.2*step(.03,fract(vD.x/3.5));}
           else if(kd>2.5&&kd<3.5){diffuseColor.rgb=uWall*.35;}else if(kd>3.5){float rb=step(.86,fract(vD.x/10.5));diffuseColor.rgb=mix(uWall*.3,uWall*.6,rb);}`,
-      r: 'if(vD.y>1.5)roughnessFactor=.72;else{float pd=smoothstep(.35,.62,fbm(vWp.xz*.11)+uWet*.35-.12)*uWet;roughnessFactor=mix(roughnessFactor,.07,pd*.92);diffuseColor.rgb*=1.-.42*uWet*.6-.25*pd;}',
+      r: 'if(vD.y>1.5)roughnessFactor=.72;else{diffuseColor.rgb*=.78+.44*fbm(vWp.xz*.035);float pd=smoothstep(.35,.62,fbm(vWp.xz*.11)+uWet*.35-.12)*uWet;roughnessFactor=mix(roughnessFactor,.07,pd*.92);diffuseColor.rgb*=1.-.42*uWet*.6-.25*pd;wetP=pd;if(uRain>.02&&length(vFV)<46.)rip=(ring(vWp.xz*1.9,uTime*1.5)+ring(vWp.xz*2.7+4.3,uTime*1.9+.4))*uRain*pd;}',
+      p: `if(vD.y<1.5){float gl=max(gl_FragColor.r,max(gl_FragColor.g,gl_FragColor.b));gl_FragColor.rgb*=min(1.,(1.15+.35*(1.-1./(1.+max(0.,gl-1.15))))/max(gl,.001)*step(1.15,gl)+step(gl,1.15));}if(vD.y<1.5&&uMirA>.01){vec4 mp=uMirM*vec4(vWp,1.);if(mp.w>.1){vec2 mu=mp.xy/mp.w;vec3 vd=normalize(vFV);float fr=pow(1.-max(dot(normal,-vd),0.),3.);float off=abs(dot(vWp-uMirP,uMirN));float ok=smoothstep(1.1,.15,off)*smoothstep(0.,.03,mu.x)*smoothstep(1.,.97,mu.x)*smoothstep(1.,.95,mu.y);if(ok>.01){vec2 jt=(vec2(vn(vWp.xz*5.),vn(vWp.zx*5.+9.))-.5);float b=mix(.02,.0016,wetP);vec3 rf=vec3(0.);float ws=0.;for(int i=0;i<6;i++){float k=float(i)-1.5;vec2 q=mu+vec2(jt.x*b*1.1,(k*.55+jt.y)*b*1.6)+rip*.016;float w=exp(-k*k*.18);rf+=min(texture2D(uMir,q).rgb,vec3(7.))*w;ws+=w;}rf/=ws;float s=mix(uShine*(.1+.9*fr),.16+.84*fr,wetP);gl_FragColor.rgb=mix(gl_FragColor.rgb,rf,clamp(s*ok*uMirA,0.,.92));}}gl_FragColor.rgb+=vec3(.5,.55,.6)*max(0.,rip.x+rip.y)*.18;}`,
       e: `if(kd>.5&&kd<1.5){float x=vD.z*2.-1.;float ed=smoothstep(.06,.0,abs(abs(x)-.93));float ch=step(.72,fract(vD.x/14.-abs(x)*.55-uTime*1.6))*step(abs(x),.5)*step(.12,abs(x));totalEmissiveRadiance+=uAcc*(ed*2.6+ch*.75);}
           if(kd>1.5&&kd<2.5&&vD.z>.93)totalEmissiveRadiance+=uAcc*.55;
           if(kd>3.5){float l=smoothstep(.045,.02,abs(vD.z-.25))+smoothstep(.045,.02,abs(vD.z-.75));totalEmissiveRadiance+=mix(vec3(1.,.8,.55),uAcc,.35)*l*step(.35,fract(vD.x/21.))*3.2;}` });
-    mat.userData.u = { uAcc: { value: new C3(d.accent) }, uWall: { value: new C3(d.wall) }, uSpd: { value: 0 }, uWet: { value: 0 } };
+    mat.userData.u = { uAcc: { value: new C3(d.accent) }, uWall: { value: new C3(d.wall) }, uSpd: { value: 0 }, uWet: { value: 0 }, uRain: { value: 0 }, uMir: { value: null }, uMirA: { value: 0 }, uMirM: { value: new THREE.Matrix4() }, uMirP: { value: new V3() }, uMirN: { value: new V3(0, 1, 0) }, uShine: { value: { city: .42, canyon: .05, ice: .34, lava: .12, sky: .42, deep: .32, clock: .3, mirror: .45, void: .6 }[d.type] || .2 } };
     const CH = 88, P = (i, x, y, o) => { const a = i * 3; o.push(t.P[a] + t.R[a] * x + t.U[a] * y, t.P[a + 1] + t.R[a + 1] * x + t.U[a + 1] * y, t.P[a + 2] + t.R[a + 2] * x + t.U[a + 2] * y); };
     for (let c = 0; c < n - 1; c += CH) {
       const pos = [], nor = [], uv = [], ad = [], idx = []; const N3 = (i, sg, w) => { const A = w === 'U' ? t.U : t.R; return [A[i * 3] * sg, A[i * 3 + 1] * sg, A[i * 3 + 2] * sg]; };
@@ -105,8 +106,8 @@ class World {
   scenery() {
     const d = this.def, R = this.R, k = this.q.dens; if (BIOMES[d.type]) return BIOMES[d.type].call(this);
     if (d.type === 'city') {
-      const wm = stdMat({ color: '#ffffff', roughness: .55, metalness: .3, envMapIntensity: .9 }, { e: `{vec3 n=normalize(cross(dFdx(vWp),dFdy(vWp)));if(abs(n.y)<.5){float u=abs(n.x)>.5?vWp.z:vWp.x;vec2 g=vec2(u/3.1,vWp.y/3.7);vec2 c=floor(g),f=fract(g);float far=smoothstep(250.,700.,length(vFV));float w=step(.14,f.x)*step(f.x,.86)*step(.2,f.y)*step(f.y,.8);float b=h21(c+floor(vWp.xz/90.));float on=step(.62,b)*(.35+.65*h21(c+7.));float strip=step(.9,h21(vec2(floor(vWp.x/70.),floor(vWp.z/70.))))*step(.8,f.y);vec3 col=mix(vec3(1.,.62,.3),vec3(.75,.85,1.),step(.86,b));totalEmissiveRadiance+=col*mix(w*on*1.7,.3,far);diffuseColor.rgb*=mix(1.,.35,w*(1.-far));}else diffuseColor.rgb*=.4;}` });
-      const T = this.scatter(Math.round(6 / k), 26, 330, r => { const s = 9 + r() * 15; return { r: s * .75 + 3, s }; }, (x, z, y, c, dd) => { const near = clamp((dd - 20) / 160), h = 30 + R() * 60 + near * (R() ** 2) * 190; return { m: TR(x, y + h / 2 - 6, z, 0, 0, 0, c.s * (1 + R() * .5), h, c.s * (1 + R() * .5)), c: new C3().setHSL(.6 + R() * .5, .08, .14 + R() * .16) }; }); this.instC(boxG(1, 1, 1), wm, T);
+      const wm = stdMat({ color: '#ffffff', roughness: .55, metalness: .3, envMapIntensity: .9 }, { e: roomGLSL('3.1', '3.7', '.52', 'vec3(1.,.68,.38)') });
+      const T = this.scatter(Math.round(6 / k), 26, 330, r => { const s = 9 + r() * 15; return { r: s * .75 + 3, s }; }, (x, z, y, c, dd) => { const near = clamp((dd - 20) / 160), h = 30 + R() * 60 + near * (R() ** 2) * 190; return { m: TR(x, y + h / 2 - 6, z, 0, 0, 0, c.s * (1 + R() * .5), h, c.s * (1 + R() * .5)), c: new C3().setHSL(.6 + R() * .5, .08, .14 + R() * .16), dd }; }); this.instC(boxG(1, 1, 1), wm, T); this.kit(T, 74 + 20 * k);
       const cr = []; for (const o of T) if (R() < .5) { const p = new V3().setFromMatrixPosition(o.m), s = new V3().setFromMatrixScale(o.m); cr.push({ m: TR(p.x, p.y + s.y / 2 + 4, p.z, 0, 0, 0, s.x * .55, 9, s.z * .55), c: o.c }); } this.instC(boxG(1, 1, 1), wm, cr);
       const post = mergeGeo([{ g: cylG(.09, .14, 9, 6), m: TR(0, 4.5, 0), c: '#26282d' }, { g: boxG(2.6, .12, .16), m: TR(-1.2, 9, 0), c: '#26282d' }]), pl = [], bl = []; for (let i = 6; i < this.t.n; i += 11) { if (this.t.gap[i] || this.t.tun[i] || this.t.U[i * 3 + 1] < .9) continue; const s = (i / 11 | 0) % 2 ? 1 : -1; pl.push({ m: this.frameMat(i, s * (this.t.hw[i] + .8), 0, s < 0 ? Math.PI : 0) }); bl.push({ m: this.frameMat(i, s * (this.t.hw[i] - 1.4), 8.9) }); } this.instC(post, stdMat({ vertexColors: true, roughness: .5, metalness: .6 }), pl); this.instC(boxG(1.5, .1, .4), patch(new THREE.MeshBasicMaterial({ color: new C3(5, 3.1, 1.5) })), bl);
       const ads = ['HALDEN TYRES', 'ALDINE MOTOR WORKS', 'CORVANE LUBRICANTS', 'KUROGANE TURBO', 'MERIDIAN PORT AUTHORITY', 'BRANDT STEEL'], cols = [['#e8e2d6', '#b3261e'], ['#0e5a5a', '#f1e9d2'], ['#d9a11c', '#17181a'], ['#17181a', '#ff5a36'], ['#f4f1ea', '#1d3f72'], ['#8d2f1d', '#f3dcc0']]; ads.forEach((a, j) => { const tx = canvasTex(512, 160, (g, W, H) => { g.fillStyle = cols[j][0]; g.fillRect(0, 0, W, H); g.fillStyle = cols[j][1]; g.font = '800 84px "Saira Extra Condensed","Arial Narrow",sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(a, W / 2, H / 2 + 4, W - 40); g.fillRect(0, H - 14, W, 14); }), L = []; for (let i = 70 + j * 62; i < this.t.n - 60; i += 372) if (!this.t.tun[i] && this.t.U[i * 3 + 1] > .9) { const s = j % 2 ? 1 : -1; L.push({ m: this.frameMat(i, s * (this.t.hw[i] + 9), 8.5, s * -.5, 16, 5, 1) }); } this.inst(new THREE.PlaneGeometry(1, 1), patch(new THREE.MeshBasicMaterial({ map: tx, color: new C3(1.35, 1.35, 1.35), side: THREE.DoubleSide })), L); });
@@ -179,12 +180,12 @@ class World {
   /* cosmetic motion that does not affect the race */
   update(dt, time, cam, focus) {
     this.sky.position.copy(cam.position); if (this.liquid) { this.liquid.position.x = cam.position.x; this.liquid.position.z = cam.position.z; }
-    FogU.uTime.value = time; FogU.uFogP.value.y = cam.position.y; FogU.uFogP.value.z = focus.P.y - 6; const v = cam.matrixWorldInverse; FogU.uSunV.value.copy(this.sunDir).transformDirection(v); FogU.uUpV.value.set(0, 1, 0).transformDirection(v);
+    FogU.uTime.value = time; FogU.uFogP.value.z = focus.P.y - 6; this.pickLights(focus.s || 0, focus.burst); this.view(cam);
     this.sun.target.position.copy(focus.P).addScaledVector(focus.T, 16); this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightDir, 200);
     if (this.bolt) { this.flashN -= dt; if (this.flashN < 0) { this.flashN = 5 + Math.random() * 11; this.flash = 1; if (Snd.on) Snd.thunder(); } } this.flash = Math.max(0, this.flash - dt * 2.4); FogU.uFlash.value = this.flash * (Math.sin(time * 60) > -.3 ? 1 : .35) * .8;
     if (this.anim) this.anim(time);
     if (this.turbines) for (const m of this.turbines) m.rotation.z = time * .8;
-    const cp = cam.position; for (const d of this.dyn) d.x.visible = d.c.distanceTo(cp) - d.r < this.q.far;
+    const cp = cam.position; for (const d of this.dyn) d.x.visible = d.c.distanceTo(cp) - d.r < (d.lim || this.q.far); if (this.beamDyn && !GFX.beams) for (const b of this.beamDyn) b.x.visible = false;
   }
   dispose() { disposeTree(this.scene); this.env.dispose(); }
 }
