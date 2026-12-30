@@ -67,7 +67,7 @@ const App = {
   },
   /* before the lights go out: draw real frames on this device and pick the settings that leave headroom for 60 a second */
   calibrate(g) {
-    if (Save.d.opt.quality !== 'auto') return; const gl = this.renderer.getContext(), px = new Uint8Array(4), one = () => { const a = performance.now(); this.post.render(g.scene, g.cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - a; }; const N = this.steps.length, lim = this.steps === STEPS.phone ? 11 : 13.5, from = performance.now(); this.post.dof = 0; let i = 0, t; this.go(0, 1); one(); one();
+    if (Save.d.opt.quality !== 'auto') return; const gl = this.renderer.getContext(), px = new Uint8Array(4), one = () => { const a = performance.now(); this.post.render(g.scene, g.cam); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - a; }; /* a computer that needs 20 ms for a frame drawn and read back on its own still races at 60, because drawing overlaps the next frame. The check may trim sharpness, but only slow frames during a race may take effects away. */ const ph = this.steps === STEPS.phone, N = ph ? this.steps.length : 5, lim = ph ? 11 : 20, from = performance.now(); this.post.dof = 0; let i = 0, t; this.go(0, 1); one(); one();
     for (;;) { one(); t = Math.min(one(), one(), one()); if (t < lim || i >= N - 1) break; if (performance.now() - from > 2200) { i = Math.min(N - 1, i + (t > lim * 1.5 ? 3 : 1)); this.go(i); break; } this.go(++i); } this.cal = t;
   },
   /* draw everything once off screen, so nothing has to be prepared mid-race */
