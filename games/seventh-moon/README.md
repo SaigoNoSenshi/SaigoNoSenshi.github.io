@@ -1,0 +1,10 @@
+# Seventh Moon
+
+Browser action RPG. Zone 1, levels 1 to 10. Served from `public/seventh-moon`.
+
+- `src/sim.js`, `src/data.js`, `src/terrain.js`: all game rules, no rendering. Commands in, events out, so a co-op server can run the same code.
+- `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and synthesised sound.
+- Build: `npm i && npm run build`, then bump `?v=` in `public/seventh-moon/index.html`.
+- `npm run bot` plays the whole zone headless with each job and prints timings and damage taken. Run it after balance changes.
+- URL flags: `?gl=1` forces WebGL 2, `?low=1` turns off bloom and antialiasing.
+- Balance numbers live in `src/data.js`.
