@@ -53,7 +53,7 @@ Object.assign(World.prototype, {
         if (R() < .5 && o.dd < 62) { const k = R() * 8 | 0, h = 9 + R() * 7, y = ry + 6 + h / 2 + R() * 9, u = (R() < .5 ? -1 : 1) * (ew - 1.2), q = at(u, y, 1.9); if (y + h / 2 < y1 && y - h / 2 > y0) { signs[k].push({ m: TR(q[0], q[1], q[2], 0, yaw + Math.PI / 2, 0, 3.2, h, 1) }); if (o.dd < 48) this.lamps.push({ s: i * DS, P: new V3(q[0] + nx * 3, ry + 5, q[2] + nz * 3), c: new C3(SIGNS[k][1]), k: 2.6, r: 34 }); } }
       }
     }
-    const n0 = this.dyn.length; const M = stdMat({ color: '#ffffff', roughness: .82 }, { c: 'diffuseColor.rgb*=.7+.6*vn(vWp.xy*.7+vWp.z*.7);diffuseColor.rgb*=1.-.3*smoothstep(.5,.9,vn(vec2(vWp.x*.9+vWp.z*.9,vWp.y*.07)));' }), B = boxG(1, 1, 1), Z = 420;
+    const n0 = this.dyn.length; const M = stdMat({ color: '#ffffff', roughness: .82 }, { d: { n: .45, s: .4, a: .45 }, c: 'diffuseColor.rgb*=.7+.6*vn(vWp.xy*.7+vWp.z*.7);diffuseColor.rgb*=1.-.3*smoothstep(.5,.9,vn(vec2(vWp.x*.9+vWp.z*.9,vWp.y*.07)));' }), B = boxG(1, 1, 1), Z = 420;
     this.instC(B, M, P.pil, 0, Z); this.instC(B, M, P.led, 0, Z); this.instC(B, M, P.rib, 0, Z);
     this.instC(mergeGeo([{ g: boxG(2.7, .16, 1.5) }, { g: boxG(2.7, .08, .08), m: TR(0, 1.05, .7) }, { g: boxG(.08, .08, 1.4), m: TR(1.3, 1.05, 0) }, { g: boxG(.08, .08, 1.4), m: TR(-1.3, 1.05, 0) }, ...Array.from({ length: 8 }, (_, k) => ({ g: boxG(.05, 1, .05), m: TR(-1.3 + k * .371, .55, .7) }))]), M, P.bal, 0, Z);
     this.instC(mergeGeo([{ g: boxG(1.1, .75, .7) }, { g: cylG(.27, .27, .05, 10), m: TR(-.18, 0, .36, Math.PI / 2), k: .2 }, { g: boxG(.06, .5, .7), m: TR(.4, -.55, 0) }]), M, P.ac, 0, Z);

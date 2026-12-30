@@ -25,7 +25,7 @@ function gearGeo(teeth, w = .16, c = '#b98a3c', c2 = '#7a5524') { const L = [{ g
 
 const BIOMES = {
   deep() {
-    const t = this.t, R = this.R, k = this.q.dens, rm = stdMat({ color: '#ffffff', roughness: .95, flatShading: true });
+    const t = this.t, R = this.R, k = this.q.dens, rm = stdMat({ color: '#ffffff', roughness: .95 }, { d: { n: 1.3, s: .2, a: .9, cap: .55 } });
     /* glass tube with steel ribs along the whole road */
     const S = 14, gm = patch(new THREE.MeshBasicMaterial({ color: '#bfeaf2', transparent: true, depthWrite: false, side: THREE.DoubleSide }), { fp: 'uniform float uE;', c: `{vec3 n=normalize(cross(dFdx(vFV),dFdy(vFV)));float f=pow(1.-abs(dot(normalize(vFV),n)),2.5);float ca=pow(1.-abs(fbm(vWp.xz*.16+vWp.y*.1+uTime*.25)-.5)*2.,8.);diffuseColor.rgb=mix(vec3(.16,.5,.6),vec3(.85,1.1,1.1),f)+ca*vec3(.3,.6,.6);diffuseColor.a=.035+f*.24+ca*.05;}` }); gm.userData.u = { uE: { value: 0 } };
     for (let c = 0; c < t.n - 1; c += 88) { const p = [], ix = [], e = Math.min(t.n - 1, c + 88); let m = 0; for (let i = c; i <= e; i++) { for (let j = 0; j <= S; j++) { const a = Math.PI * (j / S), x = -Math.cos(a) * (t.hw[i] + 1.4), y = .4 + Math.sin(a) * 10.5; for (let q = 0; q < 3; q++) p.push(t.P[i * 3 + q] + t.R[i * 3 + q] * x + t.U[i * 3 + q] * y); } if (i < e && !t.gap[i]) for (let j = 0; j < S; j++) { const A = m * (S + 1) + j, B = A + S + 1; ix.push(A, B, A + 1, A + 1, B, B + 1); } m++; } if (!ix.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); this.mesh(g, gm).renderOrder = 5; }
@@ -61,7 +61,7 @@ const BIOMES = {
     const bl = this.scatter(Math.round(40 / k), 45, 260, { r: 8 }, (x, z) => ({ m: TR(x, y0, z, 0, 0, 0, 1.6, D * 2 + 80, 1.6) })); this.instC(cylG(1, 1, 1, 8, true), patch(new THREE.MeshBasicMaterial({ color: new C3(2.4, 1.7, .9), transparent: true, opacity: .55, depthWrite: false })), bl);
   },
   void() {
-    const t = this.t, R = this.R, k = this.q.dens, rm = stdMat({ color: '#ffffff', roughness: .85, metalness: .15, flatShading: true }); const dir = this.sunDir.clone();
+    const t = this.t, R = this.R, k = this.q.dens, rm = stdMat({ color: '#ffffff', roughness: .85, metalness: .15 }, { d: { n: 1.4, s: .16, a: .95, cap: .3 } }); const dir = this.sunDir.clone();
     this.instC(rockGeo(9, 1), rm, this.scatter(Math.round(2.6 / k), 20, 330, r => { const s = 1 + r() ** 3 * 20; return { r: s, s }; }, (x, z, y, c) => ({ m: TR(x, y - 70 + R() * 150, z, R() * 6, R() * 6, 0, c.s, c.s * (.6 + R() * .5), c.s), c: new C3('#6f6a78').multiplyScalar(.35 + R() * .6) })));
     /* matter streaming into the hole */
     const sg = boxG(.12, .12, 1), sl = this.scatter(Math.round(1.6 / k), 13, 170, { r: 0 }, (x, z, y) => { const m = new THREE.Matrix4().lookAt(new V3(), dir, _Yv); m.scale(new V3(1, 1, 12 + R() * 50)); m.setPosition(x, y - 40 + R() * 100, z); return { m }; }); const sm = patch(new THREE.MeshBasicMaterial({ color: new C3(2.6, 1.9, 1.2), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), { v: '{float s=length(instanceMatrix[2].xyz);float f=fract(uTime*.35+instanceMatrix[3].x*.013+instanceMatrix[3].y*.031);transformed.z-=(f*2.-1.)*140./s;}', c: 'diffuseColor.a=.5;' }); this.instC(sg, sm, sl);
