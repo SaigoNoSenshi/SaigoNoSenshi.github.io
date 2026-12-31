@@ -56,7 +56,7 @@ export const LOOKS={// how each job dresses at the start; chest armour swaps thi
  warrior:{set:'r',a:'#8d2f28',b:'#7a5a44',metal:'#aab3c2',heavy:1,skirt:.52,cape:'#5e1d1f',weapon:'sword',off:'shield'},
  wizard:{set:'p',a:'#3a4a96',b:'#2a3060',hood:1,skirt:.92,cape:'#232c5c',weapon:'staff',solid:1},
  shaman:{set:'r',a:'#1f6a66',b:'#5b3322',skirt:.66,crown:['#c4553f','#efe6d0','#2f8a86'],shells:1,weapon:'bell'},
- elder:{set:'p',a:'#6b5842',b:'#3e3024',skirt:.8,shells:1,solid:1},smith:{set:'p',a:'#4a3a30',b:'#2b211c',skirt:.45,solid:1},merchant:{set:'r',a:'#8a5a20',b:'#40271a',skirt:.6,hood:0},widow:{set:'p',a:'#3a3442',b:'#231f2b',hood:1,skirt:.9,solid:1}};
+ elder:{set:'p',a:'#6b5842',b:'#3e3024',skirt:.8,shells:1,solid:1},smith:{set:'p',a:'#4a3a30',b:'#2b211c',skirt:.45,solid:1},merchant:{set:'r',a:'#8a5a20',b:'#40271a',skirt:.6,hood:0},mentor:{set:'r',a:'#3b3f58',b:'#5a4632',skirt:.6,cape:'#7a2f22',heavy:1,metal:'#c79a50'},herb:{set:'p',a:'#4f7a4a',b:'#33452c',skirt:.75,solid:1},fisher:{set:'p',a:'#3f5a66',b:'#2a2620',skirt:.4,solid:1},widow:{set:'p',a:'#3a3442',b:'#231f2b',hood:1,skirt:.9,solid:1}};
 export function buildHero(o){// {sex,skin,hair,mark,markColor,job,look,tier,h}
  const L={...LOOKS[o.job],...(o.look||{})};const R=rig(),C=cache[o.sex],F=C.fit,mx=new T.AnimationMixer(R.r);const tp=mx.clipAction(TPOSE);tp.play();mx.setTime(0);R.r.updateMatrixWorld(true);
  const skin=skinMat(o.sex,o);const headG=memo('hd'+o.sex+!!L.hood,()=>cull(C.body,(b,x,y,z)=>(/neck|Head/.test(b)||(b=='spine_03'&&y>1.40))&&!(L.hood&&(y>1.765||(z<.0&&y>1.60)))));add(R,headG,skin);

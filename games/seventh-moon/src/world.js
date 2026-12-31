@@ -90,10 +90,10 @@ function reduce(g,leaf){const ix=g.index.array instanceof Uint32Array?g.index.ar
  const T0=Math.floor(ix.length*(leaf?.45:.22)/3)*3;if(!leaf){let r=MeshoptSimplifier.simplify(ix,p,3,T0,.08,['Permissive','Prune'])[0];if(r.length>T0*1.6)r=MeshoptSimplifier.simplifySloppy(ix,p,3,null,T0,.05)[0];return r}
  // leaves are separate cards: keep about half of them
  const n=p.length/3,f=new Uint32Array(n);for(let i=0;i<n;i++)f[i]=i;const q=i=>{while(f[i]!=i)i=f[i]=f[f[i]];return i};for(let i=0;i<ix.length;i+=3){const a=q(ix[i]);f[q(ix[i+1])]=a;f[q(ix[i+2])]=a}const o=[];for(let i=0;i<ix.length;i+=3){const r=q(ix[i]);if((Math.imul(r+1,2654435761)>>>0)/4294967296<.5)o.push(ix[i],ix[i+1],ix[i+2])}return new Uint32Array(o)}
-export const colliders=[];// {x,z,r}
+export const brush=new Set();const bk=(x,z)=>Math.round(x/1.4)+','+Math.round(z/1.4);export const inBrush=(x,z)=>brush.has(bk(x,z));export const colliders=[];// {x,z,r}
 export function scatter(scene){
  const r=rng(11);
- const put=(name,list,tint,o={})=>{for(const[g,mt]of natMeshes(name)){const leaf=!/bark|rock|trunk/i.test(mt.name)&&(mt.alphaTest>0||mt.transparent||/leaves|leaf|flower|cherry/i.test(mt.name));const m=new T.MeshStandardNodeMaterial({side:leaf?T.DoubleSide:T.FrontSide,roughness:leaf?.75:.95,metalness:0});
+ const put=(name,list,tint,o={})=>{if(/Fern|Bush|Plant|Flower/.test(name))for(const p of list)for(const[a,b]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])brush.add(bk(p[0]+a*.8,p[1]+b*.8));for(const[g,mt]of natMeshes(name)){const leaf=!/bark|rock|trunk/i.test(mt.name)&&(mt.alphaTest>0||mt.transparent||/leaves|leaf|flower|cherry/i.test(mt.name));const m=new T.MeshStandardNodeMaterial({side:leaf?T.DoubleSide:T.FrontSide,roughness:leaf?.75:.95,metalness:0});
    if(mt.map){const t=texture(mt.map);if(leaf){m.alphaTest=.45;m.opacityNode=t.a}let c=t.rgb;if(tint&&leaf)c=lum(c).mul(uniform(new T.Vector3(...tint).multiplyScalar(o.gain||2.2)));else if(!leaf)c=mix(vec3(lum(c)),c,.55).mul(uniform(new T.Vector3(...(o.solid||[.85,.85,.9]))));m.colorNode=c}
    if(mt.normalMap&&!leaf)m.normalMap=mt.normalMap;
    if(leaf){const sway=sin(time.mul(1.1).add(positionGeometry.x.mul(.6)).add(positionGeometry.y.mul(.3))).mul(.05).mul(positionGeometry.y.mul(.12));m.positionNode=positionGeometry.add(vec3(sway,0.,sway.mul(.6)));m.normalNode=N.normalView.mul(1.);if(tint)m.emissiveNode=m.colorNode.mul(uniform(o.glow||.1))}

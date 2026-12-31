@@ -1,6 +1,6 @@
 # Seventh Moon
 
-Browser action RPG. Zone 1, levels 1 to 10. Served from `public/seventh-moon`.
+Browser action RPG. Zone 1, levels 1 to 20 in two chapters. Served from `public/seventh-moon`.
 
 - `src/sim.js`, `src/data.js`, `src/terrain.js`: all game rules, no rendering. Commands in, events out, so a co-op server can run the same code.
 - `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and synthesised sound.
@@ -13,3 +13,6 @@ Browser action RPG. Zone 1, levels 1 to 10. Served from `public/seventh-moon`.
 - Phones: `gov()` in `main.js` lowers resolution only when a trial shows it helps, with a floor of 1.2 pixels per CSS pixel. A steady 30 fps is accepted because iOS Low Power Mode caps the browser there.
 - iPhone sound: needs a click or touchend (pointerdown does not count) and a `playback` audio session, or the silent switch mutes it. See `audio.js`.
 - Animation: base clips must restart after an override ends and weights must sum to 1, or the hero shows the bind pose.
+- `src/auto.js`: path finding (2 m grid, A*), quest goals, auto path and auto fight. Pure logic, also drives the playtest bot, which plays every main, side and job quest.
+- `src/ui2.js`: quests, forge, materials, conversation. `src/data.js` holds items, rarity values (`RK`, `RSOCK`, `RMAX`), sets, stones, recipes and quests.
+- Voices: dialogue clips are `assets/voice/<hash of speaker + text>.mp3`. After changing any dialogue, run `voice/lines.mjs` then `voice/render.py` (paths at the top assume /tmp/tts with the sherpa-onnx Kokoro model). A line without a clip stays silent.
