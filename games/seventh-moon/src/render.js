@@ -27,4 +27,4 @@ export async function makeRenderer({canvas,forceGL,low}){
   c.addAssign(N.hash(q.x.mul(1931.7).add(q.y.mul(7919.3)).add(N.time.fract().mul(97))).sub(.5).mul(.014));
   return N.vec4(N.sRGBTransferOETF(c.clamp(0,1)),1)})();
  o.post=post;o.pass=sp;o.compile=()=>{sp.renderTarget.samples=renderer.samples;sp.renderTarget.texture.type=renderer.getOutputBufferType();const z=renderer.getDrawingBufferSize(new T.Vector2());sp.setSize(z.x,z.y);renderer.setRenderTarget(sp.renderTarget);let pr;try{pr=renderer.compileAsync(scene,camera)}finally{renderer.setRenderTarget(null)}return pr};o.size=(w,h,pr)=>{renderer.setPixelRatio(pr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};o.size(innerWidth,innerHeight,1);
- o.render=()=>post.render();return o}
+ o.render=()=>{if(o.sky)o.sky.position.copy(o.camera.position);post.render()};return o}

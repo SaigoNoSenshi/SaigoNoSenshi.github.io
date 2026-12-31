@@ -4,7 +4,7 @@ import*as T from'three/webgpu';import*as N from'three/tsl';import*as BGU from'th
 import{SIZE,N as GN,CELL,H,MASK,height,slope,maskAt,pathDist,PADS,ARENA,PATH}from'./terrain.js';import{A}from'./assets.js';import{rng,clamp,lerp,noise,ss}from'./util.js';
 const{vec2,vec3,vec4,float,texture,positionWorld,positionLocal,normalWorld,normalLocal,cameraPosition,attribute,uniform,mix,smoothstep,sin,cos,fract,floor,time,uv,Fn,normalize,dot,pow,max,min,abs,transformNormalToView,color,mx_noise_float,mx_fractal_noise_float,positionGeometry,normalGeometry,instanceIndex,hash,step,length,exp,clamp:nclamp}=N;
 export const MOON=new T.Vector3(.10,.235,-1).normalize();
-export const OPT={light:false};export const U={player:uniform(new T.Vector3()),wind:uniform(1),grade:uniform(0),danger:uniform(0)};
+export const OPT={light:false};export const U={player:uniform(new T.Vector3()),wind:uniform(1),grade:uniform(0),danger:uniform(0),six:uniform(0),bite:uniform(0),red:uniform(0),dim:uniform(1)};// six: how lit the sixth moon is, bite: how much of it is gone, red: eclipse colour
 const moonDir=vec3(MOON.x,MOON.y,MOON.z);
 const lum=c=>dot(c,vec3(.3,.59,.11));
 export const skyColor=Fn(([d])=>{
@@ -12,7 +12,7 @@ export const skyColor=Fn(([d])=>{
  let c=mix(vec3(.17,.225,.36),vec3(.028,.045,.115),smoothstep(0.,.55,y));
  const hz=exp(y.mul(-7.));c=c.add(vec3(.32,.2,.20).mul(hz).mul(pow(toMoon,2.).mul(.8).add(.22)));
  c=c.add(vec3(.30,.38,.52).mul(pow(toMoon,9.)).mul(.55)).add(vec3(.75,.85,1.).mul(pow(toMoon,70.)).mul(.42));
- return c});
+ return c.mul(U.dim)});
 export function sky(){
  const m=new T.MeshBasicNodeMaterial({side:T.BackSide,depthWrite:false,fog:false});
  m.colorNode=Fn(()=>{const d=normalize(positionLocal).toVar();let c=skyColor(d).toVar();
@@ -25,7 +25,11 @@ export function sky(){
   c.assign(mix(c,mc,disc));
   // scars of the six moons already swallowed
   for(let i=0;i<6;i++){const az=-1.02+i*.36+(i>2?.32:0),el=.42+.17*Math.sin(i*1.9+.6),q=vec3(Math.sin(az)*Math.cos(el),Math.sin(el),-Math.cos(az)*Math.cos(el));const R=.05+.016*((i*7)%3);const a=length(d.sub(q)).div(R);
-   const ring=smoothstep(.16,.0,abs(a.sub(1.))).mul(mx_noise_float(d.mul(38.)).mul(.5).add(.6));c.assign(mix(c,c.mul(.32),smoothstep(1.,.9,a)));c.addAssign(vec3(.62,.24,.20).mul(ring).mul(.42))}
+   const ring=smoothstep(.16,.0,abs(a.sub(1.))).mul(mx_noise_float(d.mul(38.)).mul(.5).add(.6));c.assign(mix(c,c.mul(.32),smoothstep(1.,.9,a)));c.addAssign(vec3(.62,.24,.20).mul(ring).mul(.42).mul(i==2?float(1.).sub(U.six):1.));
+   if(i==2){const rt=vec3(Math.cos(az),0,Math.sin(az)),ux=vec3(q.y.mul(rt.z).sub(q.z.mul(rt.y)),q.z.mul(rt.x).sub(q.x.mul(rt.z)),q.x.mul(rt.y).sub(q.y.mul(rt.x))),e=d.sub(q).div(R),mx=vec2(dot(e,rt),dot(e,ux).negate());const nn=mx_fractal_noise_float(vec3(mx.mul(1.9),11.),4).mul(.5).add(.5);
+    const lm=pow(max(float(1.).sub(a.mul(a)),0.),.26);const col=mix(vec3(1.02,.95,.80),vec3(.62,.64,.70),smoothstep(.44,.62,nn).mul(.8)).add(mx_noise_float(vec3(mx.mul(8.),5.)).mul(.1)).mul(lm);
+    const eat=smoothstep(1.32,1.24,length(mx.sub(vec2(float(2.7).sub(U.bite.mul(2.7)),float(.7).sub(U.bite.mul(.7))))));const lit6=mix(col,vec3(.62,.10,.035).mul(lm).mul(nn.add(.45)),U.red);
+    c.assign(mix(c,lit6.mul(eat.oneMinus()),smoothstep(1.,.98,a).mul(U.six)));c.addAssign(mix(vec3(.42,.46,.56),vec3(.5,.10,.05),U.red).mul(exp(max(a.sub(1.),0.).mul(-1.7))).mul(smoothstep(.98,1.02,a)).mul(U.six).mul(U.bite.oneMinus()).mul(.42))}}
   const p=d.xz.div(d.y.add(.16));const cl=mx_fractal_noise_float(vec3(p.mul(1.1).add(vec2(time.mul(.006),0.)),time.mul(.004)),5).mul(.5).add(.5);const cm=smoothstep(.5,.82,cl).mul(smoothstep(.0,.16,d.y)).mul(.72);
   const lit=vec3(.17,.21,.33).add(vec3(.5,.54,.62).mul(pow(max(dot(d,moonDir),0.),9.))).add(vec3(.24,.13,.13).mul(exp(d.y.mul(-6.))));c.assign(mix(c,lit,cm.mul(float(1.).sub(disc.mul(.72)))));
   return c})();
