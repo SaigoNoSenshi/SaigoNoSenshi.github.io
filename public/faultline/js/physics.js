@@ -10,17 +10,18 @@
 let G0 = 9.81; const SURF = {
   meridian: { T: 19, mu: 1, n: 'Wet asphalt' }, saltline: { T: 41, mu: 1, n: 'Dusty asphalt' }, whiteout: { T: -14, mu: .97, n: 'Studded, packed snow' }, caldera: { T: 58, mu: .98, n: 'Hot basalt' }, zeromercy: { T: 4, mu: 1, n: 'Magnetic deck' },
 };
-const MASS = { kestrel: 1050, morrow: 1260, vulk: 1480, sable: 950, oni: 1120, zero: 900 };
+const MASS = { kestrel: 1050, morrow: 1260, vulk: 1480, sable: 950, oni: 1120, zero: 900, pip: 980, tarn: 1180, lode: 1420, dray: 1640, volt: 1380, halo: 760 };
 /* wings are real trade-offs: extra downforce area, extra drag area (m^2) */
-const AERO = [[0, 0], [.18, .015], [.5, .06], [.62, .065]];
+const AERO = [[0, 0], [.18, .015], [.5, .06], [.62, .065], [.42, .03]];
 const Phys = {
   rho: T => 101325 / (287.05 * (T + 273.15)),
-  spec(id, up, wing = 0) {
+  /* tune: four sliders from -1 to 1. Every one of them takes something away. */
+  spec(id, up, wing = 0, tune = {}) { const tg = tune.gear || 0, ta = tune.aero || 0, ts = tune.susp || 0;
     const s = CARS.find(c => c.id === id).st, m = MASS[id], P0 = s.a * 26000, eff = .9, rho = 1.2, Crr = .012;
-    const cdBase = 2 * (P0 * eff - Crr * m * G0 * s.v) / (rho * s.v ** 3), cd = cdBase * .96 + AERO[wing][1], cl = 2.55 + (s.g - 38) * .05 + AERO[wing][0];
-    const P = P0 * (1 + .075 * up.engine + .03 * up.turbo), mu = (s.g + up.tyres * 2.2) / 24;
+    const cdBase = 2 * (P0 * eff - Crr * m * G0 * s.v) / (rho * s.v ** 3), cd = (cdBase * .96 + AERO[wing][1]) * (1 - .1 * tg) + .03 * ta, cl = 2.55 + (s.g - 38) * .05 + AERO[wing][0] + .55 * ta + (id === 'halo' ? .5 : 0);
+    const P = P0 * (1 + .075 * up.engine + .03 * up.turbo) * (1 - .05 * tg), mu = (s.g + up.tyres * 2.2) / 24 * (1 + .025 * ts);
     let v = s.v; for (let i = 0; i < 20; i++) v = Math.cbrt(2 * (P * eff - Crr * m * G0 * v) / (rho * cd));
-    return { m, P, eff, cd, cl, mu, Crr, v, a: P / m / 26, g: mu * 24, n: s.n + up.nitro * .16, h: s.h + up.armor * 22, shift: .11 - up.turbo * .016, flat: .8 + up.turbo * .035, Iz: m * 1.75, brake: 3.1 + up.tyres * .12 };
+    return { m, P, eff, cd, cl, mu, Crr, v, a: P / m / 26, g: mu * 24, n: s.n + up.nitro * .16, h: s.h + up.armor * 22, shift: .11 - up.turbo * .016, flat: id === 'volt' ? 1 : .8 + up.turbo * .035, soft: 1 + ts * .35, dk: 1 + (tune.drift || 0) * .3, id, Iz: m * 1.75, brake: 3.1 + up.tyres * .12 };
   },
   /* normal load per kilogram (m/s^2) at the contact patches */
   load(c, f, air) { const v2 = c.v * c.v, df = .5 * air.rho * c.ph.cl * v2 / c.ph.m; c.df = df; return G0 * f.gU + v2 * f.kU + df + (f.mag ? 7 : 0); },
@@ -35,4 +36,4 @@ const Phys = {
 };
 /* damped spring for body heave, pitch and roll */
 class Spring { constructor(hz = 1.9, z = .42) { this.w = TAU * hz; this.z = z; this.x = 0; this.v = 0; } step(t, dt) { for (let n = Math.ceil(dt / .008), h = dt / n; n-- > 0;) { this.v += (this.w * this.w * (t - this.x) - 2 * this.z * this.w * this.v) * h; this.x += this.v * h; } return this.x; } }
-carStats = (id, up) => { const w = Save.d?.cars[id]?.look.wing ?? 0; return Phys.spec(id, up, w); };
+carStats = (id, up) => { const c = Save.d?.cars[id]; return Phys.spec(id, up, c?.look.wing ?? CARS.find(q => q.id === id).look.wing, c?.tune); };

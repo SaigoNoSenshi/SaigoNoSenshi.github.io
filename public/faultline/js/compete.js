@@ -18,7 +18,7 @@ Object.assign(Game.prototype, {
     this.ctx = ctx || {}; const m = this.ctx.mut?.id; G0 = m === 'moon' ? 5.9 : 9.81; if (m === 'glass') { this.st.h *= .45; this.p.hp = this.st.h; } this.mut = m; this.q0 = 0; this.wave = null; this.job = null; this.jobN = 14; this.jobsDone = 0; this.cleanS = 0; this.dt0 = 0; this.kos = []; this.gone = []; this.rwave = this.ai.length && (Math.random() < .8 || this.ctx.kind === 'duel') ? this.track.finish * (.42 + Math.random() * .3) : 1e9;
     if (this.mode === 'knockout') { const n = this.ai.length; for (let i = 0; i < n; i++) this.kos.push(this.track.finish * (i + 1.35) / (n + 1.35)); }
   },
-  charge(v) { const b = this.q0; this.q0 = Math.min(1, this.q0 + v); if (b < 1 && this.q0 >= 1) { this.say('Aftershock ready', UI.touch ? 'Tap Aftershock' : 'Press Q', 1); Snd.pick(); } },
+  charge(v) { const b = this.q0; if (this.st.id === 'zero') v *= 1.5; this.q0 = Math.min(1, this.q0 + v); if (b < 1 && this.q0 >= 1) { this.say('Aftershock ready', UI.touch ? 'Tap Aftershock' : 'Press Q', 1); Snd.pick(); } },
   /* send a seismic wave up the road: slabs heave, rivals get thrown, barriers shatter */
   fireQuake() { if (this.q0 < 1 || this.phase !== 'race' || this.p.mode !== 'drive' || this.wave) return; this.q0 = 0; this.wave = { s: this.p.s + 4, from: this.p.s, v: this.p.v + 150, by: 1, hit: 0 }; Snd.quake(); this.shake = 1; this.flash = .25; this.say('Aftershock', '', 2); },
   compete(dt) {

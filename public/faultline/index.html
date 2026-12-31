@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@600;800&family=Saira+Semi+Condensed:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/game.css?v=10">
+<link rel="stylesheet" href="css/game.css?v=11">
 </head>
 <body>
 <canvas id="gl" aria-label="Race view"></canvas>
@@ -29,6 +29,10 @@
   <div id="topr"><div id="clock">0:00.00</div><button id="pause" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
   <div id="task" hidden><b></b><i><u></u></i></div><div id="qk"></div><div id="fps" hidden></div>
   <div id="toast" aria-live="polite"></div><div id="big"></div>
+  <canvas id="map" aria-label="Map of the road ahead"></canvas>
+  <div id="turn" hidden><canvas id="turnA"></canvas><b id="turnD"></b><span id="turnT"></span></div>
+  <div id="chain" hidden><b></b><span></span></div>
+  <button id="bW" hidden>Rewind</button>
   <canvas id="dash"></canvas>
   <div id="pads">
     <div class="l"><button id="bL" aria-label="Steer left"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button><button id="bR" aria-label="Steer right"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>
@@ -38,27 +42,30 @@
 </section>
 <div id="bars" aria-hidden="true"><i></i><i></i></div>
 
+<section id="photo" class="screen"><div id="phV"></div><button id="phX" class="btn">Back</button><div id="phP"><div class="chips" id="phL"></div><label>Lens<input type="range" id="phZ" min="16" max="80" step="1"></label><label>Blur<input type="range" id="phB" min="0" max="1" step=".05"></label><button id="phS" class="btn hot">Take photo</button></div></section>
+
 <section id="sheet" class="screen"><div id="card" role="dialog" aria-modal="true"></div></section>
 
 <script>
   window.addEventListener('error', e => { const m = document.getElementById('bootmsg'); if (m && document.getElementById('boot').classList.contains('on')) m.textContent = 'Could not start: ' + (e.message || 'a file did not load') + '. Reload to try again.'; }, true);
 </script>
-<script src="js/three.min.js?v=10"></script>
-<script src="js/core.js?v=10"></script>
-<script src="js/track.js?v=10"></script>
-<script src="js/car.js?v=10"></script>
-<script src="js/physics.js?v=10"></script>
-<script src="js/worlds2.js?v=10"></script>
-<script src="js/soundbank.js?v=10"></script>
-<script src="js/audio.js?v=10"></script>
-<script src="js/fx.js?v=10"></script>
-<script src="js/world.js?v=10"></script>
-<script src="js/gfx.js?v=10"></script>
-<script src="js/game.js?v=10"></script>
-<script src="js/weather.js?v=10"></script>
-<script src="js/compete.js?v=10"></script>
-<script src="js/trials.js?v=10"></script>
-<script src="js/ui.js?v=10"></script>
-<script src="js/main.js?v=10"></script>
+<script src="js/three.min.js?v=11"></script>
+<script src="js/core.js?v=11"></script>
+<script src="js/track.js?v=11"></script>
+<script src="js/car.js?v=11"></script>
+<script src="js/physics.js?v=11"></script>
+<script src="js/worlds2.js?v=11"></script>
+<script src="js/soundbank.js?v=11"></script>
+<script src="js/audio.js?v=11"></script>
+<script src="js/fx.js?v=11"></script>
+<script src="js/world.js?v=11"></script>
+<script src="js/gfx.js?v=11"></script>
+<script src="js/game.js?v=11"></script>
+<script src="js/weather.js?v=11"></script>
+<script src="js/compete.js?v=11"></script>
+<script src="js/trials.js?v=11"></script>
+<script src="js/ui.js?v=11"></script>
+<script src="js/extras.js?v=11"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>

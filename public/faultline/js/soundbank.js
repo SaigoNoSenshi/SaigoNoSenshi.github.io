@@ -8,11 +8,18 @@ const ENGINES = {
   sable: { n: 10, red: 9000, bank: '0101010101', len: [.95, .98], rough: .08, turbo: 0, name: 'V10' },
   oni: { n: 6, red: 7800, bank: '010101', len: [1.3, 1.36], rough: .14, turbo: 1, name: 'Twin-turbo V6' },
   zero: { n: 12, red: 9600, bank: '010101010101', len: [.86, .88], rough: .06, turbo: .2, name: 'V12' },
+  pip: { n: 4, red: 7600, bank: '0110', len: [1.2, 1.26], rough: .16, turbo: .8, name: 'Turbo four' },
+  tarn: { n: 4, red: 7400, bank: '0101', len: [1.15, 1.75], rough: .24, turbo: 1, name: 'Boxer turbo four' },
+  lode: { n: 8, red: 7600, bank: '01010101', len: [1.2, 1.24], rough: .1, turbo: .6, name: 'Twin-turbo V8' },
+  dray: { n: 8, red: 6400, bank: '01101001', len: [2.1, 2.3], rough: .32, turbo: 0, name: 'Off-road V8' },
+  volt: { n: 6, red: 15000, bank: '010101', ev: 1, turbo: .1, name: 'Four electric motors' },
+  halo: { n: 6, red: 12500, bank: '010101', len: [.7, .72], rough: .05, turbo: .5, name: 'Hybrid V6' },
 };
 const Bank = {
   sr: 32000,
   /* one seamless loop at a fixed rpm */
   loop(e, rpm, load, seed) {
+    if (e.ev) { /* motor whine: gear mesh and inverter tones, whole cycles so the loop is seamless */ const sr = this.sr, n = Math.round(sr * .8), out = new Float32Array(n), R = rng(seed), base = rpm / 60; let pk = 0, ns = 0; const H = [[2, .5], [3.02, .34], [6, .5], [9.1, .3], [12, .34], [18.2, .16], [24, .1]].map(([m, a]) => [Math.round(base * m * n / sr) / n * TAU, a * (load ? 1 : .55), R() * 6]); for (let i = 0; i < n; i++) { let v = 0; for (const [w, a, p] of H) if (w < 2.6) v += a * Math.sin(w * i + p + .25 * Math.sin(H[0][0] * i)); ns += .2 * ((R() * 2 - 1) - ns); out[i] = Math.tanh(v * (load ? 1.3 : .9)) + ns * .1 * (1 - Math.abs(2 * i / n - 1) ** 8); pk = Math.max(pk, Math.abs(out[i])); } for (let i = 0; i < n; i++) out[i] /= pk; return { d: out, rpm }; }
     const sr = this.sr, cyc = 120 / rpm, k = Math.max(6, Math.round(.75 / cyc)), n = Math.round(k * cyc * sr), P = [new Float32Array(n), new Float32Array(n)], R = rng(seed), out = new Float32Array(n);
     const w = sr * lerp(.0021, .0011, rpm / e.red), cyl = Array.from({ length: e.n }, () => .88 + R() * .24);
     for (let c = 0; c < k; c++) for (let i = 0; i < e.n; i++) { const jit = (R() - .5) * e.rough * .035 * (load ? 1 : 2.2), at = (c + (i + jit) / e.n) / k * n, a = cyl[i] * (1 + (R() - .5) * e.rough * (load ? .9 : 2.4)) * (load ? 1 : .42), p = P[+e.bank[i]], s = Math.floor(at), m = Math.floor(w * 5); for (let j = 0; j < m; j++) { const x = (j - (at - s)) / w; if (x <= 0) continue; const q = ((s + j) % n + n) % n; p[q] += a * (x * Math.exp(1 - x) * (1 - x * .36)) + (load ? a * .16 * (R() * 2 - 1) * Math.exp(-x * .8) : 0); } }

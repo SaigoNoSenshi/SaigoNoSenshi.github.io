@@ -22,9 +22,9 @@ const mmss = t => { if (t == null || !isFinite(t)) return '--:--.--'; const m = 
 const SAVE_KEY = 'faultline.v1';
 const Save = {
   d: null,
-  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1, fps: 0, mrace: 'track', mmenu: 'embers', adapt: 1 }, cup: { r: 0, pts: {}, won: 0 }, cup2: { r: 0, pts: {}, won: 0 }, trials: {}, duels: {}, daily: { last: '', streak: 0 }, tyre: 'all', stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
+  fresh: () => ({ cr: 6000, car: 'kestrel', cars: { kestrel: null }, best: {}, stars: {}, ghost: {}, opt: { quality: 'auto', assist: 1, cine: 1, music: .55, sfx: .9, cam: 0, units: 'km/h', touch: 'buttons', shake: 1, tele: 1, fps: 0, map: 1, turns: 1, line: 1, voice: 0, mrace: 'track', mmenu: 'embers', adapt: 1 }, cup: { r: 0, pts: {}, won: 0 }, cup2: { r: 0, pts: {}, won: 0 }, trials: {}, duels: {}, daily: { last: '', streak: 0 }, tyre: 'all', stats: { races: 0, wins: 0, wrecks: 0, takedowns: 0, km: 0 }, seenHelp: 0 }),
   load() { const f = this.fresh(); try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (j) { for (const k in f) if (k in j) f[k] = (f[k] && typeof f[k] === 'object' && !Array.isArray(f[k])) ? { ...f[k], ...j[k] } : j[k]; } } catch (e) { } this.d = f; if (!f.cars[f.car]) f.car = 'kestrel'; for (const id in f.cars) this.fix(id); },
-  fix(id) { const c = CARS.find(c => c.id === id); if (!c) { delete this.d.cars[id]; return; } const base = { up: { engine: 0, turbo: 0, tyres: 0, nitro: 0, armor: 0 }, look: { ...c.look } }; const o = this.d.cars[id] || {}; this.d.cars[id] = { up: { ...base.up, ...o.up }, look: { ...base.look, ...o.look } }; },
+  fix(id) { const c = CARS.find(c => c.id === id); if (!c) { delete this.d.cars[id]; return; } const base = { up: { engine: 0, turbo: 0, tyres: 0, nitro: 0, armor: 0 }, look: { ...c.look } }; const o = this.d.cars[id] || {}; this.d.cars[id] = { up: { ...base.up, ...o.up }, look: { ...base.look, ...o.look }, tune: { gear: 0, aero: 0, susp: 0, drift: 0, ...o.tune }, slots: o.slots || [] }; },
   put() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(this.d)); } catch (e) { } },
 };
 
