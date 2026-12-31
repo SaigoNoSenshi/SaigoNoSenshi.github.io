@@ -6,5 +6,7 @@ Browser action RPG. Zone 1, levels 1 to 10. Served from `public/seventh-moon`.
 - `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and synthesised sound.
 - Build: `npm i && npm run build`, then bump `?v=` in `public/seventh-moon/index.html`.
 - `npm run bot` plays the whole zone headless with each job and prints timings and damage taken. Run it after balance changes.
-- URL flags: `?gl=1` forces WebGL 2, `?low=1` turns off bloom and antialiasing.
+- URL flags: `?gl=1` forces WebGL 2, `?low=1` turns off bloom and antialiasing, `?light=1` / `?light=0` forces the light or full version, `?touch=1` shows touch controls, `?ct=1200` shortens the shader preparation limit in ms.
+- Light version (`assets/light`, made by `pack-light.mjs`): default on touch devices only. Computers always get the full version unless the player switches it or startup failed twice.
+- Startup must never wait without a limit. `R.compile()` prepares shaders in the background and has to restore the render target straight away, or WebGPU draws black.
 - Balance numbers live in `src/data.js`.
