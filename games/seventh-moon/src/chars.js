@@ -5,7 +5,7 @@ const obj=(k,d,t='float')=>uniform(t=='color'?new T.Color(d):d).onObjectUpdate((
 const fres=p=>pow(float(1).sub(max(dot(normalView,positionViewDirection),0)),p);
 // dissolve + hit flash + status glow shared by every body
 function finish(m,base,emi){const ds=obj('ds',0),hf=obj('hf',0),rim=obj('rim',0),rc=obj('rc','#88bbff','color');const n=mx_noise_float(N.positionWorld.mul(5.5)).mul(.5).add(.5);const cut=n.sub(ds.mul(1.25).sub(.08));m.opacityNode=smoothstep(0,.02,cut);m.alphaTest=.5;const edge=smoothstep(.13,.0,cut).mul(step(.001,ds));
- m.colorNode=base;m.emissiveNode=(emi||vec3(0)).add(vec3(.55,.85,1.6).mul(edge).mul(3)).add(vec3(1.,.93,.82).mul(hf).mul(fres(1.2).mul(1.6).add(.35))).add(rc.mul(rim).mul(fres(2.2)).mul(1.9)).add(vec3(.32,.42,.62).mul(fres(3.2)).mul(.35));return m}
+ m.colorNode=base;m.emissiveNode=vec3(base).mul(N.normalView.z.max(0).mul(.75).add(.25)).mul(.2).add((emi||vec3(0)).add(vec3(.55,.85,1.6).mul(edge).mul(3)).add(vec3(1.,.93,.82).mul(hf).mul(fres(1.2).mul(1.6).add(.35))).add(rc.mul(rim).mul(fres(2.2)).mul(1.9)).add(vec3(.32,.42,.62).mul(fres(3.2)).mul(.35)));return m}
 const std=o=>new T.MeshStandardNodeMaterial({roughness:.8,...o});
 let TPL,TPOSE;const cache={};
 export function initChars(){TPL=A.anim1.scene;TPOSE=A.clips.A_TPose;
@@ -69,8 +69,10 @@ export class Anim{constructor(mx){this.mx=mx;this.L={};this.cur=null;this.ov=nul
  act(n,part){const key=n+part;if(this.L[key])return this.L[key];const c=A.clips[n];if(!c)throw Error('clip '+n);const up=/spine|neck|Head|clavicle|arm|hand|index|middle|pinky|ring|thumb/;const q=part=='F'?c:memo('cl'+key,()=>new T.AnimationClip(key,c.duration,c.tracks.filter(t=>up.test(t.name.split('.')[0])==(part=='U'))));const a=this.mx.clipAction(q);a.setEffectiveWeight(0);a.name_=n;return this.L[key]=a}
  loco(n,rate=1){if(this.cur!=n){this.cur=n;for(const p of['L','U']){const a=this.act(n,p);if(!a.isRunning()){a.reset().play();a.setEffectiveWeight(0)}}}for(const p of['L','U'])this.act(n,p).timeScale=rate}
  play(n,{rate=1,upper=false,loop=false,at=0,fade=.1}={}){for(const p of upper?['U']:['L','U']){const a=this.act(n,p);a.reset();a.setLoop(loop?T.LoopRepeat:T.LoopOnce);a.clampWhenFinished=true;a.time=at;a.timeScale=rate;a.play();a.setEffectiveWeight(a.w_||0)}this.ov={n,upper,fade,loop,t:0,dur:loop?1e9:(A.clips[n].duration-at)/rate}}
- stop(){this.ov=null}
- update(dt){const o=this.ov;if(o){o.t+=dt;if(o.t>o.dur-.06&&!o.hold)this.ov=null}for(const k in this.L){const a=this.L[k],p=k.slice(-1),isO=this.ov&&a.name_==this.ov.n&&(p=='U'||!this.ov.upper);const cov=this.ov&&(p=='U'||!this.ov.upper);const w=isO?1:(a.name_==this.cur&&!cov?1:0);const s=dt/(this.ov?this.ov.fade:.16);a.w_=w>(a.w_||0)?Math.min(w,(a.w_||0)+s):Math.max(w,(a.w_||0)-s);a.setEffectiveWeight(a.w_);if(a.w_<=0&&a.isRunning()&&w==0)a.stop()}this.mx.update(dt)}}
+ stop(f){this.fo=f||.16;this.ov=null}
+ update(dt){const o=this.ov;if(o){o.t+=dt;if(o.t>o.dur-(o.out||.06)&&!o.hold){this.fo=o.out||.16;this.ov=null}}for(const k in this.L){const a=this.L[k],p=k.slice(-1),isO=this.ov&&a.name_==this.ov.n&&(p=='U'||!this.ov.upper);const cov=this.ov&&(p=='U'||!this.ov.upper);const w=isO?1:(a.name_==this.cur&&!cov?1:0);const s=dt/(this.ov?this.ov.fade:this.fo||.16);a.w_=w>(a.w_||0)?Math.min(w,(a.w_||0)+s):Math.max(w,(a.w_||0)-s);if(!isO&&w==1&&!a.isRunning()){a.reset().setLoop(T.LoopRepeat);a.play()}if(a.w_<=0&&a.isRunning()&&w==0)a.stop()}
+  // Weights of each half must add up to 1, otherwise the mixer shows the bind pose through the gap.
+  for(const p of['L','U']){let t=0;for(const k in this.L)if(k.slice(-1)==p)t+=this.L[k].w_||0;for(const k in this.L)if(k.slice(-1)==p){const a=this.L[k];if(a.w_>0)a.setEffectiveWeight(a.w_/t);else if(a.isRunning())a.setEffectiveWeight(0)}}this.mx.update(dt)}}
 export const dur=n=>A.clips[n].duration;
 function wrap(G,R,mx){return{group:G,rig:R,b:R.b,meshes:R.meshes,anim:new Anim(mx),setU(k,v){for(const m of R.meshes)m.userData[k]=v},rim(c,v){for(const m of R.meshes){m.userData.rim=v;if(c)m.userData.rc.set(c)}}}}
 // ---- creatures: same skeleton, original skins and silhouettes

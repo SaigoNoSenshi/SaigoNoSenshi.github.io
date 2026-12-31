@@ -10,3 +10,6 @@ Browser action RPG. Zone 1, levels 1 to 10. Served from `public/seventh-moon`.
 - Light version (`assets/light`, made by `pack-light.mjs`): default on touch devices only. Computers always get the full version unless the player switches it or startup failed twice.
 - Startup must never wait without a limit. `R.compile()` prepares shaders in the background and has to restore the render target straight away, or WebGPU draws black.
 - Balance numbers live in `src/data.js`.
+- Phones: `gov()` in `main.js` lowers resolution only when a trial shows it helps, with a floor of 1.2 pixels per CSS pixel. A steady 30 fps is accepted because iOS Low Power Mode caps the browser there.
+- iPhone sound: needs a click or touchend (pointerdown does not count) and a `playback` audio session, or the silent switch mutes it. See `audio.js`.
+- Animation: base clips must restart after an override ends and weights must sum to 1, or the hero shows the bind pose.

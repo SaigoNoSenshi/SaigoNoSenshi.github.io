@@ -1,1 +1,1 @@
-{ "name": "seventh-moon", "private": true, "type": "module", "scripts": { "build": "node build.mjs", "bot": "node playtest-bot.mjs 0.4" }, "dependencies": { "three": "0.185.1", "esbuild": "0.28.2" } }
+{"name":"seventh-moon","private":true,"type":"module","scripts":{"build":"node build.mjs","bot":"node playtest-bot.mjs 0.4"},"dependencies":{"esbuild":"0.28.2","meshoptimizer":"1.3.0","three":"0.185.1"}}

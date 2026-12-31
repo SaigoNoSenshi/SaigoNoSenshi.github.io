@@ -1,6 +1,6 @@
-// Makes the 512px texture set for the light version. Run from games/seventh-moon after
-// npm i --no-save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions meshoptimizer sharp
+// Run from games/seventh-moon after: npm i --no-save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions sharp
+// Phone texture set: colour maps stay at 1024, normal and roughness maps drop to 512.
 import{NodeIO}from'@gltf-transform/core';import{ALL_EXTENSIONS}from'@gltf-transform/extensions';import{textureCompress}from'@gltf-transform/functions';import{MeshoptEncoder,MeshoptDecoder}from'meshoptimizer';import sharp from'sharp';import fs from'fs';
-await MeshoptEncoder.ready;await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});const o='../../public/seventh-moon/assets/light/';fs.mkdirSync(o,{recursive:true});
-for(const n of['male','female','fit_male','fit_female','nature']){const d=await io.read('../../public/seventh-moon/assets/'+n+'.glb');await d.transform(textureCompress({encoder:sharp,targetFormat:'webp',resize:[512,512],quality:80}));await io.write(o+n+'.glb',d)}
-for(const f of fs.readdirSync('../../public/seventh-moon/assets').filter(f=>/_[CN]\.webp$/.test(f)))await sharp('../../public/seventh-moon/assets/'+f).resize(512,512).webp({quality:78}).toFile(o+f);
+await MeshoptEncoder.ready;await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});const o='../../public/seventh-moon/assets/light/';fs.rmSync(o,{recursive:true,force:true});fs.mkdirSync(o,{recursive:true});
+for(const n of['male','female','fit_male','fit_female','nature']){const d=await io.read('../../public/seventh-moon/assets/'+n+'.glb');await d.transform(textureCompress({encoder:sharp,targetFormat:'webp',resize:[512,512],quality:82,pattern:/normal$|orm$|rough/i}));await io.write(o+n+'.glb',d)}
+for(const f of fs.readdirSync('../../public/seventh-moon/assets').filter(f=>/_[CN]\.webp$/.test(f)))if(/_N/.test(f)&&!/Paving|Rock051/.test(f))await sharp('../../public/seventh-moon/assets/'+f).resize(512,512).webp({quality:82}).toFile(o+f);else fs.copyFileSync('../../public/seventh-moon/assets/'+f,o+f);
