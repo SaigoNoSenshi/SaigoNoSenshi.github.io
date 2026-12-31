@@ -1,1 +1,151 @@
-{"mode":"probe","shared":{"filipino":"search=filipino","tagalog":"language=fil","accent":"accent=filipino","oldwoman":"gender=female&age=old&use_cases=characters_animation&language=en","oldman":"gender=male&age=old&use_cases=characters_animation&language=en","youngwoman":"gender=female&age=young&use_cases=characters_animation&language=en","man":"gender=male&age=middle_aged&use_cases=characters_animation&language=en","woman":"gender=female&age=middle_aged&use_cases=characters_animation&language=en"}}
+{
+ "mode": "speak",
+ "model": "eleven_v4",
+ "maxChars": 4000,
+ "settings": {
+  "stability": 0.35,
+  "similarity_boost": 0.75
+ },
+ "lines": [
+  {
+   "f": "elder_A",
+   "v": "cTRaP9Gz8AOGyHrWjMIi",
+   "t": "[warm, fussing old grandmother] Ay, salamat, you're awake! Don't stand up so fast, anak. [chuckles] You fell out of the sky with half the moon behind you.",
+   "n": "Grandma Omy",
+   "c": "Apo Sinag"
+  },
+  {
+   "f": "elder_B",
+   "v": "J8DkQVPWPjh6B66q6Bcr",
+   "t": "[warm, fussing old grandmother] Ay, salamat, you're awake! Don't stand up so fast, anak. [chuckles] You fell out of the sky with half the moon behind you.",
+   "n": "Janice",
+   "c": "Apo Sinag"
+  },
+  {
+   "f": "smith_A",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, horrified, comic] Let me see that weapon. Oh no. Oh, no, no. Who did this to you?! [laughs] Before, it sounded like a spoon!",
+   "n": "Filipino Dramatist",
+   "c": "Baltog"
+  },
+  {
+   "f": "smith_B",
+   "v": "k9vmajscw5CWMqSx8tFw",
+   "t": "[loud, horrified, comic] Let me see that weapon. Oh no. Oh, no, no. Who did this to you?! [laughs] Before, it sounded like a spoon!",
+   "n": "Trivia Show Host",
+   "c": "Baltog"
+  },
+  {
+   "f": "merchant_A",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Friend! Best customer! Do you know what's worse than a man who won't pay you? A man who dies so he doesn't have to.",
+   "n": "Trisha",
+   "c": "Ligaya"
+  },
+  {
+   "f": "merchant_B",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[fast, charming saleswoman] Friend! Best customer! Do you know what's worse than a man who won't pay you? A man who dies so he doesn't have to.",
+   "n": "Valerie",
+   "c": "Ligaya"
+  },
+  {
+   "f": "herb_A",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] Hi! Oh, wait, stop, don't move. You're about to step on somebody's medicine. [giggles] It's called moonleaf.",
+   "n": "Maya",
+   "c": "Tala"
+  },
+  {
+   "f": "herb_B",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[young, nervous, chatty] Hi! Oh, wait, stop, don't move. You're about to step on somebody's medicine. [giggles] It's called moonleaf.",
+   "n": "Rianne",
+   "c": "Tala"
+  },
+  {
+   "f": "mentor_A",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant, shouting] Feet apart! Wider! You're standing like a flamingo! [gruff, quieter] Hm. Your elbow's still out. But I'd stand next to you.",
+   "n": "Boss Ben",
+   "c": "Datu Kidlat"
+  },
+  {
+   "f": "mentor_B",
+   "v": "8GmIzlkCB94DgepQoDms",
+   "t": "[barking drill sergeant, shouting] Feet apart! Wider! You're standing like a flamingo! [gruff, quieter] Hm. Your elbow's still out. But I'd stand next to you.",
+   "n": "Alvier",
+   "c": "Datu Kidlat"
+  },
+  {
+   "f": "fisher_A",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[old man telling a tall tale, delighted] Sixty years I'm fishing there, and something pulls. And I pull. And it PULLS! Anyway, I lost the boat.",
+   "n": "Lolo Tanda",
+   "c": "Lolo Isko"
+  },
+  {
+   "f": "fisher_B",
+   "v": "W6LGAzr52MjJazvXqoXq",
+   "t": "[old man telling a tall tale, delighted] Sixty years I'm fishing there, and something pulls. And I pull. And it PULLS! Anyway, I lost the boat.",
+   "n": "Grandpa Dave",
+   "c": "Lolo Isko"
+  },
+  {
+   "f": "widow_A",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful, almost whispering] My husband made me this lantern. He used to catch moths and keep them in it, so I could read at night.",
+   "n": "Cielle",
+   "c": "The widow"
+  },
+  {
+   "f": "widow_B",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[soft, wistful, almost whispering] My husband made me this lantern. He used to catch moths and keep them in it, so I could read at night.",
+   "n": "Aery",
+   "c": "The widow"
+  },
+  {
+   "f": "laho_A",
+   "v": "4766M7JcGQ6Vl4a3uJFN",
+   "t": "[deep, slow, ancient, menacing] Little moon-thief. You smell like my dinner. You. Again. I'll chew this time.",
+   "n": "Kelvin Hiwaga",
+   "c": "Laho"
+  },
+  {
+   "f": "laho_B",
+   "v": "1XSJXu98OIr2zutf3jHf",
+   "t": "[deep, slow, ancient, menacing] Little moon-thief. You smell like my dinner. You. Again. I'll chew this time.",
+   "n": "Ciju",
+   "c": "Laho"
+  },
+  {
+   "f": "heroM_A",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[casual, friendly] Okay. I'm on it. [determined] Right. Let's do this. [wincing] Ow. Okay. That one hurt.",
+   "n": "Jethro",
+   "c": "Hero, first body"
+  },
+  {
+   "f": "heroM_B",
+   "v": "gUQR1tCeQpHUNA0tzyPW",
+   "t": "[casual, friendly] Okay. I'm on it. [determined] Right. Let's do this. [wincing] Ow. Okay. That one hurt.",
+   "n": "Jude",
+   "c": "Hero, first body"
+  },
+  {
+   "f": "heroF_A",
+   "v": "YB75bjSqo8BsrR7DZf7J",
+   "t": "[casual, friendly] Okay. I'm on it. [determined] Right. Let's do this. [wincing] Ow. Okay. That one hurt.",
+   "n": "Chiarm",
+   "c": "Hero, second body"
+  },
+  {
+   "f": "heroF_B",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[casual, friendly] Okay. I'm on it. [determined] Right. Let's do this. [wincing] Ow. Okay. That one hurt.",
+   "n": "Nene",
+   "c": "Hero, second body"
+  }
+ ]
+}
