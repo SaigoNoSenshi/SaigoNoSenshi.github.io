@@ -10,7 +10,8 @@ if(R.mode=='probe'){
  const m=await api('/v1/models');rep.models=m.err||m.map(x=>[x.model_id,x.can_do_text_to_speech]);
  const v=await api('/v2/voices?page_size=100');rep.voices=v.err||v.voices.map(slim);
  rep.shared={};for(const[k,q]of Object.entries(R.shared)){const a=await api('/v1/shared-voices?page_size=30&'+q);rep.shared[k]=a.err||a.voices.map(slim)}
-}else{let n=0;rep.lines=[];for(const l of R.lines){if((n+=l.t.length)>R.maxChars){rep.stopped='character limit for this run';break}
-  let a;for(let i=0;i<4;i++){a=await api(`/v1/text-to-speech/${l.v}?output_format=mp3_44100_128`,{text:l.t,model_id:R.model,seed:l.seed??7,voice_settings:l.s||R.settings});if(!a.err||!/^(429|5)/.test(a.err))break;await new Promise(r=>setTimeout(r,4000*(i+1)))}
-  if(a.audio)fs.writeFileSync(O+l.f+'.mp3',a.audio);rep.lines.push([l.f,a.err||a.audio.length]);if(a.err&&rep.lines.filter(x=>typeof x[1]=='string').length>=5){rep.stopped='too many errors';break}}rep.chars=n}
+}else{let n=0,bad=0;rep.lines=[];const Q=[];for(const l of R.lines){if((n+=l.t.length)>R.maxChars){rep.stopped='character limit for this run';break}Q.push(l)}
+ const work=async()=>{while(Q.length&&bad<8){const l=Q.shift();let a;for(let i=0;i<5;i++){a=await api(`/v1/text-to-speech/${l.v}?output_format=mp3_44100_128`,{text:l.t,model_id:R.model,seed:l.seed??7,voice_settings:l.s||R.settings});if(!a.err||!/^(429|5)/.test(a.err))break;await new Promise(r=>setTimeout(r,4000*(i+1)))}
+  if(a.audio)fs.writeFileSync(O+l.f+'.mp3',a.audio);else bad++;rep.lines.push([l.f,a.err||a.audio.length])}};
+ await Promise.all([0,1,2,3].map(work));if(bad>=8)rep.stopped='too many errors';rep.chars=n}
 fs.writeFileSync(O+'report.json',JSON.stringify(rep,null,1));console.log('done',R.mode,rep.stopped||'');

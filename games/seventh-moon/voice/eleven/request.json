@@ -1,18 +1,1415 @@
 {
  "mode": "speak",
  "model": "eleven_v4",
- "maxChars": 4000,
+ "maxChars": 30000,
  "settings": {
-  "stability": 0.35,
+  "stability": 0.4,
   "similarity_boost": 0.75
  },
  "lines": [
   {
-   "f": "elder_C",
+   "f": "1t558dm",
+   "w": "elder",
    "v": "Jod6zH469kvE2qsQFKvp",
-   "t": "[warm, fussing old grandmother] Ay, salamat, you're awake! Don't stand up so fast, anak. [chuckles] You fell out of the sky with half the moon behind you.",
-   "n": "Aling Loleng",
-   "c": "Apo Sinag"
+   "t": "[shouting, urgent, hopeful] Hoy! Over here! This one is still breathing!"
+  },
+  {
+   "f": "yt7yay",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Ay, salamat, you're awake! Don't stand up so fast, anak. You fell out of the sky with half the moon behind you."
+  },
+  {
+   "f": "14v5a7l",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Listen. Bakunawa ate the sixth moon last night. Everybody who was sleeping under it, well. They got up again, but they're not themselves."
+  },
+  {
+   "f": "zvjzj7",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[quiet, sorrowful] That's old Doming's family out there in the rice field. I can't do it, my hands shake. Will you put them to rest for me?"
+  },
+  {
+   "f": "18f5m3",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[gruff, hiding grief] Hay naku, you're bleeding on my floor. Sit. This was my son's, he'd want it used and not hanging on a wall."
+  },
+  {
+   "f": "pgd131",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] You see those lights in the flower grove, past the road? Those are santelmo. Drowned sailors, still looking for the shore."
+  },
+  {
+   "f": "d58s7i",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[practical, matter of fact] Don't follow them, whatever they show you. But if you can knock the embers loose, bring me four. We ran out of lamp oil on Tuesday."
+  },
+  {
+   "f": "14h5khn",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Oh, still warm! Baltog said you'd come back with no eyebrows. He owes me a chicken."
+  },
+  {
+   "f": "1eahmfh",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Can you swim? Never mind, it's only up to your knees."
+  },
+  {
+   "f": "184cnnx",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] We used to have a bell at the crossing so the boats wouldn't hit the bones. The siyokoy pulled it down last month. Chase them off and give it one good ring for me."
+  },
+  {
+   "f": "1h9daix",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[delighted, gossiping] We heard it! Isko cried, but don't tell him I said so. Now, anak, if we heard it, so did the thing in the sea. So we'd better hurry."
+  },
+  {
+   "f": "1wq6wkc",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] There's a kapre in the big balete tree, west of the road. Agtang. Smokes like a chimney. He used to carry my shopping."
+  },
+  {
+   "f": "1kk5yx9",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Since the sixth moon went he throws rocks at everybody. He's not bad, he's scared. Knock some sense into him."
+  },
+  {
+   "f": "1limog",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] And when he's down, don't finish it! Talk to him. Ask him to come with you."
+  },
+  {
+   "f": "ic64vk",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] You brought him home! Agtang, wipe your feet. No, both of them."
+  },
+  {
+   "f": "aaeon2",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Do you hear flapping at night, by the standing stones? Yes? Then sleep on your stomach from now on."
+  },
+  {
+   "f": "1aj3rt8",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Manananggal. The top half flies and the bottom half waits. When one goes up high, watch the ground. The shadow lands first, and then she does."
+  },
+  {
+   "f": "1art3jd",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Four of them, by yourself? Eat something. You're all bones, how are you even holding that thing up?"
+  },
+  {
+   "f": "208h9r",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] You've changed, you know that? You walk like Datu Kidlat used to, before his knees."
+  },
+  {
+   "f": "10y410d",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Go up to the standing stones and touch the one in the middle. Somebody's going to come out, and they'll look just like you. Don't let that bother you. Just win."
+  },
+  {
+   "f": "4ps44o",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[mischievous, chuckling] So? Did it have your face? Mine did too. She was much ruder than me."
+  },
+  {
+   "f": "ahn8dj",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[gentle, serious] All right. Sit with me a minute before you go."
+  },
+  {
+   "f": "10iyy7h",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[low, grave] The one that ate our moon wasn't Bakunawa. It was her child, Laho. It's asleep at the end of the causeway, inside its own grandmother's bones."
+  },
+  {
+   "f": "10t8a0i",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[tender, holding back tears] I'm not going to tell you to be brave. Just come back. I'm making soup."
+  },
+  {
+   "f": "1yn4o8p",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[overjoyed, crying] Look up. Look, look! There's a moon there, anak! There's a moon!"
+  },
+  {
+   "f": "1m1ia41",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[brisk, wry] Good news and bad news. The good news is we have two moons again. The bad news is everything out there noticed."
+  },
+  {
+   "f": "1olniue",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] The husks are back and they're stronger. Clear them out, then go see Datu Kidlat. He'll shout at you. That's how you know he likes you."
+  },
+  {
+   "f": "14k9xpt",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] How many times did he say again? Only ten? Ay, you must be his favorite."
+  },
+  {
+   "f": "13ct3hu",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[outraged] Isko says the siyokoy are building something in the shallows. Out of our bell. OUR bell, that took two years to pay for!"
+  },
+  {
+   "f": "1wy93wr",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Bring me some of their scales so I can see what we're dealing with. And that big one, the Bell Keeper? Get rid of it, please."
+  },
+  {
+   "f": "rbl34l",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Feel this, it's hard as a pot lid. They're making armor. Fish, making armor. I'm too old for this."
+  },
+  {
+   "f": "1ml4boo",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[quiet, steady] I've been writing down names. Everyone we lost under the sixth moon. I didn't want to do it from memory in ten years and get one wrong."
+  },
+  {
+   "f": "g0tqzv",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] I want to light one lantern for all of them. Bring me embers, and make a couple of things at the forge. It should be something we made ourselves."
+  },
+  {
+   "f": "130yc9y",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[soft, grieving, grateful] Forty-one names. We read them all out, and Tala only had to stop twice. Thank you for the light, anak."
+  },
+  {
+   "f": "1kt7kvy",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] You know how the manananggal come in threes? I found out why. There's a fourth one, and the other three are running away from her."
+  },
+  {
+   "f": "1ln8ol9",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] She's nesting right by the standing stones. I'd like to hang my laundry at night again, so if you don't mind."
+  },
+  {
+   "f": "51lcmp",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[blissful, whispering] Quiet, isn't it? Listen to that. Nothing. Oh, that's lovely."
+  },
+  {
+   "f": "1m0cdbo",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Laho's awake. I felt it in my teeth this morning."
+  },
+  {
+   "f": "3sh0ee",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[matter of fact, loving] It's bigger now. But so are you, and this time you know where it bites. Go on. Soup's at the usual time."
+  },
+  {
+   "f": "gyih0g",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Two times! You beat it two times! Sit down, everyone's coming, Baltog is bringing his terrible wine."
+  },
+  {
+   "f": "bpce9z",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[happy, then suddenly hushed and afraid] Oh. Did you feel that? No, that wasn't Laho. That came from further out."
+  },
+  {
+   "f": "eal42t",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] Hi! Oh, wait, stop, don't move. You're about to step on somebody's medicine."
+  },
+  {
+   "f": "1o03j2k",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] It's called moonleaf, it glows when it's ready. I need five, but Apo says I can't go past the fence by myself. So, um. Could you?"
+  },
+  {
+   "f": "z35yso",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] These are so good! Here, take some potions. They taste like feet. I'm working on it."
+  },
+  {
+   "f": "vbw438",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Let me see that weapon. Oh no. Oh, no, no. Who did this to you?"
+  },
+  {
+   "f": "iicmn1",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Okay. Get me star iron. It's in the hills, gray rock, blue veins, you'll trip over it. Then come back and I'll show you how to fix this embarrassment."
+  },
+  {
+   "f": "1o1isce",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] You hear that? That's what it's supposed to sound like! Before, it sounded like a spoon!"
+  },
+  {
+   "f": "2w3t4w",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] You know what everybody brings me? Things they found. 'Baltog, I found this in a dead guy.' Great! Wash it!"
+  },
+  {
+   "f": "1hnkd6i",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[laughing, teasing, proud] Just once I want somebody to make something. Use my forge. One piece. I don't care if it's ugly."
+  },
+  {
+   "f": "gfldoz",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[laughing, teasing, proud] Well, it's ugly. But it's YOUR ugly. I'm proud of you. Don't make it weird."
+  },
+  {
+   "f": "8u8bc9",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[small, sad, careful] Can I ask you for something kind of big? My lolo used to be the headman here. He's still out there, past the east field. Walking around."
+  },
+  {
+   "f": "1ntoinc",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[quietly holding back tears] He's got my lola's headcloth on, the one she wove for their wedding. I don't need it back. I just think if somebody takes it off him, maybe he'll know he can stop."
+  },
+  {
+   "f": "17jl7sb",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[soft, tearful smile] Three different blues, see? You can only tell in the daytime. She said he never noticed. I bet he did."
+  },
+  {
+   "f": "14t3qix",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Friend! Best customer! Do you know what's worse than a man who won't pay you? A man who dies so he doesn't have to."
+  },
+  {
+   "f": "bb22ox",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] He's a ghost now, very bright, floating around the grove like he owns it. Get me his ledger and I'll cut you in. Fair share. Fair-ish."
+  },
+  {
+   "f": "1pnc70l",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Forty gold, he owed me! Look, he even drew a little sad face next to it. Here, this is yours. Don't count it now, it hurts my feelings."
+  },
+  {
+   "f": "1qy091s",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Did I ever tell you about the big one? Sit, sit. So I'm out on the crossing, sixty years I'm fishing there, and something pulls. And I pull. And it PULLS."
+  },
+  {
+   "f": "1wu2t51",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Anyway I lost the boat. But I saw it! It's wearing our bell clapper around its neck like a medal. Go get it, will you? My arms aren't what they were."
+  },
+  {
+   "f": "blp4ob",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] That's it! That's the one! Look at those teeth marks! So I was right, it WAS as long as a house. You tell them. They never believe me."
+  },
+  {
+   "f": "91rbp9",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Psst. You like treasure? Everyone likes treasure."
+  },
+  {
+   "f": "6qdx5o",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] When the moons started going, people buried their good stuff all over this valley. Then they forgot where. Open five chests and come tell me what's inside. I'm just curious. Professionally."
+  },
+  {
+   "f": "1t7rbaj",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[caught off guard, suddenly gentle] A comb? Somebody buried a comb? Huh. No, no, you keep it. I don't want to sell that one."
+  },
+  {
+   "f": "eke2jh",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Come here, come here, look at this. Attribute stones! Pretty, right? Don't lick them. I'm serious, somebody did."
+  },
+  {
+   "f": "7ai52i",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Pop two of them into your gear. If you have three small ones the same color, I can melt them into a bigger one."
+  },
+  {
+   "f": "15qgn9l",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] See? It just clicks in! Three small makes a clear one, three clear makes a perfect one. And then you never, ever let Ligaya see it."
+  },
+  {
+   "f": "1ig9sax",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] So this is a gross one. I'm sorry. You know the skin on a manananggal wing? It makes really good bandages."
+  },
+  {
+   "f": "vlg7ga",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] I need eight pieces. If you could rinse them first, that would be amazing. You don't have to. But it would be amazing."
+  },
+  {
+   "f": "10dy5np",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[dismayed, forcing cheer] You didn't rinse them. No, it's okay! It's fine! I'm just going to hold them way over here."
+  },
+  {
+   "f": "1pfc5cp",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[comic outrage] So Agtang's got a brother. You didn't know? Nobody told you? Same tree. Much worse. He threw a rock at my boat."
+  },
+  {
+   "f": "qn5xdd",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Well, I don't have a boat any more. He threw it at where my boat used to be. It's the thought that counts!"
+  },
+  {
+   "f": "l7330o",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Ha! Did he sulk? He sulks! His mother was exactly the same. Now, THAT is a long story."
+  },
+  {
+   "f": "mpuabu",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Everybody thinks a rare weapon is something you find. No! It's something you hit with a hammer until it gives up!"
+  },
+  {
+   "f": "eknerm",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Pick something you like. Bring me the materials and I'll take it up a grade. There's going to be yelling. Ignore it, that's just me."
+  },
+  {
+   "f": "1k9cnzo",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[emotional, pretending not to be] Look at that shine. I could cry. I'm not going to. There's something in my eye, it's the smoke, leave me alone."
+  },
+  {
+   "f": "1q8onor",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Warrior! What was that? I've seen people swat flies with more feeling!"
+  },
+  {
+   "f": "2gwbz6",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Anyone can swing. I want to see you stop a hit. Five parries, against something that wants you dead. Then we'll talk."
+  },
+  {
+   "f": "1gaqz2o",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[gruff, grudging respect] Hm. Your elbow's still out. But I'd stand next to you. That's all you're getting from me."
+  },
+  {
+   "f": "1j5sgng",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[low, serious, heavy] Level twenty. Do you know how many people I've trained who got to twenty? Four. I remember all their names."
+  },
+  {
+   "f": "bed37q",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Back to the standing stones. It knows every trick you know, and it doesn't get tired. So don't fight fair."
+  },
+  {
+   "f": "1yuxmsq",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Go on! What are you waiting for, a song?"
+  },
+  {
+   "f": "1c46qlm",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[proud, quiet] Stand up straight. Chin up. There. Your title is yours now. Nobody can take it back, not even me."
+  },
+  {
+   "f": "1jphngm",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Wizard! Stop reading and look at me! Out there nobody waits for you to find the page!"
+  },
+  {
+   "f": "ywx9a7",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Fifteen kills. Spells only. If I hear that you hit something with the stick, we start again from zero."
+  },
+  {
+   "f": "1gmpmv2",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[dry, almost kind] You've stopped moving your lips when you cast. Good. I was starting to worry."
+  },
+  {
+   "f": "uggm4k",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Shaman! You're asking the spirits so politely that they've gone home!"
+  },
+  {
+   "f": "10cf0ex",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Thirty calls. In a fight, not in the garden. Loud! They've been dead a long time, their hearing is terrible."
+  },
+  {
+   "f": "19mqist",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[grudging respect, quiet] I heard them answer you from all the way over here. Even I stood up straight. Don't tell anyone."
+  },
+  {
+   "f": "g7e11f",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Got a job for you off the board. Same pests, new day. Move!"
+  },
+  {
+   "f": "1590l7z",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Done already? Fine. Good. Next one's on the board."
+  },
+  {
+   "f": "1ju3z5q",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Feet apart! Wider! You're standing like a flamingo!"
+  },
+  {
+   "f": "17t1grl",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Bored? The board's right there. Go be useful."
+  },
+  {
+   "f": "k2z2sf",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] If it glows, you can pick it. If it hums, please run."
+  },
+  {
+   "f": "2vizob",
+   "w": "herb",
+   "v": "o8JMDZwEfHlkAsVV86FX",
+   "t": "[young, nervous, chatty] You look tired. Do you want some tea? It's green. It's very green."
+  },
+  {
+   "f": "c5scmu",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] The tide's wrong tonight. Mind you, the tide's been wrong since the fourth moon."
+  },
+  {
+   "f": "16uywtz",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Careful in the shallows. Something in there took my good hat."
+  },
+  {
+   "f": "dy66l8",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] If it fails you only lose the stone, not the weapon. So stop making that face."
+  },
+  {
+   "f": "ylnqs3",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Fresh stock! Slightly haunted! Ten percent off if it whispers!"
+  },
+  {
+   "f": "uydkep",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] You did enough today. Eat, sleep. The road past the bones isn't open yet."
+  },
+  {
+   "f": "yk0fhk",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] There's still some of them out there, anak. I can hear them from here."
+  },
+  {
+   "f": "1y10okr",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] Come back when you're level nine, and then go touch that middle stone. Don't blink at it."
+  },
+  {
+   "f": "n5cxb9",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[warm, fussing old grandmother] It's down the causeway, past the last lantern. Take potions. Take more than that."
+  },
+  {
+   "f": "1lt121c",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful] Oh. You can see me. Sorry, I'm not used to that."
+  },
+  {
+   "f": "1viqvn4",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful] My husband made me this lantern. He used to catch moths and keep them in it so I could read at night. When he died they got out."
+  },
+  {
+   "f": "44n3pr",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful] There were four. I've looked everywhere I can reach. I can't go very far any more."
+  },
+  {
+   "f": "cvg7vl",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful] They always liked high places. And quiet ones. He did too."
+  },
+  {
+   "f": "1t7ggsx",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[tender, breaking] Oh, look. Look, that's all four. Hello, you."
+  },
+  {
+   "f": "1tsw29n",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[peaceful, tearful] Here, please take the ring. I only kept it so I'd have something to give back to him."
+  },
+  {
+   "f": "93s192",
+   "w": "widow",
+   "v": "6LXO12QQcaZd6xGp9UIZ",
+   "t": "[soft, wistful] It's so bright now I could read out here. I think I will."
+  },
+  {
+   "f": "1uk2mti",
+   "w": "laho",
+   "v": "4766M7JcGQ6Vl4a3uJFN",
+   "t": "[deep, slow, ancient, menacing] Little moon-thief. You smell like my dinner."
+  },
+  {
+   "f": "htz3ly",
+   "w": "laho",
+   "v": "4766M7JcGQ6Vl4a3uJFN",
+   "t": "[deep, slow, ancient, menacing] You. Again. I'll chew this time."
+  },
+  {
+   "f": "11gbal4",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Ha! Look at that! That one's going to hold!"
+  },
+  {
+   "f": "1badkug",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Ah, no, it slipped! The weapon's fine, the stone's gone. Again!"
+  },
+  {
+   "f": "1a9c0jx",
+   "w": "smith",
+   "v": "vzlWQZ2KPQ49KgdgFlaE",
+   "t": "[loud, comic, exasperated] Hey, not bad! You didn't even burn yourself!"
+  },
+  {
+   "f": "iu0e8",
+   "w": "merchant",
+   "v": "dnAENevCsYcH48CLVbqv",
+   "t": "[fast, charming saleswoman] Lovely. Come again. Bring money."
+  },
+  {
+   "f": "1sed1pk",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[calm, deep, dry humor] I'm not fast, and I'm not clever. I'm just hard to move."
+  },
+  {
+   "f": "4e2ggn",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[warming up, confident] I block the big hit, I break their balance, and then the kampilan does the talking. Shield Rush gets me in. Earthsplitter makes sure nobody walks out."
+  },
+  {
+   "f": "16n5sp8",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[quiet, sincere] You want someone who stands in front? That's me. That's the whole job."
+  },
+  {
+   "f": "1w6it8z",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[steady] Mm. I'll handle it."
+  },
+  {
+   "f": "1uv7bkp",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[calm] Sure. I was going that way."
+  },
+  {
+   "f": "1v7d75k",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[dry] Fine. But I'm bringing the shield."
+  },
+  {
+   "f": "18hfuj1",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[flat, modest] It's done."
+  },
+  {
+   "f": "1olqj1i",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[dry] Took a while. They kept getting up."
+  },
+  {
+   "f": "1k7fhof",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[quiet satisfaction] Good. The shield feels lighter."
+  },
+  {
+   "f": "1q6n3zs",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[calm] This way. Stay behind me."
+  },
+  {
+   "f": "1oi5m06",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[grunts, in pain] Still standing."
+  },
+  {
+   "f": "zwcupa",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[strained] That one got through."
+  },
+  {
+   "f": "1kz2ka0",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[mildly curious] Heavy. I like heavy."
+  },
+  {
+   "f": "rox753",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[low, resolute] All right. Hit me first. I'll wait."
+  },
+  {
+   "f": "1feuhfb",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[roaring] Out of my way!"
+  },
+  {
+   "f": "adao01",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[muttering to himself] Grip's coming loose again. Baltog's going to yell."
+  },
+  {
+   "f": "1jektoc",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[content sigh] Quiet night. I don't trust it."
+  },
+  {
+   "f": "1h92hwx",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[groggy, low] My head. Did anybody else fall, or just me?"
+  },
+  {
+   "f": "1xqict1",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[gentle] Just you, anak. We looked all night. And you still had your shield on, can you believe it?"
+  },
+  {
+   "f": "1am640h",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[unmoved] Chew slowly. I'm mostly armor."
+  },
+  {
+   "f": "13zod45",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[grinning, loud, cocky] Ooh, pick me. Pick me! I've never lost a fight that I remember."
+  },
+  {
+   "f": "mugegp",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[excited, fast] See, you wait for them to swing, right? Then you parry, clang, and they make this face. Oh, I live for that face. Moon Cleave for the crowd, Shield Rush for the one who's running away."
+  },
+  {
+   "f": "tuk8id",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[laughing] I hit things and I don't fall down. What else do you need?"
+  },
+  {
+   "f": "k2i7if",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[eager] Finally! I was getting bored."
+  },
+  {
+   "f": "2i3sxj",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[cocky] Easy. Give me a harder one."
+  },
+  {
+   "f": "h89a6v",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[excited] Yes! Who do I hit?"
+  },
+  {
+   "f": "t1xlh3",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[proud, laughing] Did you see that? Nobody saw that? Ugh!"
+  },
+  {
+   "f": "17i1lar",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[cheerful] All done! Anyone else?"
+  },
+  {
+   "f": "1p7bbw5",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[whooping] Ha! Oh, somebody's in trouble now!"
+  },
+  {
+   "f": "8en5xc",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[impatient] Come on, come on, it's this way!"
+  },
+  {
+   "f": "jorzx7",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[angry, breathless] Ow! Okay, now I'm mad."
+  },
+  {
+   "f": "dvxj48",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[gasping laugh] Lucky shot!"
+  },
+  {
+   "f": "4w0pc6",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[gleeful] Please be a bigger sword."
+  },
+  {
+   "f": "1ualaur",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[thrilled, low] Oh, you're a big one. Good."
+  },
+  {
+   "f": "tu5abt",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[battle cry] Everybody get down!"
+  },
+  {
+   "f": "b4w872",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[bored, grumbling] Somebody attack me or something."
+  },
+  {
+   "f": "19u78u5",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[counting, out of breath] Ninety-eight. Ninety-nine. Eh, close enough."
+  },
+  {
+   "f": "1b4as7s",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[groaning, then indignant] Who hit me? Where is he? I want a rematch."
+  },
+  {
+   "f": "4ywra7",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[amused, scolding] Nobody hit you, anak. You hit the ground. And I think the ground lost."
+  },
+  {
+   "f": "1slprtm",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[laughing in its face] You talk a lot for a worm!"
+  },
+  {
+   "f": "1mes0n8",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[vain, charming, theatrical] Okay, so. You've clearly got taste, because you're looking at me."
+  },
+  {
+   "f": "10ezx4t",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[showing off] Fire, frost, lightning. Ember Lance goes right through a line of them. Frost Bloom holds them still, so they can really appreciate it. And for the finale? I drop a piece of the moon. On purpose."
+  },
+  {
+   "f": "12uf4gz",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[suddenly hushed, quick] One small thing. Please don't let anything touch me. I bruise."
+  },
+  {
+   "f": "73t9ss",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[breezy] For you? Obviously."
+  },
+  {
+   "f": "3b67h5",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[sighing, vain] Fine, but these shoes are new."
+  },
+  {
+   "f": "1bl974a",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[smug] Say no more. Genius is on the way."
+  },
+  {
+   "f": "1jodrhv",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[smug] Done. You may clap."
+  },
+  {
+   "f": "hqy4kg",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[airy] It was nothing. It was a lot, actually, but I made it look like nothing."
+  },
+  {
+   "f": "1u0aacx",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[delighted with himself] How am I getting better? I was already the best!"
+  },
+  {
+   "f": "1rsclvp",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[confident] This way. Probably. No, definitely."
+  },
+  {
+   "f": "5non7b",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[shrieking] Not the face!"
+  },
+  {
+   "f": "5xnoth",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[panicked] Okay, okay, that's too close!"
+  },
+  {
+   "f": "82czra",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[hopeful] Something in blue, please."
+  },
+  {
+   "f": "rc7dzu",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[nervous, then brave] Oh, that's big. That's fine. I'm also big. Inside."
+  },
+  {
+   "f": "1weqckv",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[grand, theatrical] Look up, darling!"
+  },
+  {
+   "f": "1ghshck",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[admiring himself] The hood is working. The hood is really working."
+  },
+  {
+   "f": "1085c5m",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[humming, then] I should have a theme song."
+  },
+  {
+   "f": "1c5dzxg",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[dazed, vain] Be honest. How's my hair?"
+  },
+  {
+   "f": "l7lqds",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[dry] It's on fire, anak. Only a little. Hold still."
+  },
+  {
+   "f": "1j8v029",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[offended] Excuse me. I smell like sandalwood."
+  },
+  {
+   "f": "1pkmypi",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[deadpan, low, precise] Most people shout when they cast. I've never understood why. The fire can hear you."
+  },
+  {
+   "f": "1lkynkk",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[clinical, unhurried] Storm Chain jumps between four of them. Frost Bloom stops whoever's left. If one still gets close, I Moonstep away, and I leave something unpleasant where I was standing."
+  },
+  {
+   "f": "dbhp2h",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[faint, dangerous smile] I've done the math on everyone in this valley. You'd last six seconds. That's a compliment."
+  },
+  {
+   "f": "8ijphw",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[deadpan] Acceptable."
+  },
+  {
+   "f": "1habs39",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[flat] I'd already planned to."
+  },
+  {
+   "f": "13m3qgc",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[dry] Yes. Move, please."
+  },
+  {
+   "f": "9a64ly",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[flat] Finished. There were no survivors. You didn't ask for any."
+  },
+  {
+   "f": "m1vp35",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[matter of fact] Eleven seconds. I was distracted."
+  },
+  {
+   "f": "yamb0",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[quietly pleased] Interesting. I'll need bigger targets."
+  },
+  {
+   "f": "doxc09",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[certain] Forty steps, then left."
+  },
+  {
+   "f": "1qe3nr5",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[cold, controlled pain] I felt that. You'll regret it."
+  },
+  {
+   "f": "1p6glah",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[sharp inhale] Miscalculated."
+  },
+  {
+   "f": "17w8suy",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[curious, soft] Locked. How sweet."
+  },
+  {
+   "f": "1gaypa2",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[very soft, menacing] Hold still. This is delicate."
+  },
+  {
+   "f": "pyj4ip",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[whisper, ice cold] Goodnight."
+  },
+  {
+   "f": "x0nxos",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[thinking aloud] If the sixth moon falls at that angle... no. No, it would miss."
+  },
+  {
+   "f": "1p8zs1p",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[murmuring, almost fond] Small fire. Good fire. Stay."
+  },
+  {
+   "f": "lq65hh",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[flat, analytical] I fell approximately nine hundred meters. I should be dead. Why am I not?"
+  },
+  {
+   "f": "1bzjf6x",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[patting, kind] Some things you don't count, anak. You just say thank you and drink your soup."
+  },
+  {
+   "f": "h5tmzj",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[bored] Six seconds."
+  },
+  {
+   "f": "mu5whf",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[relaxed, friendly, half laughing] Hey. Don't mind the voices, they're with me. Say hi, everybody."
+  },
+  {
+   "f": "1sswcfj",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[easygoing] So I ask the spirits for stuff, and mostly they say yes. Moonwell patches everyone up. Ward of Shells keeps you in one piece. And if somebody's being rude, well, the reeds grab them by the ankles."
+  },
+  {
+   "f": "l2k1yz",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[warm] You look after people, people look after you. Even the dead ones. Especially the dead ones."
+  },
+  {
+   "f": "s0b2ts",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[relaxed] Yeah, sure, no problem."
+  },
+  {
+   "f": "1okg7rn",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[friendly] We got you. All of us."
+  },
+  {
+   "f": "1snxtqt",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[easygoing] Okay! Hang on, my grandfather has opinions. Okay, he says yes."
+  },
+  {
+   "f": "11u8eld",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[cheerful] All sorted. Everyone's resting now."
+  },
+  {
+   "f": "1yja4h",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[light] Done. They were actually pretty nice about it."
+  },
+  {
+   "f": "1bm8vit",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[pleasantly surprised] Whoa. Okay, I can hear a lot more of you now."
+  },
+  {
+   "f": "i5dkcg",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[casual] They say it's this way. They're usually right."
+  },
+  {
+   "f": "1vodylk",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[wincing] Ow, ow, ow. Little help, Lolo?"
+  },
+  {
+   "f": "5s42rx",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[breathless] Okay, not great, not great!"
+  },
+  {
+   "f": "1d0emet",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[curious] Ooh. Somebody's still attached to this one."
+  },
+  {
+   "f": "le81q7",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[uneasy, soft] Hey, big guy. You sound really hungry."
+  },
+  {
+   "f": "1pfh9n0",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[calling out, joyful] Everybody in! Now!"
+  },
+  {
+   "f": "5cevme",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[chatting to someone unseen] No, you tell her. She's YOUR wife."
+  },
+  {
+   "f": "w8uhpz",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[chuckling] Lolo, that joke was old when you were alive."
+  },
+  {
+   "f": "5t7dx2",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[groggy, friendly] Hi. Sorry. Is there an old man standing behind you, or is that one of mine?"
+  },
+  {
+   "f": "a5kbbh",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[startled, then moved] Ay. What's he wearing? No. No, don't tell me yet. Tell me after supper."
+  },
+  {
+   "f": "qbnxyi",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[gently] Man, when's the last time anyone talked nicely to you?"
+  },
+  {
+   "f": "n43msx",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[warm, bright, welcoming] There you are! Come closer, I don't bite. The river might, but I've talked to her."
+  },
+  {
+   "f": "sqlgwv",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[lively, affectionate] I keep my people alive, that's the first thing. Spirit Thread takes a little from them and gives it to us. Tidecall brings the whole sea, and she only hits the ones I point at."
+  },
+  {
+   "f": "19ho7g6",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[sweet, then firm as steel] I'll say please to a spirit once. Nobody's ever made me say it twice."
+  },
+  {
+   "f": "9zxsu2",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[warm] Of course. Leave it to me."
+  },
+  {
+   "f": "fn717b",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[bright] Okay! Everybody up, we've got work."
+  },
+  {
+   "f": "1cvothw",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[kind, firm] I'll take care of it. You eat something."
+  },
+  {
+   "f": "1rxwcn0",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[tender] There. They're sleeping now."
+  },
+  {
+   "f": "pdc5dc",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[cheerful] All done! And I told them to wipe their feet."
+  },
+  {
+   "f": "10mcnk9",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[delighted] Oh! Oh, the river's so loud tonight!"
+  },
+  {
+   "f": "1jw4r12",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[sure, warm] Follow the water. She knows."
+  },
+  {
+   "f": "uuzi9p",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[hurt, scolding] Hey! That was very rude!"
+  },
+  {
+   "f": "14n9qa1",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[pained, steadying herself] Breathe. Breathe. Okay."
+  },
+  {
+   "f": "1nblmps",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[delighted whisper] Somebody hid this with love."
+  },
+  {
+   "f": "f4qo69",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[stern, motherly] You. Put the moon down."
+  },
+  {
+   "f": "o5tznb",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[commanding, ringing] Rise!"
+  },
+  {
+   "f": "1b2jtk3",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[singing softly, then to herself] No, that's not how it goes."
+  },
+  {
+   "f": "h4ksn4",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[affectionate, to unseen spirits] One at a time, please. I've only got two ears."
+  },
+  {
+   "f": "miss09",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[soft, worried] Is everybody all right? I heard so many of them all at once. And then nothing."
+  },
+  {
+   "f": "1ghw3h8",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[quiet, moved] You heard them too. Then I'm not going crazy. Come, sit by me. You're not alone here."
+  },
+  {
+   "f": "62lctd",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[gentle, terrible calm] Poor thing. Nobody ever told you no."
   }
  ]
 }
