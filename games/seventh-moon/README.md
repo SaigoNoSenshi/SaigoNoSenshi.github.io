@@ -1,6 +1,6 @@
 # Seventh Moon
 
-Browser action RPG. Payaw, levels 1 to 20, and Bakawan, levels 20 to 30. Five jobs, each male and female. Served from `public/seventh-moon`.
+Browser action RPG. Payaw, levels 1 to 20, Bakawan, levels 20 to 30, and Abuhan, levels 30 to 40. Eight jobs, each male and female. Served from `public/seventh-moon`.
 
 - `src/sim.js`, `src/data.js`, `src/terrain.js`: all game rules, no rendering. Commands in, events out, so a co-op server can run the same code.
 - `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and sound. `vfx.js`: textured sparks, flipbook explosions, blade trails. `skillfx.js`: what each skill looks and sounds like, beat by beat. `art/bake_fx.py` bakes the effect plates; `art/sndpack.py` masters and packs the recordings into `assets/snd` and `assets/mus`.
@@ -25,3 +25,6 @@ Browser action RPG. Payaw, levels 1 to 20, and Bakawan, levels 20 to 30. Five jo
 - `Z=2 M=45 node playtest-bot.mjs .55 marksman 1` plays Bakawan from a level 20 character made by `playtest-save.mjs`. `M` is the limit in minutes.
 - Adding a job: `JOBS`, `SKILLS`, `WN`, `ON`, `JOBQ` in `data.js`; `basic`, `alt`, `cast`, `derive` in `sim.js`; ranges in `auto.js`; `LOOKS`, `HER`, `weapon` in `chars.js`; lines in `heroes.js`; performances in `stage.js`; idles (`ACTS`) in `main.js`; `ALT` in `ui.js`.
 - Use `fuse()` in `chars.js` on anything made of many small parts, or the draw count climbs fast.
+- Abuhan: layout, people, quests and lava paths in `src/zone3.data.js`, scenery in `src/abuhan.js`, the seven-headed boss in `src/dragon.js`, baked light from `art/light3.mjs`. `?zone=3` opens it directly. `lavaDist` in `src/terrain.js` is what burns players and what auto fight steers around.
+- Levels: `xpNeed` in `src/data.js`. The curve steepens after level 20. Kills of your own level needed per level: about 56 at 25, 100 at 40, 134 at 50, 200 near 100, before quests and bounties.
+- `voice/master.py` trims, levels and checks the recorded lines. The dragon's lines are four copies of one voice at different pitches.

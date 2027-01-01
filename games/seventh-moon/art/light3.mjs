@@ -1,0 +1,6 @@
+// Bakawan and Abuhan need no erosion, only baked light. Output: game/assets/land3.bin (gzip), same layout as land.bin
+import*as TR from'../game/src/terrain.js';import{clamp}from'../game/src/util.js';import zlib from'zlib';import fs from'fs';
+TR.setZone(3);TR.build();const{N,CELL,H:A}=TR,W=N+1,S=W*W;const LD=[.34,.62,-.71],ao=new Uint8Array(S),sh=new Uint8Array(S),at=(x,y)=>Math.max(0,A[clamp(Math.round(y),0,N)*W+clamp(Math.round(x),0,N)]),sn=Math.hypot(LD[0],LD[2]);
+for(let j=0;j<W;j++)for(let i=0;i<W;i++){const k=j*W+i,h=Math.max(0,A[k]);let o=0;for(let a=0;a<12;a++){const c=Math.cos(a/12*6.283),s=Math.sin(a/12*6.283);let t=0;for(const r of[1.5,3,6,11,19,32])t=Math.max(t,(at(i+c*r,j+s*r)-h)/(r*CELL));o+=1-t/Math.hypot(1,t)}ao[k]=clamp(o/12)*255;let l=1;for(let r=2;r<170;r+=1+r*.03){const e=h+.6+r*CELL*LD[1]/sn-at(i+LD[0]/sn*r,j+LD[2]/sn*r);l=Math.min(l,.5+e/(r*CELL*.05+.8));if(l<=0)break}sh[k]=clamp(l)*255}
+const dl=a=>{const o=new Uint8Array(S);for(let k=0;k<S;k++){const p=k%W?a[k-1]&~3:0;o[k]=((a[k]&~3)-p)&255}return o};const z=new Uint8Array(S);
+const out=zlib.gzipSync(Buffer.concat([z,z,z,dl(ao),dl(sh)].map(Buffer.from)),{level:9});fs.writeFileSync(new URL('../game/assets/land3.bin',import.meta.url),out);console.log((out.length/1024|0)+' KB');
