@@ -1,0 +1,31 @@
+name: Small Hours voices
+# Records dialogue with ElevenLabs. Runs only when request.json changes on this branch. The key stays in the repository secret.
+on:
+  push:
+    branches: [small-hours-voices]
+    paths: ['games/small-hours/voice/request.json']
+permissions:
+  contents: write
+concurrency:
+  group: small-hours-voices
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node games/small-hours/voice/run.mjs
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - name: Save the results to the results branch
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git checkout --orphan small-hours-voice-out
+          git rm -rfq --cached .
+          git add -f out
+          git commit -qm "Voice results"
+          git push -f origin small-hours-voice-out
