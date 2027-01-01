@@ -1,0 +1,340 @@
+diff --git a/js/api.js b/js/api.js
+index e73ec89..9dfef78 100644
+--- a/js/api.js
++++ b/js/api.js
+@@ -27,7 +27,7 @@ export class HumanLab {
+   // push the recipe into the character; only what changed is rebuilt
+   apply(old) {
+     const { r, human: h, stage: st } = this, same = k => old && JSON.stringify(old[k]) === JSON.stringify(r[k]), sc = r.scale, P = h.rig.P;
+-    if (!same('coef') || !same('scale') || !same('asym')) {
++    h.brawn = r.moon.muscle; { const k = Math.round(r.moon.tattoo); h.u.ink.value.set(k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0).multiplyScalar(r.moon.ink); } h.moonFace = r.face; h.figure = r.figure; h.cut = r.moon.cut; h.pecs = r.sex === 'f' ? .25 : 1; if (!same('coef') || !same('scale') || !same('asym')) {
+       h.coef.fill(0); for (const k in r.coef) h.coef[k] = r.coef[k]; h.asym = r.asym; h.neck = r.scale.neck;
+       const dh = sc.height - 172.6 - 0, legs = sc.legs * 4; const S = { scale_uplegs: (dh * .27 + legs * .52) / 10, scale_lowlegs: (dh * .25 + legs * .48) / 10, scale_spine_length: (dh * .41 - legs * .85) / 10, scale_neck_length: (dh * .07 - legs * .15) / 10, scale_uparms: (dh * .165 + sc.arms * 1.8) / 10, scale_lowarms: (dh * .13 + sc.arms * 1.5) / 10, scale_shoulder_width: sc.shoulders * .17, scale_r_hands: dh * .0025 + sc.hands * .11, scale_l_hands: dh * .0025 + sc.hands * .11 }; for (const q of 'lr') for (const f of ['index', 'middle', 'ring', 'pinky', 'thumb']) { const t = f === 'thumb' ? .65 : 1; S[`scale_${q}_${f}2_length`] = sc.fingers * .45 * t; S[`scale_${q}_${f}3_length`] = sc.fingers * .35 * t; } for (const k in S) h.p[P[k]] = S[k];
+     }
+@@ -37,8 +37,8 @@ export class HumanLab {
+     const c = r.clothes; for (const k of ['tee', 'tee2', 'jeans', 'jeans2', 'coat', 'coat2', 'shoe', 'accent']) this.dye(h.cu[k].value.set(c[k])); h.cu.wash.value = c.wash; h.cu.pattern.value = PATTERNS.indexOf(c.pattern); h.cu.pattern2.value = PATTERNS.indexOf(c.pattern2); h.cu.pattern3.value = PATTERNS.indexOf(c.pattern3); h.tint(c); if (r.sex === 'f') u.stubble.value = 0;
+     const cfg = { style: H.style, length: H.length, volume: H.volume, density: H.density, curl: H.curl, side: H.side, tie: H.tie, front: H.front, clump: H.clump, frizz: H.frizz, hold: H.hold, stiff: H.stiff, seed: H.seed, quality: this.hairQ, brush: null }, touched = H.brush[H.style]?.s === H.seed ? H.brush[H.style] : null, bk = JSON.stringify([H.style, touched]); if (touched?.d || touched?.l) cfg.brush = { d: touched.d, l: touched.l }; if (bk !== this.bk) { this.bk = bk; h.setBrush(touched, H.style); } const hairNew = JSON.stringify(cfg) !== this.hk; this.hk = JSON.stringify(cfg); Object.assign(h.hairCfg, cfg);
+     const handNew = !old || old.hand?.thick !== r.hand.thick || old.hand?.joints !== r.hand.joints; h.handCfg = { ...r.hand }; if (!same('nails')) h.nails.shape(r.nails); if (!same('teeth')) h.mouth.shape(r.teeth);
+-    if (!this.dragging) h.shape = JSON.stringify([r.coef, r.scale, r.asym]);
+-    if (!same('sculpt')) h.setSculpt(r.sculpt || {}); else if (!same('coef') || !same('scale') || !same('asym') || handNew) h.setIdentity(this.dragging); else if (hairNew) h.setHair();
++    if (!this.dragging) h.shape = JSON.stringify([r.coef, r.scale, r.asym, r.moon, r.face, r.figure]);
++    if (!same('sculpt')) h.setSculpt(r.sculpt || {}); else if (!same('coef') || !same('scale') || !same('asym') || !same('moon') || !same('face') || !same('figure') || !same('sex') || handNew) h.setIdentity(this.dragging); else if (hairNew) h.setHair();
+     // a bare chest is shown as it is on men with a flat enough one; anybody else without a top is shown as a plain model
+     const bare = this.bare = r.sex === 'm' && h.flat(); h.judge(bare && !r.photo); const wk = JSON.stringify([sewn(c), r.sex, bare, r.photo, h.shape]); if (wk !== this.wk && !this.dragging) { this.wk = wk; const job = this.ready = h.wear({ ...c, sex: r.sex, photo: r.photo }, bare).then(() => { if (this.ready === job) { this.sewing = false; this.onSewn?.(true); } }, e => { console.warn('sewing: ' + e.message); if (this.ready === job) { this.sewing = false; this.onSewn?.(false); } }); this.sewing = true; }
+     h.face.user.set(expand(r.expr)); h.motion.handPose = { l: fingered(r.hands.l, r.fingers.l), r: fingered(r.hands.r, r.fingers.r) }; h.motion.userHand = { ...h.motion.handPose }; if (h.face.target !== r.mood) h.face.setEmotion(r.mood); if (st.lightName !== r.light) st.light(r.light);
+diff --git a/js/controls.js b/js/controls.js
+index 83ddb24..69cb05b 100644
+--- a/js/controls.js
++++ b/js/controls.js
+@@ -23,11 +23,11 @@ export class CameraRig {
+   lens(flat) { const side = this.name, s = SHOTS[this.mode] || SHOTS.full; this.keep = !!flat && !side; this.name = null; this.go = side ? { flat, yaw: s.yaw + this.h.motion.yaw, pitch: s.pitch } : { flat }; }
+   zoom(k) { this.d = clamp(this.d * k, 28, 900); }
+   shot(n, snap) { const s = SHOTS[n]; if (!s) return; this.mode = n === 'room' ? 'full' : n; this.name = null; this.home = true; this.go = { d: s.d, yaw: s.yaw + this.h.motion.yaw, pitch: s.pitch, fov: s.fov, flat: this.keep ? 1 : 0 }; if (snap) { Object.assign(this, { d: s.d, yaw: this.go.yaw, pitch: s.pitch, fov: s.fov, flat: this.go.flat }); this.off.set(0, 0, 0); this.go = null; this.cur = null; } }
+-  target() { const m = this.h.motion, w = n => new THREE.Vector3(...m.toWorld(m.J(n))), k = this.mode; if (k === 'portrait' || k === 'eyes') { const e = this.h.headM ? new THREE.Vector3(0, k === 'eyes' ? 162.5 : 160.2, k === 'eyes' ? 8 : 4).applyMatrix4(this.h.headM) : new THREE.Vector3(0, 160, 0); return new THREE.Vector3(...m.toWorld([e.x, e.y, e.z])); } if (k === 'hands') return w('l_middle1').lerp(w('l_wrist'), .4); if (k === 'feet') return w('l_foot').lerp(w('r_foot'), .5); if (k === 'chest') { const p = w('l_uparm').lerp(w('r_uparm'), .5); p.y -= 13 * m.scale; return p; } const H = 172.6 * m.scale; return new THREE.Vector3(m.pos.x, m.pos.y * .8 + H * .5, m.pos.z); }
++  target() { const m = this.h.motion, w = n => new THREE.Vector3(...m.toWorld(m.J(n))), k = this.mode; if (k === 'portrait' || k === 'eyes') { const e = this.h.headM ? new THREE.Vector3(0, k === 'eyes' ? 162.5 : 160.2, k === 'eyes' ? 8 : 4).applyMatrix4(this.h.headM) : new THREE.Vector3(0, 160, 0); return new THREE.Vector3(...m.toWorld([e.x, e.y, e.z])); } if (k === 'hands') return w('l_middle1').lerp(w('l_wrist'), .4); if (k === 'feet') return w('l_foot').lerp(w('r_foot'), .5); if (k === 'chest' || k === 'bust' || k === 'torso') { const p = w('l_uparm').lerp(w('r_uparm'), .5); p.y += (k === 'bust' ? 3 : k === 'torso' ? -22 : -13) * m.scale; return p; } const H = 172.6 * m.scale; return new THREE.Vector3(m.pos.x, m.pos.y * .8 + H * .5, m.pos.z); }
+   update(dt) {
+     const g = this.go; if (g) { const e = 1 - Math.exp(-dt * 6); let left = 0; for (const k in g) { const v = k === 'yaw' ? Math.atan2(Math.sin(g[k] - this[k]), Math.cos(g[k] - this[k])) : g[k] - this[k]; this[k] += v * e; left += Math.abs(v) / (k === 'd' ? 100 : 1); } if (this.home) this.off.multiplyScalar(1 - e); if (left < .004) this.go = null; } if (!this.go) this.home = false;
+     const T = this.target().add(this.off); if (!this.cur) this.cur = T.clone(); else this.cur.lerp(T, 1 - Math.exp(-dt * (this.mode === 'full' ? 7 : 16)));
+-    const c = this.st.camera, a = c.aspect, W = this.el.clientWidth || 1, Hh = this.el.clientHeight || 1, usableA = (W - this.inset.r - this.inset.l) / Math.max(1, Hh - this.inset.b - this.inset.t), fit = this.mode === 'full' ? Math.max(1, .50 / usableA) : Math.max(1, .74 / usableA), t0 = Math.tan(this.fov * Math.PI / 360), tele = this.st.lens = t0 / (t0 + (Math.tan(2 * Math.PI / 180) - t0) * clamp(this.flat, 0, 1)), d = this.far = this.d * fit * (Hh / Math.max(120, Hh - this.inset.b - this.inset.t)) * tele;       // without perspective: a very long lens, very far away. What it leaves of perspective nobody sees, and everything else in the page goes on as before
++    const c = this.st.camera, a = c.aspect, W = this.el.clientWidth || 1, Hh = this.el.clientHeight || 1, usableA = (W - this.inset.r - this.inset.l) / Math.max(1, Hh - this.inset.b - this.inset.t), fit = this.mode === 'fight' ? Math.max(1, .74 / usableA) : this.mode === 'full' ? Math.max(1, .50 / usableA) : Math.max(1, .74 / usableA), t0 = Math.tan(this.fov * Math.PI / 360), tele = this.st.lens = t0 / (t0 + (Math.tan(2 * Math.PI / 180) - t0) * clamp(this.flat, 0, 1)), d = this.far = this.d * fit * (Hh / Math.max(120, Hh - this.inset.b - this.inset.t)) * tele;       // without perspective: a very long lens, very far away. What it leaves of perspective nobody sees, and everything else in the page goes on as before
+     c.fov = 2 * Math.atan(t0 / tele) * 180 / Math.PI; c.near = tele > 1.02 ? Math.max(8, d - 900) : 8; c.far = Math.max(2500, d + 2200); c.position.set(this.cur.x + Math.sin(this.yaw) * Math.cos(this.pitch) * d, Math.max(4, this.cur.y + Math.sin(this.pitch) * d), this.cur.z + Math.cos(this.yaw) * Math.cos(this.pitch) * d); c.lookAt(this.cur); c.setViewOffset(W, Hh, (this.inset.r - this.inset.l) / 2, (this.inset.b - this.inset.t) / 2, W, Hh); c.updateProjectionMatrix(); c.updateMatrixWorld();
+     const f = this.d < 200 ? 46 : 112; const p = this.d < 200 ? this.cur : { x: this.h.motion.pos.x, y: 88, z: this.h.motion.pos.z }; this.st.focus(Math.round(p.x), Math.round(p.y), Math.round(p.z), f);
+   }
+diff --git a/js/gfx.js b/js/gfx.js
+index 6b6ad49..160f4a8 100644
+--- a/js/gfx.js
++++ b/js/gfx.js
+@@ -77,6 +77,8 @@ export const LIGHTS = {
+   window: { key: [[-420, 170, 150], 3.1, '#f6f8ff', .20], rim: [[260, 240, -200], .7, '#ffeedd', .10], env: 'window', envI: .62, paper: '#f3f2ef', shade: .42, exp: 1.02 },
+   daylight: { key: [[210, 360, 190], 4.1, '#fff1dc', .03], rim: [[-220, 200, -200], .9, '#c4dbff', .10], env: 'day', envI: .92, paper: '#f1f5f8', shade: .5, exp: .86 },
+   golden: { key: [[330, 130, 70], 4.4, '#ffbd80', .04], rim: [[-250, 210, -200], 1.5, '#ffc793', .10], env: 'golden', envI: .98, paper: '#f8efe4', shade: .42, exp: 1.0 },
++  // Seventh Moon: a soft warm key, a cold edge from the moon behind, a little ember from below
++  moon: { key: [[-170, 250, 330], 2.75, '#ffe6cf', .15], rim: [[190, 260, -250], 3.3, '#8fbcff', .07], env: 'moon', envI: .8, paper: '#0b1420', shade: .8, exp: 1.14 },
+   night: { key: [[-190, 250, 170], 3.0, '#a8c2ff', .08], rim: [[160, 190, -190], 3.6, '#ff9a57', .05], env: 'night', envI: .85, paper: '#171b23', shade: .75, exp: 1.3 },
+ };
+ // what stands around the person: a dome (above, level, below) and boxes of light: width, height, place, colour, strength
+@@ -86,6 +88,7 @@ const ROOMS = {
+   window: { dome: ['#8b8e93', '#77797c', '#8a857d'], box: [...[2, 15].flatMap(y => [-1, 11].map(z => [10.5, 11.5, [-31, y, z], '#f2f7ff', 10])), [16, 26, [30, 6, 6], '#fff3e4', .85]] },
+   day: { dome: ['#6fa2e2', '#d9e6f0', '#a39c8f'], box: [[9, 9, [22, 34, 20], '#fff1d6', 18], [40, 14, [-20, 18, 26], '#ffffff', 1.5]] },
+   golden: { dome: ['#6f8fc4', '#ffcf9a', '#a8927c'], box: [[12, 9, [30, 8, -16], '#ffb469', 20], [30, 24, [-22, 14, 22], '#c3d4ff', 1.3]] },
++  moon: { dome: ['#16263c', '#1d3142', '#120f12'], box: [[18, 24, [-18, 16, 24], '#ffe9d6', 2.7], [8, 30, [-28, 8, -12], '#7fb2ff', 7], [7, 26, [27, 10, -10], '#9cc6ff', 6], [14, 6, [8, -12, 22], '#ff8a4a', 1.5], [20, 10, [4, 30, 4], '#c9dcff', 2] ] },
+   night: { dome: ['#0f1829', '#1f2b40', '#101116'], box: [[10, 14, [-24, 18, 18], '#a9c4ff', 6], [5, 9, [22, 12, -20], '#ff9a50', 14], [3, 3, [12, 8, 26], '#ffc58a', 9]] },
+ };
+ const domeAt = (d, y, o) => o.copy(d[1]).lerp(y > 0 ? d[0] : d[2], Math.min(1, Math.abs(y) * 2.2));
+@@ -108,7 +111,7 @@ export class Stage {
+     this.canvas = canvas; this.opt = opt;
+     this.renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
+     this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 8, 2500);
+-    this.clay = uniform(0);
++    this.clay = uniform(0); this.moon = { at: uniform(new THREE.Vector2(.5, .36)), r: uniform(.34), bite: uniform(.42), on: uniform(0), t: uniform(0) };
+   }
+   async init() {
+     const r = this.renderer; await r.init();
+@@ -133,7 +136,7 @@ export class Stage {
+     this.uKeyC.value.copy(this.key.color).multiplyScalar(L.key[1]); this.uRimC.value.copy(this.rim.color).multiplyScalar(L.rim[1]);
+     this.envs[L.env] ||= this.pmrem.fromScene(envScene(L.env), .02).texture;
+     { const sh = this.skies[L.env] ||= roomSH(L.env); this.sky.array.forEach((v, i) => v.copy(sh[i]).multiplyScalar(L.envI)); } this.scene.environment = this.envs[L.env]; this.scene.environmentIntensity = L.envI;
+-    this.area.key.value = L.key[3]; this.area.rim.value = L.rim[3]; this.page.value.set(L.paper); this.shade.value = L.shade; this.exposure.value = L.exp;
++    this.area.key.value = L.key[3]; this.area.rim.value = L.rim[3]; this.page.value.set(L.paper); this.shade.value = L.shade; this.exposure.value = L.exp; if (this.moon) this.moon.on.value = name === 'moon' ? 1 : 0;
+   }
+   // keep the shadow frustum tight around the subject
+   focus(x, y, z, half) {
+@@ -184,10 +187,23 @@ export class Stage {
+       // hair over it. Along the outline of the skin a pixel is only partly skin; what shines through there is the hair behind it, not the page
+       const hair = this.hair.node, h = hair.sample(screenUV).toVar(), px = vec2(1.5).div(T.screenSize), u = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => hair.sample(screenUV.add(vec2(x, y).mul(px)))).reduce((p, q) => p.add(q)).toVar(), uk = u.a.mul(.5).min(1).toVar(), under = u.rgb.div(u.a.max(.01)).mul(this.exposure).mul(uk), rest = a.oneMinus();
+       const all = h.a.add(h.a.oneMinus().mul(a.add(rest.mul(uk)))).toVar(); c.assign(h.rgb.mul(this.exposure).add(h.a.oneMinus().mul(c.mul(a).add(under.mul(rest)))).div(all.max(.004)));
+-      return vec4(mix(this.page, film(c), all), 1);
++      return vec4(mix(this.sky2(), film(c), all), 1);
+     })();
+     this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = out;
+   }
++  // Seventh Moon: the page behind the person. For every light but ours it is plain paper; ours has the last moon, with the bite already in it, and mist above the water
++  sky2() {
++    const M = this.moon, q = screenUV, asp = this.uAsp, tall = T.min(asp, 1.0);
++    const d = vec2(q.x.sub(M.at.x).mul(asp), q.y.sub(M.at.y)).toVar(), r = d.length().toVar(), R = M.r, px = float(1.5).div(T.screenSize.y), disc = smoothstep(R.add(px), R.sub(px), r);
++    const b = vec2(d.x.sub(R.mul(M.bite).mul(1.25)), d.y.add(R.mul(M.bite).mul(.62))).length(), eaten = smoothstep(R.mul(.97).add(px.mul(6)), R.mul(.97).sub(px.mul(6)), b);
++    const n = p => { const i = T.floor(p), f = T.fract(p), u = f.mul(f).mul(f.mul(-2).add(3)), h = v => T.fract(sin(dot(v, vec2(127.1, 311.7))).mul(43758.5)); return mix(mix(h(i), h(i.add(vec2(1, 0))), u.x), mix(h(i.add(vec2(0, 1))), h(i.add(vec2(1, 1))), u.x), u.y); }, fb = p => n(p).mul(.5).add(n(p.mul(2.1).add(7)).mul(.28)).add(n(p.mul(4.3).add(3)).mul(.15)).add(n(p.mul(9.1)).mul(.07));
++    const mare = fb(d.div(R).mul(2.3).add(4.2)), face = mix(vec3(.47, .50, .50), vec3(.86, .84, .76), smoothstep(.34, .62, mare)).mul(float(1).sub(r.div(R).clamp(0, 1).pow(6).mul(.35)));
++    const rimlit = smoothstep(R.mul(.085), 0, abs(b.sub(R.mul(.955)))).pow(1.6).mul(.9), dark = mix(vec3(.035, .07, .10), vec3(.55, .20, .09), rimlit);
++    const halo = exp(r.sub(R).max(0).mul(-5.5)).mul(.30), up = q.y, base = mix(vec3(.030, .060, .088), vec3(.050, .105, .125), smoothstep(.1, .95, up)).add(vec3(.42, .52, .54).mul(halo).mul(.42));
++    const mist = fb(vec2(q.x.mul(asp).mul(2.6).add(M.t.mul(.02)), q.y.mul(7).sub(M.t.mul(.006)))).mul(smoothstep(.42, .95, up)).mul(.13), g = T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(200);
++    const moon = mix(base, mix(face.mul(.74), dark, eaten), disc).add(vec3(.5, .72, .78).mul(mist)).mul(float(1).sub(vec2(q.x.sub(.5), q.y.sub(.5)).length().pow(2).mul(.55))).add(g);
++    return mix(this.page, moon.max(0).pow(2.05), M.on);
++  }
+   resize(w, h, dpr) { this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.uAsp.value = w / h; }
+   render() { this.uProj.value = .5 / Math.tan(this.camera.fov * Math.PI / 360); this.uCam.value.copy(this.camera.matrixWorld); this.uShift.value.fromArray(this.camera.projectionMatrix.elements, 8); if (this.cloud.due) { this.cloud.draw(...this.cloud.due); this.cloud.due = null; } this.hair.draw(); this.pipe.render(); }
+ }
+diff --git a/js/human.js b/js/human.js
+index 54f1b4e..b9220e5 100644
+--- a/js/human.js
++++ b/js/human.js
+@@ -1,3 +1,4 @@
++import { table as faceTable, apply as applyFace, bodyTable } from './moonface.js';
+ // The character: loads data, owns the recipe state, and turns parameters into meshes every frame.
+ import { THREE, T, BoneTexture, skinNode } from './gfx.js';
+ import { unpack, inflate } from './data.js';
+@@ -19,7 +20,7 @@ import { clothUniforms } from './cloth.js';
+ import { Eye, EyeWet, eyeUniforms, prof, DOME } from './eyes.js';
+ import { Mouth } from './mouth.js';
+ import { Motion } from './motion.js';
+-import { Face } from './face.js';
++import { Face, EXPR } from './face.js';
+ import { DEFAULT } from './recipe.js';
+ import { FaceHair, hairUniforms } from './hair.js';
+ import { Strands } from './hair/strands.js';
+@@ -33,14 +34,16 @@ function elastic(stage, bones, { T: O, N, ax, ay, bun }, joint) {
+   const m = new THREE.MeshPhysicalNodeMaterial(), at = V.add(O, N, .15), g = new THREE.TorusGeometry(bun ? 1.25 : 1.12, .30, 10, 28), p = g.attributes.position, q = g.attributes.normal, n = p.count, si = new Uint16Array(n * 4), sw = new Uint16Array(n * 4), e = v => V.add(V.add(V.mul(ax, v[0]), ay, v[1]), N, v[2]); m.positionNode = skinNode(bones); m.colorNode = T.mix(T.vec3(.018, .017, .02), T.vec3(.5), stage.clay); m.roughnessNode = T.float(.8);
+   for (let i = 0; i < n; i++) { p.setXYZ(i, ...V.add(at, e([p.getX(i), p.getY(i), p.getZ(i)]))); q.setXYZ(i, ...e([q.getX(i), q.getY(i), q.getZ(i)])); si[i * 4] = joint; sw[i * 4] = 65535; } g.setAttribute('si', new THREE.BufferAttribute(si, 4)); g.setAttribute('sw', new THREE.BufferAttribute(sw, 4, true)); const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; return o;
+ }
++const SHUT = ['eyesClosed_L', 'eyesClosed_R'].map(n => EXPR.indexOf(n));
++const LEGS = { wide: [20, 95], jeans: [16, 95], chinos: [16, 95], shorts: [60, 95], denim: [72, 95] };
+ export class Human {
+   constructor(stage, base = './data/', opt = {}) { this.stage = stage; this.base = base; this.opt = opt; this.group = new THREE.Group(); stage.scene.add(this.group); this.p = new Float32Array(NP); this.expr = new Float32Array(72); this.coef = new Float32Array(SHAPES); this.gaze = { yaw: 0, pitch: 0 }; this.asym = 1; this.neck = 0; this.spread = 0; this.useCorrectives = true; }
+   async loadAssets(progress = () => {}) {
+-    const files = { rig: 'rig.bin', head: 'head.bin', arms: 'arms.bin', body: 'body.bin', feet: 'feet.bin', motion: 'motion.bin', ways: 'ways.bin' }, img = { a: 'head_a.jpg', n: 'head_n.jpg', c: 'head_c.jpg', w: 'head_w.jpg', iris: 'iris.png', sclera: 'sclera.jpg', ba: 'body_a.jpg', bn: 'body_n.jpg', bc: 'body_c.jpg', aa: 'arm_a.jpg', an: 'arm_n.jpg', ac: 'arm_c.jpg', jersey: 'jersey.jpg', noise: 'noise.jpg' };
++    const files = { rig: 'rig.bin', head: 'head.bin', arms: 'arms.bin', body: 'body.bin', feet: 'feet.bin', motion: 'motion.bin', ways: 'ways.bin' }, img = { a: 'head_a.jpg', n: 'head_n.jpg', c: 'head_c.jpg', w: 'head_w.jpg', iris: 'iris.png', sclera: 'sclera.jpg', ba: 'body_a.jpg', bn: 'body_n.jpg', bc: 'body_c.jpg', aa: 'arm_a.jpg', an: 'arm_n.jpg', ac: 'arm_c.jpg', jersey: 'jersey.jpg', noise: 'noise.jpg', muscle: 'muscle.png', ink: 'ink.webp' };
+     const total = Object.keys(files).length + Object.keys(img).length; let done = 0; const tick = () => progress(++done / total);
+     this.buf = async f => { const r = await fetch(this.base + f); if (!r.ok) throw new Error('Could not load ' + f); return inflate(await r.arrayBuffer()); };
+     const D = this.D = {}, X = this.X = {};
+-    await Promise.all([...Object.entries(files).map(async ([k, f]) => { D[k] = unpack(await this.buf(f)); tick(); }), ...Object.entries(img).map(async ([k, f]) => { X[k] = await loadTex(this.base + f, { repeat: /iris|jersey|denim|noise/.test(k) }); tick(); })]);
++    await Promise.all([...Object.entries(files).map(async ([k, f]) => { D[k] = unpack(await this.buf(f)); tick(); }), ...Object.entries(img).map(async ([k, f]) => { X[k] = await loadTex(this.base + f, { repeat: /iris|jersey|denim|noise/.test(k) }); tick(); })]); D.muscle = new Uint8Array(await this.buf('muscle.bin'));
+     this.build(); this.clothes = new Clothes(this, this.stage, { base: this.base, mode: this.opt.physics, quality: this.opt.clothQuality }); await this.clothes.init(); await this.clothes.set({});
+   }
+   build() {
+@@ -69,12 +72,12 @@ export class Human {
+   // neck thickness: a smooth widening around the neck's own axis, shared by skin and collar. The jaw, skull and shoulders keep their shape
+   neckAt(x, y, z, o) { const k = this.neck * .15; o[0] = o[1] = o[2] = 0; if (!k || y < 138 || y > 163) return; const S = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, dz = z - ((y - 147) * .4 - .5), r = Math.hypot(x, dz), w = k * S(138, 148, y) * (1 - S(149.5, 156.5, y)) * (1 - S(7.5, 13, r)); o[0] = x * w; o[2] = dz * w; }
+   setIdentity(quick) { this.once = false; this.headAt = (this.headAt || 0) + 1; // quick: while a slider is moving, hair keeps its last shape
+-    this.measureLegs(); this.head.identity(this.coef); this.ways.move(this.coef, this.reach, this.head.base); { const B = this.head.base, o = [0, 0, 0]; for (let i = 0; i < B.length; i += 3) { this.neckAt(B[i], B[i + 1], B[i + 2], o); B[i] += o[0]; B[i + 2] += o[2]; } } this.asymWarp(this.head.base); this.shaped('head');
++    this.measureLegs(); this.head.identity(this.coef); this.ways.move(this.coef, this.reach, this.head.base); { const B = this.head.base, o = [0, 0, 0]; for (let i = 0; i < B.length; i += 3) { this.neckAt(B[i], B[i + 1], B[i + 2], o); B[i] += o[0]; B[i + 2] += o[2]; } } applyFace(this.faceT ||= faceTable(this.head.d.pos, this.head.n), this.moonFace || {}, this.head.base); this.asymWarp(this.head.base); this.shaped('head');
+     const D = this.D.head;
+     this.eyes[0].fit(this.pts(D.rimR, this.head.base), [-3.21, 162.5, 10.55]); this.eyes[1].fit(this.pts(D.rimL, this.head.base), [3.21, 162.5, 10.55]);
+     for (const e of this.eyes) e.R -= .03;
+     const warp = P => { const o = [0, 0, 0]; for (let i = 0; i < P.length; i += 3) { this.neckAt(P[i], P[i + 1], P[i + 2], o); P[i] += o[0]; P[i + 2] += o[2]; } };
+-    this.arms.identity(this.coef); this.hand.shape(this.arms.base, this.handCfg); this.nails.sink(this.arms.base, this.hand.normals); this.body.identity(this.coef); warp(this.body.base); this.asymWarp(this.body.base); this.feet.identity(this.coef); this.feet.pos.set(this.feet.d.pos); for (const k of ['arms', 'body', 'feet']) this.shaped(k); for (const k in this.garments) this.fitGarment(this.garments[k]);
++    this.arms.identity(this.coef); this.hand.shape(this.arms.base, this.handCfg); this.nails.sink(this.arms.base, this.hand.normals); this.body.identity(this.coef); warp(this.body.base); this.asymWarp(this.body.base); this.feet.identity(this.coef); this.feet.pos.set(this.feet.d.pos); this.muscles(); for (const k of ['arms', 'body', 'feet']) this.shaped(k); for (const k in this.garments) this.fitGarment(this.garments[k]);
+     this.restArms(quick);
+     this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) this.setHair();
+   }
+@@ -86,6 +89,17 @@ export class Human {
+     for (let it = 0; it < (quick ? 2 : 5); it++) { r.fk(m.standing(this.p, w)); r.updateBones(); const side = new Map(); for (const i of B) { const [x, y, z] = at(i), k = Math.round(y / 1.6) * 1000 + Math.round(z / 1.6); if (!(side.get(k) >= x)) side.set(k, x); } let gap = 9; for (const i of A) { const [x, y, z] = at(i), a = Math.round(y / 1.6), b = Math.round(z / 1.6); let s = -1; for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) s = Math.max(s, side.get(u * 1000 + v) ?? -1); if (s > 0) gap = Math.min(gap, x - s - room + 1.1 * Math.max(0, 1 - (R[i * 4] - 34) / 15)); } const n = Math.min(.42, Math.max(0, w - gap / 56)); if (Math.abs(n - w) < .003) { w = n; break; } w = n; }
+     m.wide = w; r.fk(keep); r.updateBones();
+   }
++  // Seventh Moon: muscles. The broad part moves the mesh along its resting normals, the fine part is relief in the shader (skin.js)
++  muscles() {
++    for (const q of ['body', 'arms']) { const m = this[q]; applyFace(m.figT ||= bodyTable(m.d.pos, m.n), this.figure || {}, m.base); }
++    const M = this.D.muscle, k = this.brawn || 0; this.u.cut.value = (this.cut || 0) * (.35 + .65 * k); this.u.pecs.value = this.pecs ?? 1; if (!M || !k) return;
++    for (const q of ['body', 'arms']) { const m = this[q], B = m.base, c = m.brawn ||= this.muscleMap(m, M); for (let i = 0; i < m.n; i++) { const a = c.h[i] * k * (1 - c.c[i] * (1 - (this.pecs ?? 1))); B[i * 3] += c.n[i * 3] * a; B[i * 3 + 1] += c.n[i * 3 + 1] * a; B[i * 3 + 2] += c.n[i * 3 + 2] * a; } }
++  }
++  muscleMap(m, M) {
++    const P = m.d.pos, t = m.triAll || m.tri, n = new Float32Array(m.n * 3), h = new Float32Array(m.n), c = new Float32Array(m.n); for (let i = 0; i < t.length; i += 3) { const [a, b, g] = [t[i] * 3, t[i + 1] * 3, t[i + 2] * 3], u = [0, 1, 2].map(q => P[b + q] - P[a + q]), v = [0, 1, 2].map(q => P[g + q] - P[a + q]), x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; for (const q of [a, b, g]) for (let e = 0; e < 3; e++) n[q + e] += x[e]; }
++    const W = 48, H = 142, at = (L, x, y) => { const X = Math.min(W - 1.001, Math.max(0, Math.abs(x) - .5)), Y = Math.min(H - 1.001, Math.max(0, 151.5 - y)), i = X | 0, j = Y | 0, a = X - i, b = Y - j, g = (i, j) => M[L * W * H + j * W + i]; return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b; };
++    for (let i = 0; i < m.n; i++) { const o = i * 3, l = Math.hypot(n[o], n[o + 1], n[o + 2]) || 1; n[o] /= l; n[o + 1] /= l; n[o + 2] /= l; const z = Math.min(1, Math.max(0, (n[o + 2] + .35) / .7)), f = z * z * (3 - 2 * z); h[i] = ((at(0, P[o], P[o + 1]) - 60) * f + (at(2, P[o], P[o + 1]) - 60) * (1 - f)) / 40; c[i] = at(1, P[o], P[o + 1]) / 255 * f; } return { n, h, c };
++  }
+   // what was shaped by hand lies on top of every measurement
+   shaped(k) { const S = this.sculpt[k]; if (!S) return; const m = this[k], B = m.base || m.pos; for (let i = 0; i < B.length; i++) B[i] += S[i]; }
+   setSculpt(o) { this.sculpt = {}; for (const k of PARTS) if (o[k]) this.sculpt[k] = unpackShape(o[k], this[k].n); this.sculptAt++; this.setIdentity(); }
+@@ -154,8 +168,10 @@ export class Human {
+       const l = a.value.r * .3 + a.value.g * .59 + a.value.b * .11; o.cord.value.copy(own.trim?.a ? soft(own.trim.a) : a.value).multiplyScalar(l > .5 ? .86 : 1.25).addScalar(l > .5 ? 0 : .05); o.knob.value.copy(a.value).multiplyScalar(l > .35 ? .42 : .55).addScalar(l > .35 ? .01 : .02); if (p.id === 'blouse') o.knob.value.setRGB(.72, .70, .66); o.metal.value.set(p.id === 'zip' ? METAL.silver : METAL.brass); } }
+   // which skin can be seen: everything that does not lie well inside a piece of cloth
+   cover() {
+-    const G = this.garments, all = this.showAll, keep = this.clothes.keep; for (const [k, part] of [['body', this.bodyPart], ['arms', this.armPart]]) { const n = this[k].n, K = Uint8Array.from({ length: n }, (_, i) => all || !keep ? 1 : keep[k][i]); if (!all && k === 'body' && G.feet) { const P = this.D.body.pos; for (let i = 0; i < n; i++) if (P[i * 3 + 1] < 13) K[i] = 0; } this[k].need ||= this.clothes.col.uses(this[k]); part.limit(K.every(v => v) ? null : K); }
++    const G = this.garments, all = this.showAll, keep = this.clothes.keep; for (const [k, part] of [['body', this.bodyPart], ['arms', this.armPart]]) { const n = this[k].n, K = Uint8Array.from({ length: n }, (_, i) => all || !keep ? 1 : keep[k][i]); if (!all && k === 'body' && G.feet) { const P = this.D.body.pos; for (let i = 0; i < n; i++) if (P[i * 3 + 1] < 13) K[i] = 0; } if (!all && k === 'body' && LEGS[this.on?.bottom]) { const P = this.D.body.pos, [a, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) if (P[i * 3 + 1] > a && P[i * 3 + 1] < b) K[i] = 0; } this[k].need ||= this.clothes.col.uses(this[k]); part.limit(K.every(v => v) ? null : K); }
+     for (const k of ['body', 'arms', 'head']) this[k].tuck = all || !keep ? null : keep[k + 'Tuck'];
++    // Seventh Moon: fast moves outrun the cloth. Legs inside trousers are not drawn at all, and the skin under the waistband lies a little deeper
++    if (!all && keep && LEGS[this.on?.bottom]) { const P = this.D.body.pos, n = this.body.n, t = Float32Array.from(this.body.tuck || new Float32Array(n * 3)), [, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) { const y = P[i * 3 + 1], w = Math.max(0, 1 - Math.abs(y - b - .5) / 6.5) * 1.1, x = P[i * 3], z = P[i * 3 + 2], l = Math.hypot(x, z) || 1; if (w) { t[i * 3] -= x / l * w; t[i * 3 + 2] -= z / l * w; } } this.body.tuck = t; }
+     this.feetPart.mesh.visible = all || !G.feet;
+   }
+   // one surface where two skin parts meet: same place, same normal
+@@ -181,7 +197,7 @@ export class Human {
+   // leg length and hip height of the current body, so that the clips fit any stature
+   measureLegs() { const r = this.rig, p = new Float32Array(NP); for (let i = 136; i < NP; i++) p[i] = this.p[i]; r.fk(p); const t = r.t, J = r.J, d = (a, b) => Math.hypot(t[J[a] * 3] - t[J[b] * 3], t[J[a] * 3 + 1] - t[J[b] * 3 + 1], t[J[a] * 3 + 2] - t[J[b] * 3 + 2]), m = this.motion; m.legLen = d('l_upleg', 'l_lowleg') + d('l_lowleg', 'l_foot'); m.scale = m.legLen / 84.03; { const a = J.l_foot * 3, b = J.l_ball * 3; m.footLen = Math.hypot(t[a] - t[b], t[a + 2] - t[b + 2]); } m.hipFix = 0; this.shoulderX = t[J.l_uparm * 3]; const j = J.c_head * 4; m.restHead = Array.from(r.q.subarray(j, j + 4)); }
+   update(dt) {
+-    this.live = true; this.dt = dt; const m = this.motion, f = this.face; m.emo = f.emo; this.actions?.update(dt); this.tracker?.update(dt); m.update(dt, this.p, f); this.expr.set(f.update(dt, m.gaze)); this.gaze.yaw = f.gaze[0]; this.gaze.pitch = f.gaze[1]; this.gaze.verge = .018; this.u.flush.value = f.flush; const w = m.sway; this.cu.sway.value.set(...w); this.cu.swayS.value.set(w[1] * .5, w[1] * .3, w[2] * .5);
++    this.live = true; this.dt = dt; const m = this.motion, f = this.face; m.emo = f.emo; this.actions?.update(dt); this.tracker?.update(dt); m.update(dt, this.p, f); this.expr.set(f.update(dt, m.gaze)); { const F = this.moonFace; if (F) { const k = 1 + .26 * (F.eyeSize || 0) + .40 * (F.eyeTall || 0); this.expr[SHUT[0]] *= k; this.expr[SHUT[1]] *= k; } } this.gaze.yaw = f.gaze[0]; this.gaze.pitch = f.gaze[1]; this.gaze.verge = .018; this.u.flush.value = f.flush; const w = m.sway; this.cu.sway.value.set(...w); this.cu.swayS.value.set(w[1] * .5, w[1] * .3, w[2] * .5);
+     this.group.position.set(m.pos.x, m.pos.y, m.pos.z); this.group.rotation.y = m.yaw; this.group.updateMatrixWorld(true); this.refresh(); if (this.actions?.holding) this.actions.hold();
+   }
+   boneMatrix(j) { const b = this.rig.bones, o = j * 12; return new THREE.Matrix4().set(b[o], b[o + 1], b[o + 2], b[o + 3], b[o + 4], b[o + 5], b[o + 6], b[o + 7], b[o + 8], b[o + 9], b[o + 10], b[o + 11], 0, 0, 0, 1); }
+diff --git a/js/motion.js b/js/motion.js
+index e4b8045..3fbfcdd 100644
+--- a/js/motion.js
++++ b/js/motion.js
+@@ -76,7 +76,7 @@ export class Motion {
+   // else at once, a camera that lost sight of somebody. Then the limb travels there, and clothes and hair can follow. Radians and, for the hips, decimetres per second.
+   // Trunk and legs come first (part 0), before the feet are placed: a planted foot has to stay where it is, whatever that asks of the knee. Arms and fingers come last (part 1)
+   temper(dt, p, part) {
+-    const v = this.haste ||= Float32Array.from({ length: 136 }, (_, i) => { const n = this.rig.params[i] || ''; return i < 3 ? 32 : /upleg|knee|lowleg|foot|ball|talo|sub|transv/.test(n) ? 15 : /thumb|index|middle|ring|pinky/.test(n) ? 26 : /clav|uparm|elbow|lowarm|wrist/.test(n) ? 11 : 8; }), k = this.track ? 2.2 : 1, L = this.shown ||= p.slice(0, 136), arm = this.arms ||= Uint8Array.from({ length: 136 }, (_, i) => +/thumb|index|middle|ring|pinky|clav|uparm|elbow|lowarm|wrist/.test(this.rig.params[i] || '')); for (let i = 0; i < 136; i++) { if (arm[i] !== part) continue; const d = p[i] - L[i], m = v[i] * k * dt; if (d > m) p[i] = L[i] + m; else if (d < -m) p[i] = L[i] - m; L[i] = p[i]; }
++    const v = this.haste ||= Float32Array.from({ length: 136 }, (_, i) => { const n = this.rig.params[i] || ''; return i < 3 ? 32 : /upleg|knee|lowleg|foot|ball|talo|sub|transv/.test(n) ? 15 : /thumb|index|middle|ring|pinky/.test(n) ? 26 : /clav|uparm|elbow|lowarm|wrist/.test(n) ? 11 : 8; }), k = this.track ? this.track.rate === Infinity && this.track.w > .3 ? 30 : 2.2 : 1, L = this.shown ||= p.slice(0, 136), arm = this.arms ||= Uint8Array.from({ length: 136 }, (_, i) => +/thumb|index|middle|ring|pinky|clav|uparm|elbow|lowarm|wrist/.test(this.rig.params[i] || '')); for (let i = 0; i < 136; i++) { if (arm[i] !== part) continue; const d = p[i] - L[i], m = v[i] * k * dt; if (d > m) p[i] = L[i] + m; else if (d < -m) p[i] = L[i] - m; L[i] = p[i]; }
+   }
+   // goes on from this pose, whatever put the body into it
+   resume(p) { this.was = p.slice(0, 136); this.shown = p.slice(0, 136); this.ran = this; }
+diff --git a/js/recipe.js b/js/recipe.js
+index 81efee1..882f16e 100644
+--- a/js/recipe.js
++++ b/js/recipe.js
+@@ -1,3 +1,4 @@
++import { SHAPE, LIMIT, BODY as FIGURE } from './moonface.js';
+ // A person as a small versioned JSON recipe, the measurement solver behind the sliders, and plausible random people.
+ import { rng } from './hair/grow.js';
+ import { clean } from './hair/edits.js';
+@@ -11,9 +12,9 @@ import { HAND } from './hand.js';
+ import { NAIL } from './nails.js';
+ import { TEETH } from './mouth.js';
+ export const VERSION = 1;
+-export const DEFAULT = { v: 1, name: 'Default', sex: 'm', coef: { 0: -1.2, 1: -1.1, 2: -.6, 3: -.4, 20: -.3, 21: -.6, 24: -1.4, 25: -.9, 28: .9, 31: .7, 35: .9 }, scale: { height: 180, legs: 0, arms: 0, shoulders: 0, hands: 0, neck: 0, fingers: 0 }, asym: 1, photo: false,
++export const DEFAULT = { v: 1, name: 'Default', sex: 'm', coef: { 0: -1.2, 1: -1.1, 2: -.6, 3: -.4, 20: -.3, 21: -.6, 24: -1.4, 25: -.9, 28: .9, 31: .7, 35: .9 }, scale: { height: 180, legs: 0, arms: 0, shoulders: 0, hands: 0, neck: 0, fingers: 0 }, asym: 1, photo: false, moon: { muscle: .45, cut: .5, tattoo: 0, ink: .9 }, face: {}, figure: {},
+   skin: { tone: 1.02, redness: 1, freckles: .35, moles: 1, stubble: .5, oil: 1, relief: 1.5, veins: .6, lips: .45, sun: .3, nippleOut: 0, nippleUp: 0 }, eyes: { color: '#50605b', inner: '#6f5a3c', pupil: .36, ring: .75, red: .25 },
+-  hair: { style: 'swept', color: '#3f2f24', grey: 0, length: 1, volume: 1, density: 1, curl: 0, tie: .6, side: 1, front: .75, clump: 1, frizz: 1, hold: 1, stiff: 1, seed: 11, brows: 1, lashes: 1, gloss: 1, roots: 0, brush: {} }, clothes: { top: 'tee', bottom: 'jeans', outer: 'none', outerOn: true, under: 'auto', feet: 'trainers', pattern: 'plain', tee2: '#3d5573', base: '#2f3136', tee: '#e4e2dc', jeans: '#334b6b', wash: .5, shoe: '#eeece7', accent: '#4b5a62', jeans2: '#e4e2dc', pattern2: 'plain', coat: '#6d6a5e', coat2: '#2f3136', pattern3: 'plain', topFabric: 'auto', bottomFabric: 'auto', outerFabric: 'auto', topParts: {}, bottomParts: {}, outerParts: {}, topCut: {}, bottomCut: {}, outerCut: {}, topMoves: {}, topActs: [], bottomMoves: {}, bottomActs: [], outerMoves: {}, outerActs: [], tuck: false }, makeup: { ...MAKEUP }, sculpt: {}, hand: { ...HAND }, nails: { length: .12, form: 'round' }, teeth: { ...TEETH }, hands: { l: 'relaxed', r: 'relaxed' }, fingers: { l: [0, 0, 0, 0, 0], r: [0, 0, 0, 0, 0] }, expr: {}, mood: 'neutral', light: 'studio' };
++  hair: { style: 'swept', color: '#3f2f24', grey: 0, length: 1, volume: 1, density: 1, curl: 0, tie: .6, side: 1, front: .75, clump: 1, frizz: 1, hold: 1, stiff: 1, seed: 11, brows: 1, lashes: 1, gloss: 1, roots: 0, brush: {} }, clothes: { top: 'tee', bottom: 'jeans', outer: 'none', outerOn: true, under: 'auto', feet: 'trainers', pattern: 'plain', tee2: '#3d5573', base: '#2f3136', tee: '#e4e2dc', jeans: '#334b6b', wash: .5, shoe: '#eeece7', accent: '#4b5a62', jeans2: '#e4e2dc', pattern2: 'plain', coat: '#6d6a5e', coat2: '#2f3136', pattern3: 'plain', topFabric: 'auto', bottomFabric: 'auto', outerFabric: 'auto', topParts: {}, bottomParts: {}, outerParts: {}, topCut: {}, bottomCut: {}, outerCut: {}, topMoves: {}, topActs: [], bottomMoves: {}, bottomActs: [], outerMoves: {}, outerActs: [], tuck: false }, makeup: { ...MAKEUP }, sculpt: {}, hand: { ...HAND }, nails: { length: .12, form: 'round' }, teeth: { ...TEETH }, hands: { l: 'relaxed', r: 'relaxed' }, fingers: { l: [0, 0, 0, 0, 0], r: [0, 0, 0, 0, 0] }, expr: {}, mood: 'neutral', light: 'moon' };
+ const BODY = [...Array(20).keys()], FACE = [...Array(20).keys()].map(i => i + 20);
+ // slider definitions: measured quantity, label, unit, how many standard deviations either way
+ export const BODY_M = [['weight', 'Weight', 'kg', 1.7], ['shoulders', 'Shoulder width', 'cm', 2.2], ['chest', 'Chest', 'cm', 1.8], ['waist', 'Waist', 'cm', 1.8], ['hips', 'Hips', 'cm', 1.8], ['thigh', 'Thigh', 'cm', 1.8], ['arms', 'Upper arm', 'cm', 1.9]];
+@@ -45,12 +46,14 @@ export function normalise(r) { // accept anything reasonable, fill the gaps, cla
+   r = Object.fromEntries(Object.entries(r).filter(([k, v]) => !(DEFAULT[k] && typeof DEFAULT[k] === 'object') || (v && typeof v === 'object')));   // a number where a group belongs is no group
+   const o = structuredClone(DEFAULT), num = (x, a, b, d) => { x = Number(x); return Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : d; }, hex = (x, d) => /^#[0-9a-f]{6}$/i.test(x) ? x.toLowerCase() : d; if (typeof r.name === 'string') o.name = r.name.slice(0, 60);
+   if (r.coef) { o.coef = {}; for (const k in r.coef) { const i = +k; if (Number.isInteger(i) && i >= 0 && i < SHAPES) { const v = num(r.coef[k], -3.5, 3.5, 0); if (v) o.coef[i] = Math.round(v * 1e4) / 1e4; } } }
+-  const L = { scale: { height: [145, 205], legs: [-1, 1], arms: [-1, 1], shoulders: [-1, 1], hands: [-1, 1], neck: [-1, 1], fingers: [-1, 1] }, skin: { tone: [.15, 10], redness: [0, 2], freckles: [0, 1.5], moles: [0, 1], stubble: [0, 1.6], oil: [0, 2], relief: [0, 3], veins: [0, 1.5], lips: [0, 1.2], sun: [0, 1], nippleOut: [-4, 4], nippleUp: [-5, 5] }, eyes: { pupil: [.15, .7], ring: [0, 1], red: [0, 1] }, hair: { front: [0, 1], clump: [0, 1.5], frizz: [0, 3], hold: [.1, 4], stiff: [.2, 5], grey: [0, 1], length: [.3, 1.6], volume: [.2, 1.8], density: [.3, 1.3], curl: [0, 1.5], tie: [0, 1], side: [-1, 1], seed: [1, 1e6], brows: [.3, 1.6], lashes: [.4, 1.7], gloss: [0, 2], roots: [0, 1] }, clothes: { wash: [0, 1] }, hand: { thick: [-1, 1], joints: [-1, 1], tendons: [0, 2], knuckles: [0, 2] }, nails: { length: [0, 1] }, teeth: { size: [-1, 1], long: [-1, 1], gap: [0, 1], crooked: [0, 1], white: [0, 1] } };
++  const L = { scale: { height: [145, 205], legs: [-1, 1], arms: [-1, 1], shoulders: [-1, 1], hands: [-1, 1], neck: [-1, 1], fingers: [-1, 1] }, skin: { tone: [.15, 10], redness: [0, 2], freckles: [0, 1.5], moles: [0, 1], stubble: [0, 1.6], oil: [0, 2], relief: [0, 3], veins: [0, 1.5], lips: [0, 1.2], sun: [0, 1], nippleOut: [-4, 4], nippleUp: [-5, 5] }, eyes: { pupil: [.15, .7], ring: [0, 1], red: [0, 1] }, hair: { front: [0, 1], clump: [0, 1.5], frizz: [0, 3], hold: [.1, 4], stiff: [.2, 5], grey: [0, 1], length: [.3, 1.6], volume: [.2, 1.8], density: [.3, 1.3], curl: [0, 1.5], tie: [0, 1], side: [-1, 1], seed: [1, 1e6], brows: [.3, 1.6], lashes: [.4, 1.7], gloss: [0, 2], roots: [0, 1] }, clothes: { wash: [0, 1] }, hand: { thick: [-1, 1], joints: [-1, 1], tendons: [0, 2], knuckles: [0, 2] }, nails: { length: [0, 1] }, moon: { muscle: [0, 1.3], cut: [0, 1.3], tattoo: [0, 3], ink: [0, 1] }, teeth: { size: [-1, 1], long: [-1, 1], gap: [0, 1], crooked: [0, 1], white: [0, 1] } };
+   for (const g in L) for (const k in L[g]) if (r[g] && k in r[g]) o[g][k] = num(r[g][k], ...L[g][k], o[g][k]); for (const [g, ks] of [['eyes', ['color', 'inner']], ['hair', ['color']], ['clothes', ['tee', 'tee2', 'jeans', 'jeans2', 'coat', 'coat2', 'shoe', 'accent', 'base']]]) for (const k of ks) if (r[g]?.[k]) o[g][k] = hex(r[g][k], o[g][k]); if (r.hair && (r.hair.style in STYLES || r.hair.style === 'bald')) o.hair.style = r.hair.style; o.hair.side = o.hair.side < 0 ? -1 : 1; for (const k in STYLES) { const b = clean(r.hair?.brush?.[k]); if (b) o.hair.brush[k] = b; } o.asym = num(r.asym, 0, 2, 1); o.photo = r.photo === true; if (Object.hasOwn(NAIL, r.nails?.form)) o.nails.form = r.nails.form;
+   for (const k in MAKEUP) if (r.makeup && k in r.makeup) o.makeup[k] = typeof MAKEUP[k] === 'string' ? hex(r.makeup[k], MAKEUP[k]) : num(r.makeup[k], 0, 1, MAKEUP[k]); for (const k of ['head', 'body', 'arms', 'feet']) if (typeof r.sculpt?.[k] === 'string' && r.sculpt[k].length < 9e5 && /^[A-Za-z0-9+/]*=*$/.test(r.sculpt[k])) o.sculpt[k] = r.sculpt[k];
++  for (const k in FIGURE) { const v = num(r.figure?.[k], -1.5, 1.5, 0); if (v) o.figure[k] = Math.round(v * 1e3) / 1e3; }
++  for (const k in SHAPE) { const v = num(r.face?.[k], ...(LIMIT[k] || [-1.5, 1.5]), 0); if (v) o.face[k] = Math.round(v * 1e3) / 1e3; }
+   o.sex = r.sex === 'f' || r.sex === 'm' ? r.sex : (o.coef[1] || 0) > 0 ? 'f' : 'm'; for (const [k, set] of [['top', TOP], ['bottom', BOTTOM], ['outer', OUTER], ['feet', FEET]]) if (typeof r.clothes?.[k] === 'string' && Object.hasOwn(set, r.clothes[k])) o.clothes[k] = r.clothes[k]; if (Object.hasOwn(UNDER, r.clothes?.bottom)) { o.clothes.bottom = 'none'; o.clothes.under = r.clothes.bottom; } if (r.clothes?.under === 'auto' || Object.hasOwn(UNDER, r.clothes?.under)) o.clothes.under = r.clothes.under; for (const k of ['pattern', 'pattern2', 'pattern3']) if (PATTERNS.includes(r.clothes?.[k])) o.clothes[k] = r.clothes[k];
+   { const c = r.clothes || {}, k = o.clothes; k.tuck = !!c.tuck; k.outerOn = c.outerOn !== false; for (const s of ['top', 'bottom', 'outer']) { k[s + 'Parts'] = {}; for (const q in PARTS) { const p = c[s + 'Parts']?.[q]; if (!p || typeof p !== 'object') continue; const v = {}; if (Object.hasOwn(FABRICS, p.f)) v.f = p.f; if (hex(p.a)) v.a = hex(p.a); if (v.f || v.a) k[s + 'Parts'][q] = v; } if (c[s + 'Fabric'] === 'auto' || Object.hasOwn(FABRICS, c[s + 'Fabric'])) k[s + 'Fabric'] = c[s + 'Fabric']; k[s + 'Cut'] = {}; for (const q in CUT) { const v = num(c[s + 'Cut']?.[q], -45, 45, 0); if (v) k[s + 'Cut'][q] = Math.round(v * 100) / 100; } k[s + 'Moves'] = {}; let n = 0; for (const q in c[s + 'Moves'] || {}) { const m = c[s + 'Moves'][q]; if (/^[a-zA-Z0-9]+\.[a-zA-Z0-9~]+$/.test(q) && Array.isArray(m) && n++ < 120) { const v = [num(m[0], -40, 40, 0), num(m[1], -40, 40, 0)].map(x => Math.round(x * 100) / 100); if (v[0] || v[1]) k[s + 'Moves'][q] = v; } } k[s + 'Acts'] = acts(c[s + 'Acts']); } }
+-  if (r.expr && typeof r.expr === 'object') { o.expr = {}; for (const k in r.expr) if (/^[a-zA-Z]+(_[A-Z]+)?$/.test(k)) o.expr[k] = num(r.expr[k], 0, 1, 0); } for (const s of ['l', 'r']) if (['relaxed', 'flat', 'open', 'fist', 'point', 'grip', 'pinch'].includes(r.hands?.[s])) o.hands[s] = r.hands[s]; for (const s of ['l', 'r']) if (Array.isArray(r.fingers?.[s])) o.fingers[s] = o.fingers[s].map((_, i) => num(r.fingers[s][i], -1, 1, 0)); if (['neutral', 'happy', 'sad', 'angry', 'afraid', 'tired'].includes(r.mood)) o.mood = r.mood; if (['studio', 'window', 'daylight', 'golden', 'night'].includes(r.light)) o.light = r.light; return o;
++  if (r.expr && typeof r.expr === 'object') { o.expr = {}; for (const k in r.expr) if (/^[a-zA-Z]+(_[A-Z]+)?$/.test(k)) o.expr[k] = num(r.expr[k], 0, 1, 0); } for (const s of ['l', 'r']) if (['relaxed', 'flat', 'open', 'fist', 'point', 'grip', 'pinch'].includes(r.hands?.[s])) o.hands[s] = r.hands[s]; for (const s of ['l', 'r']) if (Array.isArray(r.fingers?.[s])) o.fingers[s] = o.fingers[s].map((_, i) => num(r.fingers[s][i], -1, 1, 0)); if (['neutral', 'happy', 'sad', 'angry', 'afraid', 'tired'].includes(r.mood)) o.mood = r.mood; if (['studio', 'window', 'daylight', 'golden', 'night', 'moon'].includes(r.light)) o.light = r.light; return o;
+ }
+ export function randomPerson(seed = Math.floor(Math.random() * 1e6)) {
+   const R = rng(seed), n = (m, s, k = 2) => { let v; do { v = Math.sqrt(-2 * Math.log(1 - R())) * Math.cos(6.2832 * R()); } while (Math.abs(v) > k); return m + s * v; }, pick = a => a[Math.floor(R() * a.length)], o = structuredClone(DEFAULT), man = R() < .5; o.name = 'Person ' + seed; o.sex = man ? 'm' : 'f'; const c = o.coef = {};
+diff --git a/js/skin.js b/js/skin.js
+index 5da0927..5395a0e 100644
+--- a/js/skin.js
++++ b/js/skin.js
+@@ -10,7 +10,7 @@ export async function loadTex(url, { srgb = false, repeat = false, aniso = 8 } =
+ }
+ export function skinUniforms() {
+   return { tone: uniform(1.02), redness: uniform(1), freckles: uniform(.35), moles: uniform(1), stubble: uniform(.5), hairRoot: uniform(1), relief: uniform(1.5), oil: uniform(1), sun: uniform(.3), veins: uniform(.6), lipTint: uniform(.45),
+-    flush: uniform(0), wrinkle: uniform(new THREE.Vector4()), hairCol: uniform(new THREE.Color(.05, .03, .02)), spec: uniform(1), scalpHair: uniform(1), scalpDark: uniform(.18), browShade: uniform(1), wet: uniform(0) };
++    flush: uniform(0), wrinkle: uniform(new THREE.Vector4()), hairCol: uniform(new THREE.Color(.05, .03, .02)), spec: uniform(1), scalpHair: uniform(1), scalpDark: uniform(.18), browShade: uniform(1), wet: uniform(0), cut: uniform(0), pecs: uniform(1), ink: uniform(new THREE.Vector3()), inkCol: uniform(new THREE.Color('#15232b')) };
+ }
+ // melanin (m) and blood (b) concentrations -> linear albedo
+ export const skinColour = Fn(([m, b]) => vec3(.985, .855, .765).mul(exp(m.negate().mul(vec3(.345, .495, .755)))).mul(exp(b.div(m.mul(.22).add(.80)).negate().mul(vec3(.055, .78, .62)))));
+@@ -62,22 +62,30 @@ export function headMaterial(stage, bones, tex, u, w, mu) {
+   return dress(m, stage, bones, tex, w);
+ }
+ 
++// Seventh Moon: tattoos in the same plane, under the skin: they darken it and keep its relief
++const tattoo = (tex, u) => { const p = attribute('rp', 'vec3').toVarying(), N = attribute('rp', 'vec3'), back = smoothstep(-1.5, -5, p.z.sub(smoothstep(20, 46, T.abs(p.x)).mul(smoothstep(100, 112, p.y)).mul(10))), st = vec2(T.abs(p.x).div(96).min(.498), float(152).sub(p.y).div(142).clamp(.002, .998)), a = texture(tex.ink, st).rgb, b = texture(tex.ink, st.add(vec2(.5, 0))).rgb, w = dot(mix(a, b, back), u.ink).clamp(0, 1); return c => mix(c, c.mul(.16).add(u.inkCol.mul(.55)), w.mul(.86)); };
++// Seventh Moon: fine muscle relief. Painted in the plane of the resting body, front and back; the two axes of that plane turn with the bones
++const relief = (tex, u, bones) => {
++  const axis = v => Fn(() => { const si = attribute('si', 'uvec4'), sw = attribute('sw', 'vec4'), row = r => { const f = c => T.textureLoad(bones.tex, T.ivec2(T.int(r), T.int(si[c]))).mul(sw[c]); return f('x').add(f('y')).add(f('z')).add(f('w'))[v]; }; return T.transformNormalToView(vec3(row(0), row(1), row(2))); })().toVarying();
++  const X = axis('x'), Y = axis('y'), p = attribute('rp', 'vec3').toVarying();
++  return n => { const facing = dot(n, normalize(T.cross(X, Y))), st = vec2(T.abs(p.x).div(96).min(.498), float(152).sub(p.y).div(142).clamp(.002, .998)), a = texture(tex.muscle, st), b = texture(tex.muscle, st.add(vec2(.5, 0))), g = a.xy.sub(.5).mul(smoothstep(-.25, .25, facing)).mul(a.z.mul(u.pecs.oneMinus()).oneMinus()).add(b.xy.sub(.5).mul(smoothstep(.25, -.25, facing))).mul(2.4).mul(u.cut), v = X.mul(g.x.mul(T.sign(p.x))).add(Y.mul(g.y)).toVar(); return n.sub(v.sub(n.mul(dot(n, v)))).normalize(); };
++};
+ export function armMaterial(stage, bones, tex, u, w, mu, hand) {
+   // Arm and body are two pieces with pictures of their own. The pictures agree where they meet, a few centimetres below the shoulder; near: from there on the arm takes over slowly
+   const at = attribute('rp', 'vec3').toVarying(), near = smoothstep(1.2, 11, dot(vec3(T.abs(at.x), at.y, at.z).sub(vec3(24.85, 133.22, -2.42)), vec3(.727, -.681, .083))).oneMinus();
+-  const m = new SkinMaterial({ spec: u.spec.mul(mix(.7, .4, near)), cavity: float(1) }), st = uv(); m.positionNode = skinNode(bones);
++  const m = new SkinMaterial({ spec: u.spec.mul(mix(.7, .4, near)), cavity: float(1) }), st = uv(); m.positionNode = skinNode(bones); const brawny = relief(tex, u, bones), inked = tattoo(tex, u);
+   const A = texture(tex.aa, st), N = texture(tex.an, st), C = texture(tex.ac, st), nail = C.b, rise = hand.relief(at), bent = hand.bent, tight = bent.max(0), creased = bent.negate().max(0);       // skin that is stretched over a joint is smooth, pale and shiny; on the other side it folds
+   m.colorNode = Fn(() => {
+     const mel = A.r.sub(.47).mul(mix(float(1.5).div(u.tone.max(1).pow(.5)), float(1.9).div(u.tone.max(1).pow(.75)), near)).add(.47).max(.02).mul(2).mul(u.tone), vein = C.g.mul(u.veins).mul(tight.mul(.5).oneMinus()).mul(near.oneMinus()), bl = A.g.sub(mix(.40, .42, near)).mul(1.25).add(.42).max(0).mul(u.redness).mul(tight.mul(.30).oneMinus()).add(creased.mul(.10));
+     const c = skinColour(mel, bl).toVar(); c.mulAssign(mix(vec3(1), vec3(.80, .93, .96), vein.mul(.55))); c.assign(mix(c, u.hairCol.mul(1.4).add(.02), C.r.mul(u.stubble.mul(.5).add(.25)).mul(near.oneMinus()).mul(.55)));
+-    c.assign(mix(c, c.mul(vec3(1.05, 1.02, 1.0)).add(vec3(.03, .02, .02)), nail)); c.assign(mix(c, mu.nailColor, polish(nail, mu))); c.mulAssign(mix(N.b.mul(.55).add(.45), smoothstep(.02, .42, N.b).mul(.85).add(.15), near).sub(creased.mul(N.b.oneMinus()).mul(.5))); c.mulAssign(rise.w.mul(.7).add(1)); return vec4(mix(c, vec3(.5), stage.clay), 1); })();
++    c.assign(mix(c, c.mul(vec3(1.05, 1.02, 1.0)).add(vec3(.03, .02, .02)), nail)); c.assign(mix(c, mu.nailColor, polish(nail, mu))); c.mulAssign(mix(N.b.mul(.55).add(.45), smoothstep(.02, .42, N.b).mul(.85).add(.15), near).sub(creased.mul(N.b.oneMinus()).mul(.5))); c.mulAssign(rise.w.mul(.7).add(1)); c.assign(inked(c)); return vec4(mix(c, vec3(.5), stage.clay), 1); })();
+   m.roughnessNode = steady(mix(varnish(A.b.add(mix(.09, .17, near)).sub(tight.mul(.09)).sub(u.oil.sub(1).mul(.12)).sub(nail.mul(.12)), nail, mu), float(.6), stage.clay).clamp(.1, 1)); m.hl.spec = m.hl.spec.mul(polish(nail, mu).mul(mu.nailGloss).mul(1.2).add(1));
+-  m.normalNode = Fn(() => { const xy = unp(N).mul(mix(u.relief.mul(.75), u.relief.mul(.3).add(.5), near)).mul(tight.mul(.8).oneMinus()).mul(creased.mul(.9).add(1)), n = T.normalMap(vec3(xy.mul(.5).add(.5), xy.dot(xy).oneMinus().max(.05).sqrt().mul(.5).add(.5))).toVar(); return n.sub(rise.xyz.sub(n.mul(dot(n, rise.xyz)))).normalize(); })();
++  m.normalNode = Fn(() => { const xy = unp(N).mul(mix(u.relief.mul(.75), u.relief.mul(.3).add(.5), near)).mul(tight.mul(.8).oneMinus()).mul(creased.mul(.9).add(1)), n = T.normalMap(vec3(xy.mul(.5).add(.5), xy.dot(xy).oneMinus().max(.05).sqrt().mul(.5).add(.5))).toVar(); return brawny(n.sub(rise.xyz.sub(n.mul(dot(n, rise.xyz)))).normalize()); })();
+   const ao = mix(float(1), N.b, .85); m.aoNode = ao; m.hl.cavity = ao; return dress(m, stage, bones, tex, w);
+ }
+ 
+ export function bodyMaterial(stage, bones, tex, u, w, mu) {
+-  const m = new SkinMaterial({ spec: u.spec.mul(.4), cavity: float(1) }), st = uv(), y = attribute('rp', 'vec3').y.toVarying();
++  const m = new SkinMaterial({ spec: u.spec.mul(.4), cavity: float(1) }), st = uv(), y = attribute('rp', 'vec3').y.toVarying(), brawny = relief(tex, u, bones), inked = tattoo(tex, u);
+   const A = texture(tex.ba, st), N = texture(tex.bn, st), C = texture(tex.bc, st), nail = C.b.mul(smoothstep(60, 50, y));
+   // Nipples: the pictures have them at one spot of the skin. They are taken from there and put where they belong on this body (Human.placeChest); the old spot becomes plain skin.
+   // The numbers are how that corner of the pictures lies on the chest, per centimetre
+@@ -86,8 +94,8 @@ export function bodyMaterial(stage, bones, tex, u, w, mu) {
+     const mel = A.r.sub(.47).mul(float(1.9).div(u.tone.max(1).pow(.75))).add(.47).max(.05).mul(2).mul(u.tone).add(C.g.mul(u.freckles).mul(.9).mul(u.tone.mul(.5).add(.5))).add(are.mul(u.tone.mul(.35).add(.35)));
+     const bl = A.g.sub(.42).mul(1.2).add(.42).max(0).mul(u.redness).add(are.mul(.38)), c = skinColour(mel, bl).toVar();
+     c.assign(mix(c, u.hairCol.mul(1.3).add(.02), C.r.mul(w.bodyHair).mul(.62))); c.assign(mix(c, c.mul(vec3(1.05, 1.02, 1.0)).add(vec3(.03, .02, .02)), nail)); c.assign(mix(c, mu.nailColor, polish(nail, mu)));
+-    c.mulAssign(smoothstep(.02, .42, N.b).mul(.85).add(.15)); return vec4(c, 1); })();
++    c.mulAssign(smoothstep(.02, .42, N.b).mul(.85).add(.15)); c.assign(inked(c)); return vec4(c, 1); })();
+   m.roughnessNode = steady(mix(varnish(A.b.add(.03).sub(u.oil.sub(1).mul(.12)).sub(nail.mul(.10)), nail, mu), float(.6), stage.clay).clamp(.1, 1)); m.hl.spec = m.hl.spec.mul(polish(nail, mu).mul(mu.nailGloss).mul(1.2).add(1));
+-  m.normalNode = Fn(() => { const xy = mix(unp(N).mul(smoothstep(60, 70, y).mul(C.b.min(1)).oneMinus()), vec2(rise.x.mul(T.sign(at.x)), rise.y), smoothstep(.04, .4, are)).mul(u.relief.mul(.3).add(.5)); return T.normalMap(vec3(xy.mul(.5).add(.5), xy.dot(xy).oneMinus().max(.05).sqrt().mul(.5).add(.5))); })();
++  m.normalNode = Fn(() => { const xy = mix(unp(N).mul(smoothstep(60, 70, y).mul(C.b.min(1)).oneMinus()), vec2(rise.x.mul(T.sign(at.x)), rise.y), smoothstep(.04, .4, are)).mul(u.relief.mul(.3).add(.5)); return brawny(T.normalMap(vec3(xy.mul(.5).add(.5), xy.dot(xy).oneMinus().max(.05).sqrt().mul(.5).add(.5)))); })();
+   const ao = mix(float(1), N.b, .9); m.aoNode = ao; m.hl.cavity = ao; return dress(m, stage, bones, tex, w);
+ }
+diff --git a/js/track/movement.js b/js/track/movement.js
+index 328b9c3..4e5f589 100644
+--- a/js/track/movement.js
++++ b/js/track/movement.js
+@@ -6,7 +6,7 @@ const b64 = a => { const u = new Uint8Array(a.buffer, a.byteOffset, a.byteLength
+ export const frame = () => ({ q: new Float32Array(NQ), w: new Float32Array(WG.length), trip: [0, 0], air: 0, con: [1, 1, 1, 1], face: new Float32Array(72), gaze: [0, 0], fw: 0 });
+ export function pack(name, F) {
+   const n = F.length, q = new Int16Array(n * NQ), w = new Uint8Array(n * (WG.length + 1)), m = new Int16Array(n * 5), c = new Uint8Array(n), f = new Uint8Array(n * 72), G = WG.length, R = x => Math.max(-32767, Math.min(32767, Math.round(x)));
+-  F.forEach((a, i) => { for (let k = 0; k < NQ; k++) q[i * NQ + k] = R(a.q[k] * 5000); for (let k = 0; k < G; k++) w[i * (G + 1) + k] = Math.round(a.w[k] * 255); w[i * (G + 1) + G] = Math.round(a.fw * 255); m.set([R(a.trip[0] * 10), R(a.trip[1] * 10), R(a.air * 10), R(a.gaze[0] * 5000), R(a.gaze[1] * 5000)], i * 5); c[i] = a.con.reduce((s, v, k) => s | (v ? 1 << k : 0), 0); for (let k = 0; k < 72; k++) f[i * 72 + k] = Math.round(Math.max(0, Math.min(1.2, a.face[k])) * 212); });
++  F.forEach((a, i) => { for (let k = 0; k < NQ; k++) q[i * NQ + k] = R(a.q[k] * 4000); for (let k = 0; k < G; k++) w[i * (G + 1) + k] = Math.round(a.w[k] * 255); w[i * (G + 1) + G] = Math.round(a.fw * 255); m.set([R(a.trip[0] * 10), R(a.trip[1] * 10), R(a.air * 10), R(a.gaze[0] * 4000), R(a.gaze[1] * 4000)], i * 5); c[i] = a.con.reduce((s, v, k) => s | (v ? 1 << k : 0), 0); for (let k = 0; k < 72; k++) f[i * 72 + k] = Math.round(Math.max(0, Math.min(1.2, a.face[k])) * 212); });
+   return { format: 'human-lab-movement', v: 1, name, fps: FPS, frames: n, joints: TRACKED, parts: WG, angles: b64(q), weights: b64(w), travel: b64(m), contact: b64(c), face: b64(f) };
+ }
+ export function check(o) { if (typeof o === 'string') { try { o = JSON.parse(o); } catch { throw Error('That file is not valid JSON.'); } } if (o?.format !== 'human-lab-movement') throw Error('That file is not a Human Lab movement.'); if (o.v !== 1) throw Error('This movement was made with a newer version of Human Lab.'); const n = o.frames; if (!(n > 0 && n <= 30 * 600) || !Array.isArray(o.joints)) throw Error('That movement file is damaged.'); return o; }
+@@ -19,6 +19,6 @@ export class Movement {
+   get length() { return this.n / this.fps; }
+   at(t) {
+     const { a, J, G, jx, gx, out: o, n } = this, x = Math.max(0, Math.min(n - 1, t * this.fps)), i = Math.floor(x), k = Math.min(n - 1, i + 1), u = x - i, L = (A, s, c, g) => (A[i * s + c] * (1 - u) + A[k * s + c] * u) / g;
+-    for (let q = 0; q < NQ; q++) o.q[q] = jx[q] < 0 ? 0 : L(a.q, J, jx[q], 5000); for (let q = 0; q < WG.length; q++) o.w[q] = gx[q] < 0 ? 0 : L(a.w, G + 1, gx[q], 255); o.fw = L(a.w, G + 1, G, 255); o.trip = [L(a.m, 5, 0, 10), L(a.m, 5, 1, 10)]; o.air = L(a.m, 5, 2, 10); o.gaze = [L(a.m, 5, 3, 5000), L(a.m, 5, 4, 5000)]; const c = a.c[u < .5 ? i : k]; for (let q = 0; q < 4; q++) o.con[q] = c >> q & 1; for (let q = 0; q < 72; q++) o.face[q] = L(a.f, 72, q, 212); return o;
++    for (let q = 0; q < NQ; q++) o.q[q] = jx[q] < 0 ? 0 : L(a.q, J, jx[q], 4000); for (let q = 0; q < WG.length; q++) o.w[q] = gx[q] < 0 ? 0 : L(a.w, G + 1, gx[q], 255); o.fw = L(a.w, G + 1, G, 255); o.trip = [L(a.m, 5, 0, 10), L(a.m, 5, 1, 10)]; o.air = L(a.m, 5, 2, 10); o.gaze = [L(a.m, 5, 3, 4000), L(a.m, 5, 4, 4000)]; const c = a.c[u < .5 ? i : k]; for (let q = 0; q < 4; q++) o.con[q] = c >> q & 1; for (let q = 0; q < 72; q++) o.face[q] = L(a.f, 72, q, 212); return o;
+   }
+ }
+diff --git a/js/ui/sculpt.js b/js/ui/sculpt.js
+index 2b5b3a7..91fc3fc 100644
+--- a/js/ui/sculpt.js
++++ b/js/ui/sculpt.js
+@@ -37,6 +37,6 @@ export function sculptPane(ed) {
+     ed.dial('Size', .6, 14, .1, () => sc.size, x => sc.size = x, x => x.toFixed(1) + ' cm'), ed.dial('Strength', .05, 1, .01, () => sc.power, x => sc.power = x),
+     ed.choice('Sides', [[true, 'Both alike'], [false, 'One']], () => sc.mirror, x => { sc.mirror = x; ed.live(); }), ed.when(() => area === 'face' || area === 'body', ed.choice('Handles', [['shape', 'Whole shape'], ['free', 'Skin only'], ['', 'Hidden']], () => points, x => { points = x; place(); ed.live(); }),
+       ed.note(() => points === 'shape' ? 'Drag a handle and the rest follows the way people differ. Click one to pin it.' : ''), ed.when(() => points === 'shape' && !!chosen, exact()), ed.when(() => pins.size > 0 && points === 'shape', el('button', { class: 'wide', onclick: () => { pins.clear(); place(); ed.live(); } }, 'Let go of all pins'))), ed.choice('Clothes', [[false, 'On'], [true, 'Off']], () => bare && !lab.r.photo, x => { bare = x; pose(); ed.live(); }, v => !v || !lab.r.photo),
+-    el('p', { class: 'note' }, 'Drag on the skin to shape it, beside the person to turn the view. Alt swaps Add and Take away. Clothes and hair follow.'),
++    el('p', { class: 'note' }, 'Drag on the skin to shape it, beside the person to turn the view. Pull a dot for the big shapes. Clothes and hair follow.'),
+     ed.when(any, el('button', { class: 'wide', onclick: () => back(area, 'This area is back as measured')() }, 'Take back this area'), el('button', { class: 'wide', onclick: back(null, 'All shaping taken back') }, 'Take back everything'))];
+ }

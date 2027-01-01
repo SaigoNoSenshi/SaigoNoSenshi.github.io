@@ -1,0 +1,13 @@
+<!DOCTYPE html><style>body{margin:0;background:#111}canvas{display:block;width:100vw;height:100vh}</style><canvas id="view"></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.webgpu.js","three/webgpu":"./vendor/three.webgpu.js","three/tsl":"./vendor/three.tsl.js"}}</script>
+<script type="module">
+import { HumanLab } from './js/api.js';
+const t0=performance.now();
+const lab = await HumanLab.create({ canvas: document.querySelector('#view'), base: './data/', webgl:true });
+window.lab=lab; window.stage=lab.stage;
+stage.resize(innerWidth, innerHeight, 1);
+window.load=r=>lab.load(r);
+window.view=(p,t,f)=>{stage.camera.fov=f;stage.camera.updateProjectionMatrix();stage.camera.position.set(...p);stage.camera.lookAt(...t)};
+window.info=()=>{let tri=0,m=0;stage.scene.traverse(o=>{if(o.isMesh&&o.visible){m++;const g=o.geometry;tri+=(g.index?g.index.count:g.attributes.position.count)/3*(o.count&&o.isInstancedMesh?o.count:1)}});return{tri:Math.round(tri),m,ms:performance.now()-t0}};
+window.ok=1;
+</script>

@@ -1,0 +1,34 @@
+Seventh Moon character creator (test)
+
+Built on Human Lab by Andres Villa Torres, Apache License 2.0, MODIFIED: https://github.com/ndr3svt/humanLab
+Our own additions: muscles, figure and face shapes, tattoos, the eclipse light and backdrop, the interface, the kampilan and its trail.
+
+Combat movements: retargeted from the Universal Animation Library 1 and 2 by Quaternius, CC0.
+Fonts: Grenze and Mukta, SIL Open Font License 1.1.
+
+What follows are the credits that Human Lab asks to keep.
+----------------------------------------------------------------
+Human Lab
+Concept: Andres Villa Torres. Built with Claude Opus 5.6, December 2026.
+
+Body mesh, shapes and rig: MHR, Copyright Meta Platforms, Inc., Apache License 2.0
+https://github.com/facebookresearch/MHR  (licence text: MHR-LICENSE.txt)
+The files were MODIFIED: cropped, split, membranes removed, weights reduced to four per vertex, quantised.
+
+Motion: retargeted from the CMU Graphics Lab Motion Capture Database, http://mocap.cs.cmu.edu
+The database was created with funding from NSF EIA-0196217. BVH conversion by B. Hahne.
+Free to use, also commercially; the motion data itself may not be resold.
+
+Rendering: three.js, MIT licence.
+The person is invented.
+
+Thirty-two shapes of the face (ways.bin): from ICT-FaceKit, Copyright USC Institute for Creative Technologies, MIT licence, MODIFIED
+(ICT-LICENSE.txt). https://github.com/ICT-VGL/ICT-FaceKit
+
+Camera and video tracking: Google MediaPipe Tasks Vision 1.5.0 and its Holistic and Face Landmarker models, Apache 2.0
+(track/MEDIAPIPE-LICENSE.txt). The files are unmodified apart from compression and renaming.
+
+Neural cloth solver (an experiment, off unless it is switched on): the Neural Deformable Optimizer by Jingyu Zhou,
+Chenyang Zhou, Junjie Cao, Miles Macklin and Anka He Chen, in the WebGPU port three-drape by Serdar Ozturk, with a network
+trained by him. Both Apache License 2.0, MODIFIED (NEDO-LICENSE.txt). https://github.com/zhojyu/nedo
+https://github.com/serdarozturk/three-drape
