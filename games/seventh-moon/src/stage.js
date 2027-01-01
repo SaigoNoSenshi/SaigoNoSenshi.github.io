@@ -55,7 +55,7 @@ export function makeStage(G,{fx,FX,SP,R}){let st=null;const later=(f,ms)=>{st&&s
   cam(){return!st||st.i<0?0:st.i==1?1:-.35},
   update(dt){if(!st||!G.pv)return;st.t+=dt;st.c+=dt;for(const x of st.q.filter(x=>x[0]<=st.c)){st.q.splice(st.q.indexOf(x),1);x[1]()}const L=HERO[st.key].intro;
    if(st.i<0){if(st.t>=st.wait)next();return}
-   const A=S[st.key][st.i];while(st.n<A.length&&st.t>=A[st.n][0]){const[,clip,o,e]=A[st.n++];G.pv.anim.play(clip,{fade:.28,loop:!!o.loop,rate:o.rate||1});if(G.pv.anim.ov){G.pv.anim.ov.out=.3;G.pv.anim.ov.hold=o.hold?1:0}st.loop=null;st.lift=0;if(e){F[e]();SK[e]&&G.onSkill?.(SK[e])}}
+   const A=S[st.key][st.i];while(st.n<A.length&&st.t>=A[st.n][0]){const[,clip,o,e]=A[st.n++];G.pv.anim.play(clip,{fade:.28,loop:!!o.loop,rate:o.rate||1});if(G.pv.anim.ov){G.pv.anim.ov.out=.3;G.pv.anim.ov.hold=o.hold?1:0}st.loop=null;st.lift=0;if(e){F[e]();if(SK[e]){AU.skill(SK[e],.4,{v:.5});G.onSkill?.(SK[e])}}}
    {const bw=/Bow_/.test(G.pv.anim.ov?.n||'');G.pv.group.rotation.y+=((bw?1.2:.12)-G.pv.group.rotation.y)*(1-Math.exp(-6*dt))}G.pv.lift=(G.pv.lift||0)+((st.lift?.55:0)-(G.pv.lift||0))*(1-Math.exp(-3*dt));st.loop?.();
    if(AU.speaker()==st.key)st.heard=1;const done=st.heard?!AU.talking()&&st.t>1:st.t>st.d;if(done&&st.t>.8){st.rest=(st.rest||0)+dt;if(st.rest>.35)next()}
    function next(){st.i++;st.t=0;st.n=0;st.heard=0;st.rest=0;st.loop=null;st.lift=0;if(st.i>=L.length){st=null;G.pv.lift=0;G.pv.anim.stop(.4);G.onLine?.(null);return}st.d=L[st.i].length/13+1.2;AU.say(st.key,L[st.i],L[st.i+1]);G.onLine?.(L[st.i])}}}}

@@ -3,7 +3,7 @@
 Browser action RPG. Payaw, levels 1 to 20, and Bakawan, levels 20 to 30. Five jobs, each male and female. Served from `public/seventh-moon`.
 
 - `src/sim.js`, `src/data.js`, `src/terrain.js`: all game rules, no rendering. Commands in, events out, so a co-op server can run the same code.
-- `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and synthesised sound.
+- `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and sound. `vfx.js`: textured sparks, flipbook explosions, blade trails. `skillfx.js`: what each skill looks and sounds like, beat by beat. `art/bake_fx.py` bakes the effect plates; `art/sndpack.py` masters and packs the recordings into `assets/snd` and `assets/mus`.
 - Build: `npm i && npm run build`, then bump `?v=` in `public/seventh-moon/index.html`.
 - `npm run bot` plays the whole zone headless with each job and prints timings and damage taken. Run it after balance changes.
 - URL flags: `?gl=1` forces WebGL 2, `?low=1` turns off bloom and antialiasing, `?light=1` / `?light=0` forces the light or full version, `?touch=1` shows touch controls, `?ct=1200` shortens the shader preparation limit in ms.
