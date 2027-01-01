@@ -10,7 +10,8 @@
   {
    "id": "helm",
    "faces": 9000,
-   "prompt": "A low rounded open helmet inspired by the precolonial Philippine salakot and Moro horn-plate helmets: a smooth shallow dome of overlapping horn scales with a narrow flared brim, a small brass crescent moon standing at the brow, short flexible horn lamellae protecting the back of the neck only. The whole face, cheeks and nose are left completely open. It has no nose guard, no cheek plates, no crest and nothing Greek, Roman or Japanese about it. Hollow inside."
+   "prompt": "A Philippine salakot worn as a war hat and nothing else: one wide, shallow, pointed dome like a low cone with a broad round brim all the way around, made of overlapping radial plates of dark polished water-buffalo horn.",
+   "style": "The hat ends at its brim. Nothing hangs below the brim: no cheek plates, no ear flaps, no neck guard, no chin strap, no face opening. Aged hammered brass edge around the brim, thin brass ribs between the horn plates, a brass finial shaped like a small crescent moon on top, bands of dark red abaca cord lashing, finely carved wave lines. Hollow underneath. Seen from a three-quarter front view slightly above, the whole hat visible and centered on a plain light grey background, even soft light, no cast shadow. Realistic worn materials, sharp readable shapes, high detail game prop. No head, no person, no mannequin, no text."
   },
   {
    "id": "pauldron",
@@ -36,7 +37,8 @@
    "id": "kampilan",
    "faces": 9000,
    "prompt": "A single sword and nothing else: a Philippine kampilan, a long straight single-edged steel blade that is narrow at the hilt and widens toward a squared, slightly forked tip.",
-   "style": "The entire weapon is visible from pommel to tip, lying perfectly horizontal in exact flat side view, filling the width of the picture, on a plain light grey background with even soft light and no cast shadow. Dark hardwood hilt with a pommel carved like an open crocodile jaw, a forked brass crossguard, a grip wrapped in dark red abaca cord and a short dark red tassel. Fine wave lines are engraved along the spine of the blade near the hilt. Realistic aged steel, brass and wood, high detail. This is a weapon, not armor: no armor, no plates, no person, no hands, no text."
+   "style": "The entire weapon is visible from pommel to tip, lying perfectly horizontal in exact flat side view, filling the width of the picture, on a plain light grey background with even soft light and no cast shadow. Dark hardwood hilt with a pommel carved like an open crocodile jaw, a forked brass crossguard, a grip wrapped in dark red abaca cord and a short dark red tassel. Fine wave lines are engraved along the spine of the blade near the hilt. Realistic aged steel, brass and wood, high detail. This is a weapon, not armor: no armor, no plates, no person, no hands, no text.",
+   "wide": true
   }
  ]
 }

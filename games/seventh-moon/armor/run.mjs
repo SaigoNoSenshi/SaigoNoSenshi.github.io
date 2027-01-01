@@ -21,10 +21,10 @@ try {
     const mesh = rq.stage === 'mesh', cost = mesh ? 30 : 9, todo = set.pieces.filter(p => (!rq.only || rq.only.includes(p.id)) && (rq.redo?.includes(p.id) || !R.pieces[p.id]?.[rq.stage]) && (!mesh || R.pieces[p.id]?.concept));
     if (todo.length * cost > (rq.limit ?? 0)) throw Error(`this needs ${todo.length * cost} credits, over the limit of ${rq.limit ?? 0}`);
     if (b.balance < todo.length * cost) throw Error('not enough credits');
-    for (const p of todo) { const q = R.pieces[p.id] ||= {}; try {
-      if (!mesh) { const { result } = await call('text-to-image', { ai_model: 'nano-banana-pro', prompt: p.prompt + ' ' + (p.style || set.style), aspect_ratio: p.style ? '16:9' : '1:1' }); const t = await done('text-to-image', result); await keep(t.image_urls[0], p.id + '.png'); q.concept = result; delete q.mesh; }
+    await Promise.all(todo.map(async p => { const q = R.pieces[p.id] ||= {}; try {
+      if (!mesh) { const { result } = await call('text-to-image', { ai_model: 'nano-banana-pro', prompt: p.prompt + ' ' + (p.style || set.style), aspect_ratio: p.wide ? '16:9' : '1:1' }); const t = await done('text-to-image', result); await keep(t.image_urls[0], p.id + '.png'); q.concept = result; delete q.mesh; }
       else { const { result } = await call('image-to-3d', { input_task_id: q.concept, ai_model: 'meshy-7.1', should_remesh: true, target_polycount: p.faces || 8000, should_texture: true, enable_pbr: true, texture_resolution: '2k', target_formats: ['glb'], origin_at: 'center' }); const t = await done('image-to-3d', result); await keep(t.model_urls.glb, p.id + '.glb'); q.mesh = result; }
-      delete q.error; } catch (e) { q.error = e.message; } save(); }
+      delete q.error; } catch (e) { q.error = e.message; } save(); }));
   }
 } catch (e) { R.error = e.message; save(); console.log(e.message); }
 console.log(JSON.stringify({ key: R.key, works: !!R.works, enough: !!R.enough, error: R.error }));
