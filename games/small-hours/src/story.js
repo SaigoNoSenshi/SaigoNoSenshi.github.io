@@ -27,6 +27,6 @@ export const STORY = {
     I('You got tall.'), Y('I saw the saint. I saw the shirt, and the hand, and I said your name.', 'isidro2'), I('I know. I worked it out in the second year. I had carried him in myself.', 'calm'), Y('You could have told them.', 'isidro2'), I('I told everybody. I told the warden\'s dog.', 'sly'),
     I('I did not write so that you would get me out. I want you to know that. I wrote because I did not want you to be a grown woman and still be afraid of me at the bottom of the stairs.', 'sad'), Y('A hundred and eighty letters. I never opened one.', 'isidro2'), I('Then you have a lot to read.', 'calm'), Y('I kept him. The saint. He needs work. The rain got into one of his hands.', 'isidro2'), I('Which hand?'), Y('The one on his heart.', 'isidro2'), I('That was the good one. I spent a week on that one.', 'calm'), I('Well. I have some time. Have you got a gouge I could use?', 'calm'),
   ], 
-  credits: 'Story, models, figures, music and code made for JP Betis. Instruments from the tonejs-instruments sample library (CC BY 3.0). Sound effects from public domain collections. The people and the crimes are invented. Capiz, tides and mirrors work as described.',
+  credits: 'Story, models, figures, music and code made for JP Betis. Instruments from the tonejs-instruments sample library (CC BY 3.0). Voices by ElevenLabs. Sound effects from public domain collections. The people and the crimes are invented. Capiz, tides and mirrors work as described.',
 }
 STORY.ending.dry = true; STORY.ending.music = 'ending'

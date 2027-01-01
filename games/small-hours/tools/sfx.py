@@ -26,6 +26,13 @@ out('open',pad((0,.5*trim(fl(rd(w+'foley/foley-wood-slide.flac'),80,4000))),(.5,
 out('wind',trim(fl(rd(w+'mechanical/mechanical-ratchet-light.flac'),200,6000),1.6) if os.path.exists(w+'mechanical/mechanical-ratchet-light.flac') else trim(rd(og+'clock_tick-1.mp3'),1.5),.35)
 out('splash',trim(rd([os.path.join(d,f) for d,_,F in os.walk(w) for f in F if f=='props-splash.flac'][0])),.7);out('thunder',trim(fl(rd(og+'thunder-1.mp3'),None,1400)),.6)
 e=trim(fl(rd(im+'footstep_wood_000.mp3'),60,2600));e2=trim(fl(rd(im+'footstep_wood_003.mp3'),60,2600));out('enter',pad((0,e),(.34,.8*e2)),.5)
+sh=rd(w+'mechanical/mechanical-shutter-heavy.flac');out('shutter',trim(fl(sh,120,9000),.6),.55)
+# tearing: paper noise broken into many small snaps, rising as it goes
+n=int(.5*SR);t=np.arange(n)/SR;c=np.zeros(n)
+for q in np.sort(rng.uniform(0,.46,420)):i=int(q*SR);L=min(n-i,int(rng.uniform(.001,.006)*SR));c[i:i+L]+=rng.uniform(.2,1)*np.linspace(1,0,L)
+x=fl(rng.standard_normal(n)*c,900,7500)*np.interp(t,[0,.05,.35,.5],[0,.7,1,0]);out('tear',pad((0,x/np.abs(x).max()),(0,.35*trim(rd(w+'foley/foley-paper-slide.flac'),.5))),.5)
+out('stamp',pad((0,trim(fl(pit(rd(im+'impactWood_heavy_001.mp3'),.85),50,2600))),(.01,.25*trim(rd(w+'foley/foley-paper-touch.flac'),.2))),.75)
+n=int(.2*SR);x=fl(rng.standard_normal(n),1800,6500)*np.hanning(n);out('brush',x,.22)
 # rain heard through a window: recorded rain, softened, over a low wash
 r=rd(og+'rain-1.mp3');lo=fl(rng.standard_normal(len(r)),60,420);r2=fl(r,120,3200);r2=fl(r2,None,4200);x=r2/np.sqrt((r2**2).mean())+.45*lo/np.sqrt((lo**2).mean());out('rain',loop(x,2.),.5,72)
 n=int(22*SR);t=np.arange(n)/SR;sw=.35+.65*(.5+.5*np.sin(2*np.pi*t/5.5-1.2))**2;s2=.35+.65*(.5+.5*np.sin(2*np.pi*t/7.3333+.8))**2;a=fl(rng.standard_normal(n),80,700);b=fl(rng.standard_normal(n),400,2400);x=a/a.std()*sw+.22*b/b.std()*s2*sw;k=rd(im+'impactWood_heavy_004.mp3');k=trim(fl(pit(k,.5),50,700));

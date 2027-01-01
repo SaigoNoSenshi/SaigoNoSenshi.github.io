@@ -2,6 +2,7 @@
 import * as T from 'three'
 import { uber } from './gfx.js'
 import { C } from './kit.js'
+import { cloth } from './cloth.js'
 export const LOOK = {
   hilario: { skin: '#a06b45', hair: '#1b1a1a', top: '#e4e0d4', bot: '#d9d4c6', acc: '#8b1f2b', light: '#f4f1e8', mo: 'thick' },
   celia: { skin: '#c08a60', hair: '#17110f', top: '#0f6b66', bot: '#0d5f5c', acc: '#d8a83e', light: '#f6ead8', lips: '#b3152a', fem: 1, shadow: '#3f8f88' },
@@ -35,25 +36,26 @@ export const LOOK = {
   isidro2: { skin: '#83522f', hair: '#9a958c', top: '#b9b3a2', bot: '#a49e8d', acc: '#5a5346', light: '#d8caa4' },
 }
 const TALL = {hilario: 1.012, celia: 0.964, arturo: 1.036, ben: 1.0, ignacio: 0.976, milagros: 0.94, rivas: 1.024, fidel: 1.012, luz: 0.904, violeta: 0.964, arnaiz: 1.0, leandro: 1.12, alma: 0.904, gorio: 0.988, perla: 0.952, julian: 1.024, ramon: 1.024, beatriz: 0.976, lucas: 1.06, pilar: 0.952, mariano: 1.0, isidro: 1.036, severo: 1.024, charing: 0.904, remy: 0.663, santo: 1.072, remedios: 0.952, tomas: 1.048, severo2: 1.012, isidro2: 1.018}
-const cache = {}
+const cache = {}, SHOE = C('#1d1310')
 export const load = async (k, base = '') => cache[k] || (cache[k] = fetch(`${base}figs/${k}.bin`).then(r => { if (!r.ok) throw Error('figure ' + k); return r.arrayBuffer() }).then(b => geo(k, b)))
 function geo(k, b) {
-  const d = new DataView(b), nv = d.getUint32(0, true), ni = d.getUint32(4, true), q = new Uint16Array(b, 8, nv * 3), ix = new Uint16Array(b, 8 + nv * 6, ni), o = 8 + nv * 6 + ni * 2, nn = new Int8Array(b, o, nv * 3), mh = new Uint8Array(b, o + nv * 3, nv), L = LOOK[k]
-  const p = new Float32Array(nv * 3), n = new Float32Array(nv * 3), c = new Float32Array(nv * 3), c2 = new Float32Array(nv * 3), pr = new Float32Array(nv * 4), ao = new Float32Array(nv)
-  const cols = [L.skin, L.top, L.bot, L.acc, L.hat || L.acc, L.light, '#3a2116'].map(C), hair = C(L.hair), rg = [.5, .62, .66, .5, .6, .6, .3]
+  const d = new DataView(b), nv = d.getUint32(0, true), ni = d.getUint32(4, true), q = new Uint16Array(b, 8, nv * 3), ix = new Uint16Array(b, 8 + nv * 6, ni), o = 8 + nv * 6 + ni * 2, nn = new Int8Array(b, o, nv * 3), mh = new Uint8Array(b, o + nv * 3, nv), cu = new Int8Array(b, o + nv * 4, nv), L = LOOK[k]
+  const A = (n) => new Float32Array(nv * n), p = A(3), n = A(3), c = A(3), c2 = A(3), pr = A(4), ao = A(1), rig = A(4), sm = (a, z, x) => { x = Math.min(1, Math.max(0, (x - a) / (z - a))); return x * x * (3 - 2 * x) }
+  const cols = [L.skin, L.top, L.bot, L.acc, L.hat || L.acc, L.light, '#3a2116'].map(C), hair = C(L.hair), rg = [.6, .78, .8, .6, .72, .74, .42]
   for (let i = 0; i < nv; i++) {
-    const m = mh[i] & 7, h = mh[i] >> 3, cc = h && m === 1 ? hair : cols[m]
+    const m = mh[i] >> 3, bn = mh[i] & 7, h = bn === 1, cc = h && m === 1 ? hair : m === 3 && !h && !L.fem && nv && q[i * 3 + 1] / 65535 * 2.2 - .1 < .13 ? SHOE : cols[m]
     for (let j = 0; j < 3; j++) { p[i * 3 + j] = q[i * 3 + j] / 65535 * 2.2 - .6; n[i * 3 + j] = nn[i * 3 + j] / 127 } p[i * 3 + 1] += .5
-    c[i * 3] = c2[i * 3] = cc.r; c[i * 3 + 1] = c2[i * 3 + 1] = cc.g; c[i * 3 + 2] = c2[i * 3 + 2] = cc.b
-    pr[i * 4] = h && m === 1 ? .42 : rg[m]; pr[i * 4 + 2] = 16; pr[i * 4 + 3] = h && m === 0 ? 1 : 0
-    const y = p[i * 3 + 1]; ao[i] = Math.min(1, .55 + .45 * Math.min(1, Math.max(0, y + .05) * 2.2)) * (y > .2 ? 1 - .4 * Math.min(1, Math.max(0, -n[i * 3 + 1] - .3) * 1.6) : 1) * (!h && y > 1.2 && y < 1.34 && Math.hypot(p[i * 3], p[i * 3 + 2]) < .1 ? .7 : 1)
+    c[i * 3] = cc.r; c[i * 3 + 1] = cc.g; c[i * 3 + 2] = cc.b; c2[i * 3] = cu[i] / 127; c2[i * 3 + 1] = m / 8; c2[i * 3 + 2] = h ? 1 : 0
+    pr[i * 4] = h && m === 1 ? .5 : rg[m]; pr[i * 4 + 2] = m === 6 ? 16 : 19; pr[i * 4 + 3] = h && m === 0 ? 1 : bn === 0 && (m === 1 || m === 2 || m === 5 && !L.fem && q[i * 3 + 1] / 65535 * 2.2 - .1 > 1.24) ? 2 : 0
+    const y = p[i * 3 + 1], x = p[i * 3], z = p[i * 3 + 2], yl = y - 1.475; ao[i] = Math.min(1, .55 + .45 * Math.min(1, Math.max(0, y + .05) * 2.2)) * (y > .2 ? 1 - .4 * Math.min(1, Math.max(0, -n[i * 3 + 1] - .3) * 1.6) : 1) * (!h && y > 1.2 && y < 1.34 && Math.hypot(x, z) < .1 ? .7 : 1)
+    if (h) { rig[i * 4 + 2] = sm(-.24, -.14, yl); if (m === 0) rig[i * 4 + 3] = sm(-.0785, -.0815, yl) * sm(-.03, .05, z) * sm(-.25, -.17, yl) } else if (bn > 1) { rig[i * 4] = bn % 2 ? 1 : -1; rig[i * 4 + 1] = bn > 3 ? 1 : 0 }
   }
-  const g = new T.BufferGeometry(); for (const [a, b2, s] of [['position', p, 3], ['normal', n, 3], ['color', c, 3], ['col2', c2, 3], ['props', pr, 4], ['ao', ao, 1]]) g.setAttribute(a, new T.BufferAttribute(b2, s))
+  const g = new T.BufferGeometry(); for (const [a, b2, s] of [['position', p, 3], ['normal', n, 3], ['color', c, 3], ['col2', c2, 3], ['props', pr, 4], ['ao', ao, 1], ['rig', rig, 4]]) g.setAttribute(a, new T.BufferAttribute(b2, s))
   g.setIndex(new T.BufferAttribute(ix, 1)); g.computeBoundingSphere(); g.computeBoundingBox(); return g
 }
 // Face canvas covers 0.30 x 0.30 around the skull centre, which sits 0.18 above its lower edge.
 export function paint(cv, k, mood = 'calm', blink = 0) {
-  const L = LOOK[k], g = cv.getContext('2d'), S = cv.width; g.clearRect(0, 0, S, S)
+  const L = LOOK[k], g = cv.getContext('2d'), S = 512; if (!cv.dressed) { cv.dressed = 1; cloth(g, k, L) } g.save(); g.beginPath(); g.rect(0, 0, S, S); g.clip(); g.clearRect(0, 0, S, S)
   const X = x => (x + .15) / .3 * S, Y = y => S - (y + .18) / .3 * S, k1 = S / .3
   const blob = (x, y, r, c, a) => { const q = g.createRadialGradient(X(x), Y(y), 0, X(x), Y(y), r * k1); q.addColorStop(0, c); q.addColorStop(1, c + '00'); g.globalAlpha = a; g.fillStyle = q; g.fillRect(0, 0, S, S); g.globalAlpha = 1 }
   const line = (pts, w, c, a = 1) => { g.globalAlpha = a; g.strokeStyle = c; g.lineWidth = w * k1; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(pts[0][0]), Y(pts[0][1])); for (let i = 1; i < pts.length - 1; i++) { const a2 = pts[i], b = pts[i + 1], e = i === pts.length - 2; g.quadraticCurveTo(X(a2[0]), Y(a2[1]), e ? X(b[0]) : X((a2[0] + b[0]) / 2), e ? Y(b[1]) : Y((a2[1] + b[1]) / 2)) } if (pts.length === 2) g.lineTo(X(pts[1][0]), Y(pts[1][1])); g.stroke(); g.globalAlpha = 1 }
@@ -74,16 +76,24 @@ export function paint(cv, k, mood = 'calm', blink = 0) {
   const lc = L.lips || '#8a3d2c', my = -.079, cv2 = M[2]
   if (L.fem) { g.fillStyle = lc; g.beginPath(); g.moveTo(X(-.03), Y(my + cv2)); g.quadraticCurveTo(X(-.012), Y(my + .016), X(0), Y(my + .009)); g.quadraticCurveTo(X(.012), Y(my + .016), X(.03), Y(my + cv2)); g.quadraticCurveTo(X(0), Y(my - .024), X(-.03), Y(my + cv2)); g.globalAlpha = L.lips ? .95 : .6; g.fill(); g.globalAlpha = 1 } else { blob(0, my - .006, .024, lc, .55) }
   line([[-.029, my + cv2], [0, my - .001 - cv2 * .3], [.029, my + cv2 * (mood === 'sly' ? 2.4 : 1)]], .0026, '#2a0f0a', .85)
+  { const y0 = -.0765, y1 = -.0825; g.save(); g.beginPath(); g.ellipse(X(0), Y((y0 + y1) / 2), .0285 * k1, .0042 * k1, 0, 0, 7); g.clip(); g.fillStyle = '#1c0806'; g.fillRect(0, 0, S, S); g.fillStyle = '#e4d8c0'; g.fillRect(X(-.018), Y(y0 + .0012), .036 * k1, .0016 * k1); g.fillStyle = '#7a2a26'; g.fillRect(X(-.013), Y(y1 + .0016), .026 * k1, .002 * k1); g.restore() }
   const mc = { thick: L.hair, thin: '#141010', grey: '#77716a', white: '#d8d4ca' }[L.mo]
   if (L.mo === 'thin') for (const s of [-1, 1]) line([[s * .004, -.057], [s * .018, -.058], [s * .034, -.067]], .0036, mc)
   else if (mc) for (const s of [-1, 1]) { line([[s * .003, -.055], [s * .02, -.056], [s * .04, -.071]], .0115, mc, .96); line([[s * .02, -.057], [s * .04, -.072], [s * .047, -.07]], .005, mc) }
   if (L.mo === 'stub') { blob(0, -.1, .07, '#2a201c', .3) }
-  if (L.tear) line([[.052, -.008], [.055, -.03], [.053, -.045]], .002, '#dfeef2', .8)
+  if (L.tear) line([[.052, -.008], [.055, -.03], [.053, -.045]], .002, '#dfeef2', .8); g.restore()
 }
+let JT = null
+export const joints = async () => JT || (JT = await (await fetch('figs/joints.json')).json())
+const Z = new T.Quaternion(), E = new T.Euler()
+function rigUp(k, m) { const j = JT[k] || {}, u = m.userData.u;[2, 3, 4, 5].forEach((b, i) => j[b] && u.uJ.value[i].set(...j[b])) }
+// turn a joint: 'uL' 'uR' upper arms, 'fL' 'fR' forearms, 'head'
+export const SLOT = { uL: 0, uR: 1, fL: 2, fR: 3, head: 4 }
+export function turn(o, slot, x, y, z) { Z.setFromEuler(E.set(x, y, z, 'YXZ')); o.userData.m.userData.u.uQ.value[SLOT[slot]].copy(Z) }
 const SH = { g: null }
 export function figure(k, g) {
-  const cv = document.createElement('canvas'); cv.width = cv.height = 512; const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4
-  const m = uber({ face: tx, env: .5 }), mesh = new T.Mesh(g, m); mesh.castShadow = true; mesh.receiveShadow = true
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4
+  const m = uber({ face: tx, env: .5 }), mesh = new T.Mesh(g, m); rigUp(k, m, mesh); mesh.castShadow = true; mesh.receiveShadow = true
   const o = new T.Group(); o.add(mesh); mesh.scale.setScalar(TALL[k]); o.userData = { k, mesh, m, mood: null, eye: 1.55 * TALL[k] }
   if (!SH.g) { const c = document.createElement('canvas'); c.width = c.height = 64; const q = c.getContext('2d'), r = q.createRadialGradient(32, 32, 8, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.75)'); r.addColorStop(.6, 'rgba(0,0,0,.35)'); r.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = r; q.fillRect(0, 0, 64, 64); SH.g = new T.PlaneGeometry(1.05, 1.05).rotateX(-Math.PI / 2); SH.m = new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }) }
   const s = new T.Mesh(SH.g, SH.m); s.position.y = -.058; s.renderOrder = 1; o.add(s); o.userData.sh = s

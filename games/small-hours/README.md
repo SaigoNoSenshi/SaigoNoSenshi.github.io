@@ -30,3 +30,13 @@ Write `cN.js` and `bN.js`, list them in `src/cases/index.js`, add the rooms to `
 ## Credits
 
 Music is original, rendered from the tonejs-instruments sample library (CC BY 3.0, https://github.com/nbrosowsky/tonejs-instruments). Effects are CC0, from the game-sound-effects and @fastmotion/sfx packages. Fonts: Sorts Mill Goudy and Courier Prime (SIL OFL).
+
+## The workbench
+
+- `src/hud.js` is the 3D plinth: shelf of figures, pocket watch, case file and winding key. The page's buttons are transparent and sit exactly over those objects.
+- `src/inspect.js` handles picking things up. A case can export `inspect` from its building file to say how each object is turned, lifted or dusted; anything else is turned over in the hands.
+- `src/cloth.js` paints the clothes on the carved bodies, `src/act.js` performs gestures and lips.
+
+## Voices
+
+Lines are recorded with ElevenLabs through a GitHub Action on the `small-hours-voices` branch (key in the repository secret, never in the code). `tools/voice.mjs` lists lines with no clip, `tools/voice-master.py` levels them and writes the lip track. A clip's file name is a hash of speaker and text, so a changed line needs recording again. Lines with no clip fall back to a wooden tick.

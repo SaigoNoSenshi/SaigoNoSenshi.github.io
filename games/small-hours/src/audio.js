@@ -1,5 +1,5 @@
 // Music with overlapping loops, ambience beds and small wooden sounds. Starts on the first touch.
-const LOOP = { title: 77.76, song: 0, home: 87.12, ending: 88.92, desk: 38.4, case: 50.56, talk: 28.16, storm: 42.24, sea: 39.68, reveal: 47.36 }, FX = ['place', 'lift', 'tap', 'tick', 'paper', 'pen', 'wrong', 'blow', 'open', 'wind', 'splash', 'thunder', 'enter', 'find', 'solved', 'break', 'hello']
+const LOOP = { title: 77.76, song: 0, home: 87.12, ending: 88.92, desk: 38.4, case: 50.56, talk: 28.16, storm: 42.24, sea: 39.68, reveal: 47.36 }, FX = ['place', 'lift', 'tap', 'tick', 'paper', 'pen', 'wrong', 'blow', 'open', 'wind', 'splash', 'thunder', 'enter', 'find', 'solved', 'break', 'hello', 'shutter', 'tear', 'stamp', 'brush']
 let X, mG, sG, aG, buf = {}, want = null, cur = null, amb = {}, wantA = {}, v = { m: .7, s: .9 }, lastV = 0
 const get = n => buf[n] || (buf[n] = fetch(`audio/${n}.mp3`).then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer() }).then(b => new Promise((y, n2) => X.decodeAudioData(b, y, n2))).catch(e => { delete buf[n]; throw e }))
 function start() {
@@ -19,4 +19,15 @@ async function bed(n, l) { wantA[n] = l; if (!X) return; let a = amb[n]; if (!a)
 async function play(n, g = 1, r = 1) { if (!X) return; try { const b = await get(n), s = X.createBufferSource(), q = X.createGain(); s.buffer = b; s.playbackRate.value = r * (n === 'place' || n === 'tap' || n === 'lift' ? .94 + Math.random() * .12 : 1); q.gain.value = g; s.connect(q); q.connect(sG); s.start() } catch {} }
 // each speaker ticks along at a pitch of their own, like a fingernail on wood
 function voice(w) { if (!X || X.currentTime - lastV < .055) return; lastV = X.currentTime; let h = 0; for (const c of w || 'x') h = (h * 31 + c.charCodeAt(0)) % 97; play('tap', .16, .75 + h / 97 * .9) }
-export const A = { start, vol, music, amb: bed, play, voice, hello: () => play('hello', .7), hide: h => { if (X) h ? X.suspend().catch(() => {}) : X.resume().catch(() => {}) }, get state() { return X?.state }, info: () => ({ want, cur: !!cur, buf: Object.keys(buf), beds: Object.keys(amb) }) }
+// spoken lines: assets/voice/<hash of speaker + text>.mp3, with a 20-per-second loudness track for the lips
+import { H } from './words.js'
+let lips = null, now = null, vG = null
+fetch('voice/lips.json').then(r => r.json()).then(j => { lips = j }).catch(() => { lips = {} })
+const clip = (w, t) => { const f = H(w + t); return lips?.[f] ? f : null }, vget = f => { const n = '../voice/' + f; return get(n) }
+const duck = on => { if (X) mG.gain.setTargetAtTime(v.m * (on ? .42 : .9), X.currentTime, on ? .12 : .5) }
+function hush() { if (now) { const q = now; now = null; try { q.s.stop() } catch {} q.fin() } }
+async function speak(w, t) {
+  hush(); const f = clip(w, t); if (!f || !X || X.state !== 'running' || v.s < .02) return null; let b; try { b = await Promise.race([vget(f), new Promise((_, n) => setTimeout(n, 2600))]) } catch { return null }
+  hush(); const s = X.createBufferSource(); s.buffer = b; if (!vG) { vG = X.createGain(); vG.gain.value = 1.25; vG.connect(sG) } s.connect(vG); const t0 = X.currentTime + .03; s.start(t0); duck(true); let fin; const done = new Promise(r => { fin = r }), h = { s, dur: b.duration, done, get on() { return now === h }, amp: () => { const i = (X.currentTime - t0) * 20, L = lips[f]; return i < 0 || i >= L.length ? 0 : parseInt(L[i | 0], 16) / 15 }, stop: hush }; h.fin = () => { duck(false); fin() }; s.onended = () => { if (now === h) { now = null; h.fin() } }; return now = h
+}
+export const A = { speak, hush, clip, pre: (w, t) => { const f = clip(w, t); if (f && X) vget(f).catch(() => {}) }, get talking() { return !!now }, start, vol, music, amb: bed, play, voice, hello: () => play('hello', .7), hide: h => { if (X) h ? X.suspend().catch(() => {}) : X.resume().catch(() => {}) }, get state() { return X?.state }, info: () => ({ want, cur: !!cur, buf: Object.keys(buf), beds: Object.keys(amb) }) }

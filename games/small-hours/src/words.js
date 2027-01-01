@@ -1,0 +1,4 @@
+// Lines that any case can use. They are voiced, so a change here needs a new recording.
+export const WRONG = { who: 'Look at where your own model puts them when he died. I will not hang somebody on that.', both: 'You have the right person. But the judge will ask me how, and he will ask me why, and those two answers will not survive him.', how: 'The person, yes. The reason, yes. Not the weapon. Look at it again.', why: 'The person and the weapon, yes. But that is not the reason.' }
+export const NIGHT = { ok: 'It holds. Everybody is where they have to be.', near: 'Almost. One or two of them are somewhere they could not have been.', some: 'No. Somebody\'s word is still standing in for the truth.', far: 'This is their story. It is not the night.' }
+export const H = s => { let a = 5381; for (let i = 0; i < s.length; i++) a = (a * 33 ^ s.charCodeAt(i)) >>> 0; return a.toString(36) }

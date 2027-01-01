@@ -1,0 +1,14 @@
+// Performance: lips from the recording, and gestures in the stepped rhythm of stop motion.
+import { turn } from './figs.js'
+const TEMPER = { ignacio: { arm: .55, head: .9, rate: .8 }, ben: { arm: 1.25, head: 1.3, rate: 1.6 }, celia: { arm: .8, head: 1.1, rate: .9 }, arturo: { arm: .4, head: .55, rate: .5 }, tomas: { arm: .5, head: .6, rate: .6 }, severo2: { arm: .5, head: .7, rate: .5 }, luz: { arm: .6, head: .8, rate: .9 }, violeta: { arm: 1, head: 1.2, rate: .9 }, leandro: { arm: 1.3, head: 1, rate: 1.1 } }
+const G = [[[-.5, 0, .22], [-.55, 0, 0]], [[-.28, .2, .1], [-.85, 0, 0]], [[.1, 0, .3], [-.4, 0, .2]], [[-.15, 0, .08], [-.2, 0, 0]], [[0, 0, 0], [0, 0, 0]]]
+export class Actor {
+  constructor(f) { this.f = f; this.k = TEMPER[f.userData.k] || { arm: .8, head: .9, rate: .8 }; this.c = { uL: [0, 0, 0], uR: [0, 0, 0], fL: [0, 0, 0], fR: [0, 0, 0], head: [0, 0, 0] }; this.g = structuredClone(this.c); this.n = 0; this.jaw = 0; this.sw = 0; this.acc = 0 }
+  mood(m) { this.md = m; const h = { shock: [-.14, 0, 0], sad: [.24, .12, .04], worry: [.06, -.22, .08], anger: [.1, 0, -.02], sly: [-.04, .2, .13] }[m] || [0, 0, 0]; this.rest = h; this.g.head = [...h]; if (m === 'shock') { this.g.uL = [-.25, 0, -.3]; this.g.uR = [-.25, 0, .3] } if (m === 'sad') for (const s of ['uL', 'uR', 'fL', 'fR']) this.g[s] = [0, 0, 0] }
+  frame(dt, amp, talking) {
+    const u = this.f.userData.m.userData.u; this.jaw += ((talking ? amp : 0) - this.jaw) * Math.min(1, dt * 26); this.acc += dt; if (this.acc < 1 / 14) { u.uJaw.value = this.jaw; return } const d = Math.min(.2, this.acc); this.acc = 0; this.t = (this.t || 0) + d
+    this.n -= d * this.k.rate; const r = this.rest || [0, 0, 0]; if (this.n < 0) { this.n = talking ? .7 + Math.random() * .9 : 2.2 + Math.random() * 2; const a = this.k.arm; if (talking && amp > .2) { const q = G[Math.random() * G.length | 0], s = Math.random() < .5 ? 'L' : 'R', sg = s === 'L' ? -1 : 1, set = (side, w) => { this.g['u' + side] = [q[0][0] * a * w, q[0][1] * (side === 'L' ? -1 : 1) * a * w, q[0][2] * (side === 'L' ? -1 : 1) * a * w]; this.g['f' + side] = [q[1][0] * a * w, 0, q[1][2] * (side === 'L' ? -1 : 1) * a * w] }; set(s, 1); set(s === 'L' ? 'R' : 'L', Math.random() < .35 ? .8 : .15) } else if (!talking && this.md !== 'shock') for (const s of ['uL', 'uR', 'fL', 'fR']) this.g[s] = [0, 0, 0]
+      const h = this.k.head * (talking ? 1 : .5); this.g.head = [r[0] + (Math.random() - .5) * .16 * h, r[1] + (Math.random() - .5) * .5 * h, r[2] + (Math.random() - .5) * .16 * h] }
+    const e = 1 - Math.exp(-d * 8.5); for (const s in this.c) { for (let i = 0; i < 3; i++) this.c[s][i] += (this.g[s][i] - this.c[s][i]) * e; const c = this.c[s]; turn(this.f, s, c[0] + (s === 'head' && talking ? this.jaw * .05 : 0), c[1], c[2]) } u.uJaw.value = this.jaw
+  }
+}

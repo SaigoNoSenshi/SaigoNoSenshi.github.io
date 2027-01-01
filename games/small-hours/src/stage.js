@@ -5,7 +5,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js'
 import { Gfx, U, MAXR, uber } from './gfx.js'
 import { Kit, C } from './kit.js'
 import { F, W, wall, trim, wood } from './furn.js'
-import { load, figure } from './figs.js'
+import { load, figure, joints, turn } from './figs.js'
+import { Actor } from './act.js'
 const ease = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, lerp = (a, b, t) => a + (b - a) * t, clamp = (x, a, b) => Math.min(b, Math.max(a, x))
 export class Stage {
   constructor(canvas) {
@@ -30,12 +31,16 @@ void main(){vec2 p=v;vec2 g=fract(p*vec2(4.,3.));float mull=step(.035,g.x)*step(
 for(int i=0;i<7;i++){float f=float(i);vec2 q=vec2(h(f*3.1),h(f*7.7)*.55+.08);float d=length((p-q)*vec2(1.9,1.));c+=mix(vec3(1.,.55,.2),vec3(.5,.8,.8),h(f))*.09*smoothstep(.09+.05*h(f+2.),0.,d);}
 for(int i=0;i<3;i++){float s=26.+float(i)*17.;float id=floor(p.x*s);float y=fract(p.y*1.3+t*(.22+.5*h(id+float(i)*9.))+h(id));c+=vec3(.05,.09,.1)*smoothstep(.86,1.,y)*step(.62,h(id*1.7));}
 c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v.x)*smoothstep(0.,.06,v.y)*smoothstep(1.,.94,v.y);gl_FragColor=vec4(c*e+vec3(.006,.011,.012),1.);}` })
-    const w = this.winM = new T.Mesh(new T.PlaneGeometry(34, 20), sh); w.position.set(0, 9, -15); this.S.add(w)
+const w = this.winM = new T.Group(), wk = new Kit(), pl = { c: '#6b4a30', c2: '#54371f', pat: 5, r: .9 }; w.scale.setScalar(5.2); this.S.add(w)
+    wk.box(-1.1, -2.2, -.12, 6.6, 4.6, .1, { ...pl, grid: .5, b: 0 }); wk.box(4.35, -2.2, -.12, .7, 4.6, .1, { ...pl, b: 0 }); wk.box(3.1, -2.2, -.12, 1.85, 1.7, .1, { ...pl, b: 0 }); wk.box(3.1, 1.6, -.12, 1.85, .8, .1, { ...pl, b: 0 }); for (const x of [2.18, 4.02]) wk.box(x, -.55, 0, .09, 2.2, .1, wood('#3a2416')); for (const y of [-.58, 1.58]) wk.box(3.1, y, 0, 1.95, .09, .14, wood('#3a2416'))
+    for (const [y, x0, n] of [[.25, -3.1, 9], [-.75, -2.9, 8]]) { wk.box(x0 + n * .17, y, .1, n * .36, .04, .28, wood('#4a2c1a')); for (let i = 0; i < n; i++) { const h = .2 + ((i * 7) % 5) * .035, c = ['#3f6f86', '#c9b48a', '#8a3a3a', '#4f7a5a', '#dfd6c0', '#7a5a8a'][(i * 5 + (y > 0 ? 1 : 3)) % 6]; if (i % 4 === 3) { wk.ball(x0 + i * .34, y + .17, .1, [.085, .11, .09], { c: '#c09068', r: .6 }); wk.cyl(x0 + i * .34, y + .04, .1, .04, .05, { c: '#c09068' }) } else { wk.lathe(x0 + i * .34, y + .04, .1, [[0, 0], [.07, 0], [.06, .03], [.05, h * .6], [.07, h], [.03, h + .05]], { c, r: .7, s: 12 }); wk.ball(x0 + i * .34, y + h + .12, .1, .042, { c: '#b98a62', s: 9 }); wk.at(x0 + i * .34, y + h + .13, .06, 0, q => q.lathe(0, 0, 0, [[.055, 0], [.072, .006]], { c: '#c9a040', m: .6, r: .4, s: 16 }), 1, Math.PI / 2) } } }
+    for (let i = 0; i < 6; i++) { const x = .45 + i * .24; wk.rod([x, 1.15, .02], [x, .95 - (i % 3) * .08, .02], .022, wood('#9a6a3a')); wk.rod([x, .95 - (i % 3) * .08, .02], [x, .6 - (i % 3) * .1, .02], .009, { c: W.steel, m: .85, r: .35 }) } wk.box(1.05, 1.17, .02, 1.6, .05, .05, wood('#3a2416')); wk.at(1.1, -.1, .02, .0, q => { const sh = new T.Shape(); sh.moveTo(0, 0); sh.lineTo(1, .09); sh.lineTo(1, .15); sh.lineTo(0, .3); q.shape(sh, .01, { c: W.steel, m: .8, r: .4 }); q.box(-.1, .02, 0, .22, .28, .05, wood('#7a4a28')) }, 1, 0, -.12); wk.box(-.05, .3, .01, .42, .6, .012, { c: '#e2d9c0', c2: '#8a3a3a', pat: 15, r: .95 }); wk.box(-.05, .74, .02, .42, .17, .012, { c: '#a8402f', r: .9 })
+    const wm = new T.Mesh(wk.build(), this.mat); wm.receiveShadow = true; w.add(wm); const pn = new T.Mesh(new T.PlaneGeometry(1.86, 2.2), sh); pn.position.set(3.1, .5, -.06); w.add(pn); w.position.set(0, 9, -12); this.lampW = new T.PointLight('#ffb870', 130, 26, 1.7); this.lampW.position.set(-5, 15, -6); this.S.add(this.lampW)
   }
   clear() { this.an = []; for (const f of Object.values(this.figs)) { this.S.remove(f); f.userData.m.dispose(); f.userData.m.userData.u.uFace.value.dispose() } this.figs = {}; this.root.traverse(o => { o.geometry?.dispose(); o.dispose?.() }); this.root.clear(); this.mirror = null; this.ev = {}; this.def = null; this.fp = null; U.uInv.value.identity(); this.root.rotation.set(0, 0, 0) }
   // def: {rooms, build(s), size:[w,h,d], ...}
   async set(def, people) {
-    this.clear(); this.def = def; const s = this, K = this.K = { core: new Kit(), L: new Kit(), R: new Kit(), left: new Kit(), right: new Kit(), fp: new Kit(), top: new Kit() }; for (const k of Object.values(K)) k.track = true; K.L.track = K.R.track = K.fp.track = K.top.track = K.left.track = K.right.track = false
+    await joints(); this.clear(); this.def = def; const s = this, K = this.K = { core: new Kit(), L: new Kit(), R: new Kit(), left: new Kit(), right: new Kit(), fp: new Kit(), top: new Kit() }; for (const k of Object.values(K)) k.track = true; K.L.track = K.R.track = K.fp.track = K.top.track = K.left.track = K.right.track = false
     this.sw = {}; this.ev = {}; this.hands = []; this.tick = []; this.bb = new T.Box3(); this.glass = []
     for (let i = 0; i < MAXR; i++) { U.uRmin.value[i].set(99, 99, 99); U.uRmax.value[i].set(99, 99, 99); U.uRcol.value[i].setRGB(0, 0, 0) }
     def.rooms.forEach((r, i) => { r.i = i; const [x, y, z, w, h, d] = r.b; U.uRmin.value[i].set(x, y, z); U.uRmax.value[i].set(x + w, y + h, z + d); const l = r.lamp || [w / 2, h - .6, d / 2]; U.uRlamp.value[i].set(x + l[0], y + l[1], z + l[2]); r.col = C(r.light || '#ffc98a').clone().multiplyScalar(r.int ?? 2.6); U.uRcol.value[i].copy(r.col); this.bb.union(new T.Box3(new T.Vector3(x, y, z), new T.Vector3(x + w, y + h, z + d))) })
@@ -46,10 +51,10 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
     for (const a of ['L', 'R']) { const g = new T.Group(); const px = a === 'L' ? b.min.x - .1 : b.max.x + .1; const m = mesh(K[a], g); if (m) m.position.x = -px; g.position.x = px; this.root.add(g); this.m[a] = g }
     for (const [id, e] of Object.entries(this.ev)) { const m = new T.Mesh(e.k.build(), this.evm(id)); m.castShadow = m.receiveShadow = true; m.position.set(e.p[0], e.p[1], e.p[2]); m.rotation.y = e.ry || 0; this.root.add(m); e.m = m; if (e.hide) m.visible = false }
     this.open = 1; this.doors(1)
-    this.ppl = people; this.slot = {}; await Promise.all(people.map(async (p, i) => { const f = figure(p, await load(p)); this.figs[p] = f; f.userData.id = p; f.userData.i = i; f.position.copy(this.trayPos(p)); f.rotation.y = 0; this.S.add(f) }))
+    this.ppl = people; this.slot = {}; await joints(); await Promise.all(people.map(async (p, i) => { const f = figure(p, await load(p)); this.figs[p] = f; f.userData.id = p; f.userData.i = i; f.visible = false; f.userData.out = true; f.rotation.y = 0; this.S.add(f) }))
     const c = b.getCenter(new T.Vector3()), R = this.R = b.getSize(new T.Vector3()).length() / 2
     this.key.position.set(c.x - 5.5, c.y + 10.5, 15.5); this.key.target.position.copy(c); this.key.intensity = 430 * (def.key ?? 1); this.home = { tx: c.x, ty: c.y - .1, tz: c.z * .3, el: .17, az: -.28 }
-    this.benchG.position.set(mid, b.min.y - .42, .5); this.winM.position.x = mid; this.shadow()
+    this.benchG.position.set(mid, b.min.y - .42, .5); this.winM.position.set(mid + 1, b.min.y + 8.2, -11.5); this.lampW.position.set(mid - 6, b.min.y + 14, -5); this.shadow()
     this.sv0 = undefined; this.state(0, true)
   }
   evm(id) { const m = uber({}); m.userData.u.uTint.value.set('#ffd27a'); return m }
@@ -77,11 +82,10 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
   spot(room, p, all) { // spreads the people sharing a room across its marks
     const r = this.room(room), S = r.spots, own = r.own?.[p]; if (own) return own; const used = new Set(all.filter(q => r.own?.[q]).map(() => -1)); const free = all.filter(q => !r.own?.[q]); return S[free.indexOf(p) % S.length] }
   world(room, s) { const r = this.room(room); return new T.Vector3(r.b[0] + s[0], r.b[1] + .066 + (s[3] || 0), r.b[2] + s[1]).applyMatrix4(this.root.matrixWorld) }
-  place(pos, opt = {}) { // pos: {person: roomId|null}
+place(pos, opt = {}) { // pos: {person: roomId|null}
     const by = {}; for (const [p, r] of Object.entries(pos)) if (r) (by[r] = by[r] || []).push(p); this.pos = { ...pos }
-    for (const p of this.ppl) { const f = this.figs[p], r = pos[p], to = r ? this.world(r, this.spot(r, p, by[r])) : this.trayPos(p), s = r && this.spot(r, p, by[r]), ry = r ? (s[2] || 0) : 0, down = opt.down?.includes(p); this.move(p, to, ry, down, r && this.room(r).float ? { ...opt, float: { [p]: this.room(r).float } } : opt) }
+    for (const p of this.ppl) { const f = this.figs[p], r = pos[p]; if (!r) { this.an = this.an.filter(a => a.id !== 'F' + p); f.visible = false; f.userData.out = true; this.dirty = 1; continue } const s = this.spot(r, p, by[r]), to = this.world(r, s); if (f.userData.out && !f.userData.drag) { f.position.copy(to); f.position.y += opt.ms === 1 ? 0 : 1.1; f.position.z += opt.ms === 1 ? 0 : .5; f.rotation.set(0, s[2] || 0, 0) } f.userData.out = f.userData.drag = false; f.visible = !(this.fp?.p === p); this.move(p, to, s[2] || 0, opt.down?.includes(p), this.room(r).float ? { ...opt, float: { [p]: this.room(r).float } } : opt) }
   }
-  tray(show) { for (const p of this.ppl) { const f = this.figs[p]; if (!this.fp || this.fp.p !== p) f.visible = show || !!this.pos?.[p] } this.dirty = 1 }
   move(p, to, ry, down, opt = {}) {
     const f = this.figs[p], a = f.position.clone(), r0 = f.rotation.y, z0 = f.rotation.x, zt = down ? -Math.PI / 2 : 0; if (f.userData.down !== down) { f.userData.down = down; f.userData.face(down ? 'dead' : 'calm') } const L = a.distanceTo(to), T2 = to.clone(); if (down) { T2.y += opt.float?.[p] ?? .2; T2.z += .7 } f.userData.sh.visible = !down
     if (L < .01 && Math.abs(r0 - ry) < .01 && Math.abs(z0 - zt) < .01) return
@@ -95,8 +99,8 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
   doors(v) { this.open = v; const a = ease(clamp(v, 0, 1)) * 2.05; if (this.m.L) { this.m.L.rotation.y = -a; this.m.R.rotation.y = a; this.m.L.visible = this.m.R.visible = v < .999 } if (this.m.top) { this.m.top.position.y = ease(clamp(v * 1.3, 0, 1)) * 7; this.m.top.visible = v < .8 } this.dirty = 1 }
   // ---- camera
   fit(o = {}) { // distance that frames the whole model in the free part of the screen
-    const b = this.bb, w = b.max.x - b.min.x + 1.0, h = b.max.y - b.min.y + (o.tray ? 2.2 : 1), G = this.G, vis = (G.h - this.ins.b - this.ins.t) / G.h, tn = Math.tan(G.cam.fov * Math.PI / 360); return Math.max(h / 2 / tn / vis, w / 2 / tn / G.cam.aspect) + (b.max.z - b.min.z) * .5 }
-  goHome(ms = 900) { const t = !this.placing ? 1 : 1; this.fly({ ...this.home, ty: this.home.ty - .45, d: this.fit({ tray: 1 }) }, ms); this.free = true }
+    const b = this.bb, w = b.max.x - b.min.x + 1.0, h = b.max.y - b.min.y + 1.1, G = this.G, vis = (G.h - this.ins.b - this.ins.t) / G.h, tn = Math.tan(G.cam.fov * Math.PI / 360); return Math.max(h / 2 / tn / vis, w / 2 / tn / G.cam.aspect) + (b.max.z - b.min.z) * .5 }
+  goHome(ms = 900) { const t = !this.placing ? 1 : 1; this.fly({ ...this.home, ty: this.home.ty, d: this.fit({ tray: 1 }) }, ms); this.free = true }
   fly(to, ms = 900) { const a = { ...this.w }; this.an = this.an.filter(q => q.id !== 'cam'); this.to('cam', ms, t => { const e = ease(t); for (const k in to) this.w[k] = lerp(a[k], to[k], e); if (ms === 0 || t === 1) Object.assign(this.o, {}) }) }
   lookRoom(id, o = {}) { const r = this.room(id), [x, y, z, w, h, d] = r.b, c = new T.Vector3(x + w / 2, y + h * .46, z + d * .5).applyMatrix4(this.root.matrixWorld), tn = Math.tan(this.G.cam.fov * Math.PI / 360), vis = (this.G.h - this.ins.b - this.ins.t) / this.G.h; this.fly({ tx: c.x, ty: c.y, tz: c.z, d: Math.max(h * .62 / tn / vis, w * .6 / tn / this.G.cam.aspect) + d * .5, az: o.az ?? clamp((c.x - this.mid) * -.07, -.3, .3), el: o.el ?? .2, ...o.x }, o.ms ?? 1000) }
   lookEv(id, ms = 1000) { const e = this.ev[id], p = e.m.getWorldPosition(new T.Vector3()); this.fly({ tx: p.x, ty: p.y + (e.cy || .1), tz: p.z, d: (e.d || 2.3) * (this.G.cam.aspect < 1 ? 1.25 : 1), az: e.az ?? .15, el: e.el ?? .42 }, ms) }
@@ -109,14 +113,15 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
   leave() { if (!this.fp) return; this.figs[this.fp.p].visible = true; this.def.onLeave?.(this); this.fp = null; U.uFP.value = 0; this.G.cam.near = .1; this.G.cam.fov = 30; this.G.cam.updateProjectionMatrix(); this.setMirror(false); this.doors(1); this.shadow() }
   setMirror(on) { if (!this.mir) return; const { x, y, z, ry, w, h } = this.mir; if (on && !this.mirror) { const s = Math.min(innerWidth * 2, 1600); const m = this.mirror = new Reflector(new T.PlaneGeometry(w, h), { textureWidth: s, textureHeight: s * h / w | 0, clipBias: .003, color: '#c9d2cc', multisample: 4 }); m.position.set(x, y, z); m.rotation.y = ry; this.root.add(m) } if (this.mirror) this.mirror.visible = on }
   // ---- the interview corner: one figure, one lamp
+aside(key, tgt, pow, z) { const k = this.as = { w: { ...this.w }, k: [this.key.position.clone(), this.key.target.position.clone(), this.key.intensity, this.key.color.clone()], win: this.winM.position.clone(), bv: this.benchG.visible, wv: this.winM.visible, lw: this.lampW.position.clone(), bg: this.S.background.clone() }; this.root.visible = this.benchG.visible = false; for (const q of Object.values(this.figs)) q.visible = false; this.winM.visible = true; this.key.position.set(...key); this.key.target.position.set(...tgt); this.key.intensity = pow; this.key.color.set('#ffdcae'); this.winM.position.set(1.5, 2.4, z - 9); this.lampW.position.set(-4, 7, z - 4.5); this.an = this.an.filter(a => a.id !== 'cam'); return k }
+  unaside() { const k = this.as; if (!k) return; this.as = null; this.root.visible = true; this.benchG.visible = k.bv; this.winM.visible = k.wv; for (const p of this.ppl || []) this.figs[p].visible = !!this.pos?.[p]; this.key.position.copy(k.k[0]); this.key.target.position.copy(k.k[1]); this.key.intensity = k.k[2]; this.key.color.copy(k.k[3]); this.winM.position.copy(k.win); this.lampW.position.copy(k.lw); this.S.background.copy(k.bg); this.focus = undefined; Object.assign(this.w, k.w); Object.assign(this.o, k.w); this.shadow() }
   talk(p, g) {
-    if (this.tk) this.untalk(); let f = this.figs[p], own = !!f; if (!f) { f = figure(p, g); f.userData.id = p; this.S.add(f) } const O = new T.Vector3(0, 0, 70)
-    this.tk = { p, f, own, pos: f.position.clone(), rot: f.rotation.clone(), w: { ...this.w }, k: [this.key.position.clone(), this.key.target.position.clone(), this.key.intensity], win: this.winM.position.clone(), sh: f.userData.sh.visible, v: f.visible }
-    this.an = this.an.filter(a => a.id !== 'F' + p && a.id !== 'cam'); this.tk.bv = this.benchG.visible; this.tk.wv = this.winM.visible; this.winM.visible = true; this.root.visible = this.benchG.visible = false; for (const q of Object.values(this.figs)) q.visible = q === f; f.visible = true; f.position.copy(O); f.rotation.set(0, .22, 0); this.key.position.set(3.4, 4.6, 75.5); this.key.target.position.set(0, 1.2, 70); this.key.intensity = 190; this.winM.position.set(-3, 4, 58)
-    const y = f.userData.eye - .13, a = this.G.cam.aspect < 1 ? 1 : .8; Object.assign(this.w, { tx: 0, ty: y - .12, tz: 70, d: 3.1 * a + .3, az: -.1, el: .03 }); Object.assign(this.o, this.w); this.o.d += .7; this.focus = .3; this.rim.intensity = 2.2; this.dirty = 1; this.shadow()
+    if (this.tk) this.untalk(); let f = this.figs[p], own = !!f; if (!f) { f = figure(p, g); f.userData.id = p; this.S.add(f) } const Z = 70
+    this.tk = { p, f, own, pos: f.position.clone(), rot: f.rotation.clone(), sh: f.userData.sh.visible, a: new Actor(f) }; this.aside([2.9, 4.3, Z + 4.4], [0, 1.25, Z], 120, Z)
+    this.an = this.an.filter(a => a.id !== 'F' + p); f.visible = true; f.position.set(0, 0, Z); f.rotation.set(0, .2, 0); const y = f.userData.eye - .2; Object.assign(this.w, { tx: 0, ty: y - .16, tz: Z, d: this.G.cam.aspect < 1 ? 4.1 : 3.4, az: -.12, el: .02 }); Object.assign(this.o, this.w); this.o.d += .8; this.focus = .62; this.rim.intensity = 1.9; this.dirty = 1; this.shadow()
   }
-  untalk() { const k = this.tk; if (!k) return; this.tk = null; this.root.visible = true; this.benchG.visible = k.bv; this.winM.visible = k.wv; for (const q of Object.values(this.figs)) q.visible = true; if (k.own) { k.f.position.copy(k.pos); k.f.rotation.copy(k.rot); k.f.userData.sh.visible = k.sh; k.f.visible = k.v; k.f.userData.face(k.f.userData.down ? 'dead' : 'calm') } else { this.S.remove(k.f); k.f.userData.m.dispose() } this.key.position.copy(k.k[0]); this.key.target.position.copy(k.k[1]); this.key.intensity = k.k[2]; this.winM.position.copy(k.win); this.rim.intensity = .9; this.focus = undefined; Object.assign(this.w, k.w); Object.assign(this.o, k.w); this.shadow() }
-  nod(mood) { const k = this.tk; if (!k) return; k.f.userData.face(mood || 'calm'); const r = k.f.rotation.y, to = .1 + Math.random() * .3; this.to('nod', 420, t => { if (!this.tk) return; k.f.rotation.y = lerp(r, to, ease(t)); k.f.rotation.z = Math.sin(t * Math.PI) * .045; this.dirty = 1 }) }
+  untalk() { const k = this.tk; if (!k) return; this.tk = null; for (const s of ['uL', 'uR', 'fL', 'fR', 'head']) turn(k.f, s, 0, 0, 0); k.f.userData.m.userData.u.uJaw.value = 0; if (k.own) { k.f.position.copy(k.pos); k.f.rotation.copy(k.rot); k.f.userData.sh.visible = k.sh; k.f.userData.face(k.f.userData.down ? 'dead' : 'calm') } else { this.S.remove(k.f); k.f.userData.m.dispose() } this.rim.intensity = .9; this.unaside() }
+nod(mood) { const k = this.tk; if (!k) return; k.f.userData.face(mood || 'calm'); k.a.mood(mood || 'calm') }
   // ---- picking
   ray(x, y) { const r = new T.Raycaster(); r.setFromCamera(new T.Vector2(x / this.G.w * 2 - 1, 1 - y / this.G.h * 2), this.G.cam); return r }
   scr(v) { const q = v.clone().project(this.G.cam); return [(q.x + 1) / 2 * this.G.w, (1 - q.y) / 2 * this.G.h, q.z] }
@@ -133,7 +138,7 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
   frame(ms, dt) {
     this._n = ms; this.t += dt; U.uT.value = this.t
     for (const a of this.an.slice()) { if (ms < a.t0) continue; const t = a.ms ? clamp((ms - a.t0) / a.ms, 0, 1) : 1; a.fn(t); if (t >= 1) { this.an = this.an.filter(q => q !== a); a.done?.() } }
-    for (const f of this.tick || []) f(this.t, dt)
+    for (const f of this.tick || []) f(this.t, dt); if (this.tk) { const q = this.voice?.() ?? [0, false]; this.tk.a.frame(dt, q[0], q[1]); this.dirty = 1 } this.insp?.frame(dt, this.held)
     for (const f of Object.values(this.figs)) { const u = f.userData; u.bl = (u.bl ?? Math.random() * 5) - dt; const near = this.tk?.f === f || this.fp; if (near && u.mood && !u.mood.startsWith('dead')) { const mo = u.mood.slice(0, -1); if (u.bl < 0) { u.face(mo, 1); if (u.bl < -.12) { u.bl = 2.5 + Math.random() * 4; u.face(mo, 0) } } } else if (u.bl < 0) u.bl = 3 }
     const c = this.G.cam, o = this.o, w = this.w, L = this.instant ? 1 : 1 - Math.exp(-dt * 9); for (const k in w) o[k] = lerp(o[k], w[k], L)
     const fi = this.G.fin.uniforms.foc.value
@@ -145,7 +150,7 @@ c+=fl*vec3(.5,.65,.8);c*=mull;float e=smoothstep(0.,.06,v.x)*smoothstep(1.,.94,v
       fi.set(.5 - ox / this.G.w, .5 + off / this.G.h, this.focus ?? (this.G.cam.aspect < 1 ? .44 : .5), 1); this.hideWalls(o.az)
     }
     if (this.dirty && ms - this.lastShadow > (this.G.touch ? 50 : 24)) { this.shadow(); this.lastShadow = ms; this.dirty = this.an.length ? 1 : 0 }
-    this.G.render(this.S, this.t)
+    const hud = this.hud?.frame(dt, this.t); this.G.render(this.S, this.t, hud ? this.hud : null)
   }
   hideWalls(az) { if (this.m?.left) this.m.left.visible = this.fp || az > -.5; if (this.m?.right) this.m.right.visible = this.fp || az < .5 }
   orb(o) { const t = new T.Vector3(o.tx, o.ty, o.tz); return { t, p: new T.Vector3(t.x + Math.sin(o.az) * Math.cos(o.el) * o.d, t.y + Math.sin(o.el) * o.d, t.z + Math.cos(o.az) * Math.cos(o.el) * o.d) } }
