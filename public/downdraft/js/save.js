@@ -1,10 +1,10 @@
 // Progress lives in this browser only.
-import { QUESTS, RANKS, MISSIONS } from './data.js';
+import { QUESTS, RANKS, MISSIONS } from './data.js?v=2';
 const KEY = 'downdraft.v1';
 const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
-const DEF = () => ({ cr: 1200, xp: 0, jets: ['swift'], jet: 'swift', liv: 'bare', ups: { engine: 0, frame: 0, gun: 0, rack: 0, seeker: 0, weather: 0 }, specs: ['still'], spec: 'still', done: {}, logs: [], q: [], qi: 0, daily: '', chase: 0, rush: 0, seen: 0, set: { diff: 1, sfx: .8, music: .55, style: 'drive', quality: 'auto', invert: false, assist: true, autofire: touch, shake: 1, buzz: true, fps: false, open: false, sens: 1, tier: '' } });
+const DEF = () => ({ cr: 1200, xp: 0, jets: ['swift'], jet: 'swift', liv: 'bare', ups: { engine: 0, frame: 0, gun: 0, rack: 0, seeker: 0, weather: 0 }, specs: ['still'], spec: 'still', done: {}, logs: [], q: [], qi: 0, daily: '', chase: 0, rush: 0, seen: 0, set: { diff: 1, sfx: .8, music: .55, style: 'drive', quality: 'auto', invert: false, assist: true, autofire: touch, shake: 1, buzz: true, fps: false, open: false, sens: 1, map: true, guide: 'near', calls: true, cine: true } });
 export const S = DEF();
-try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) { const d = DEF(); Object.assign(S, o); S.set = { ...d.set, ...o.set }; S.ups = { ...d.ups, ...o.ups }; } } catch { }
+try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o) { const d = DEF(); Object.assign(S, o); S.set = { ...d.set, ...o.set }; S.ups = { ...d.ups, ...o.ups }; delete S.set.tier; } } catch { }
 export function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { } }
 export function wipe() { const s = S.set; Object.assign(S, DEF()); S.set = s; quests(); save(); }
 export function quests() { while (S.q.length < 3) { let i, g = 0; do { i = (S.qi * 7 + 3 + g++) % QUESTS.length; } while (S.q.some(q => q.i === i) && g < 20); S.qi++; S.q.push({ i, p: 0 }); } }

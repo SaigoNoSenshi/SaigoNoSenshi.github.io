@@ -1,8 +1,8 @@
 // Particles, tracers, wingtip vapour, shock rings, lightning and falling weather.
-import * as THREE from './three.min.js';
-import { airMat, U, lit } from './gfx.js';
-import { scatterGeo, MAT } from './models.js';
-import { L, NX, NS } from './paths.js';
+import * as THREE from './three.min.js?v=2';
+import { airMat, U, lit } from './gfx.js?v=2';
+import { scatterGeo, MAT } from './models.js?v=2';
+import { L, NX, NS } from './paths.js?v=2';
 const V3 = THREE.Vector3, R = Math.random;
 export class Fx {
   constructor(scene) {
@@ -48,6 +48,6 @@ export class Fx {
 // trees, boulders, ice and charred trunks around the flight path, refilled as you move
 export class Scatter {
   constructor(scene) { this.sc = scene; this.N = 2600; }
-  set(kind, H, sea, dens, hmax) { if (this.m) { this.sc.remove(this.m); this.m.dispose(); this.m = null; } if (!kind || dens <= 0) return; this.H = H; this.sea = sea; this.d = dens; this.hmax = hmax; this.kind = kind; this.m = new THREE.InstancedMesh(scatterGeo(kind), MAT().plain, this.N); this.m.frustumCulled = false; this.m.count = 0; this.sc.add(this.m); this.key = null; this.M = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.E = new THREE.Euler(); }
+  set(kind, H, sea, dens, hmax) { if (this.m) { this.sc.remove(this.m); this.m.dispose(); this.m.geometry.dispose(); this.m = null; } if (!kind || dens <= 0) return; this.H = H; this.sea = sea; this.d = dens; this.hmax = hmax; this.kind = kind; this.m = new THREE.InstancedMesh(scatterGeo(kind), MAT().plain, this.N); this.m.frustumCulled = false; this.m.count = 0; this.sc.add(this.m); this.key = null; this.M = new THREE.Matrix4(); this.Q = new THREE.Quaternion(); this.E = new THREE.Euler(); }
   update(x, s) { if (!this.m) return; const C = 30, jx = Math.floor(x / C), js = Math.floor(s / 240), key = js + ':' + Math.floor(x / 240); if (key === this.key) return; this.key = key; let n = 0; const H = this.H, p = new V3(), q = new V3(); const far = 1700; for (let j = js * 8 - 6; j < js * 8 + far / C && n < this.N; j++) for (let i = jx - 26; i <= jx + 26 && n < this.N; i++) { let h = Math.imul(i, 374761393) + Math.imul(j, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); const r = ((h ^ h >>> 16) >>> 0) / 4294967296, r2 = (r * 9301.7) % 1, r3 = (r * 4177.3) % 1, r4 = (r * 713.9) % 1; const lod = (j * C - s) / far; if (r > this.d * .62 * (1 - Math.max(0, lod) * .45)) continue; const X = (i + r2) * C, S = (j + r3) * C, a = Math.min(NX - 2, Math.max(1, X / 10 + 127.5 | 0)), b = ((S / 10 | 0) % NS + NS) % NS, y = H[b * NX + a], dy = Math.abs(H[b * NX + a + 1] - H[b * NX + a - 1]) + Math.abs(H[(b + 1) % NS * NX + a] - H[((b - 1 + NS) % NS) * NX + a]); if (y < this.sea + 3 || y > this.hmax || dy > (this.kind === 'ice' ? 34 : 22) || Math.abs(X) > 1270) continue; const k = (.7 + r4 * .9) * (this.kind === 'rock' ? .5 + r4 * 2 : 1); this.E.set((r2 - .5) * .12, r3 * 6.28, (r4 - .5) * .12); this.M.compose(p.set(X, y - .8, -S), this.Q.setFromEuler(this.E), q.set(k, k * (.85 + r2 * .5), k)); this.m.setMatrixAt(n++, this.M); } this.m.count = n; this.m.instanceMatrix.needsUpdate = true; }
 }

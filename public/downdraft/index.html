@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#16283c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Downdraft">
 <link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="app.webmanifest">
-<link rel="stylesheet" href="css/game.css?v=1">
+<link rel="stylesheet" href="css/game.css?v=2">
 </head>
 <body>
 <canvas id="gl" aria-label="Flight view"></canvas>
@@ -33,10 +33,12 @@
   </div>
 </section>
 
+<button id="bRw">Rewind <b>3</b></button>
+<section id="photo" aria-label="Photo mode"><div id="phV"></div><div id="phB"><button data-p="x">Done</button><button data-p="in" aria-label="Closer">+</button><button data-p="out" aria-label="Further">−</button><button data-p="tilt">Tilt</button><button data-p="go" class="y">Take photo</button></div></section>
 <section id="sheet" class="scr"><div id="card" role="dialog" aria-modal="true"></div></section>
 <div id="wipe" aria-hidden="true"><span></span></div>
 
 <script>window.addEventListener('error', e => { const m = document.getElementById('bootmsg'); if (m && document.getElementById('boot').classList.contains('on')) m.textContent = 'Could not start: ' + (e.message || 'a file did not load') + '. Reload to try again.'; }, true);</script>
-<script type="module" src="js/main.js?v=1"></script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
