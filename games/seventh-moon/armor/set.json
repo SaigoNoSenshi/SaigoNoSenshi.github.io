@@ -1,0 +1,13 @@
+{
+ "job": "Lapu, the kampilan warrior",
+ "style": "One single isolated game armor piece, empty, with no person, no mannequin and no other objects, seen from a three-quarter front view, centered on a plain light grey background, even soft light, no cast shadow. Original design for a Visayan sea-warrior of a moonlit myth: overlapping plates of dark polished water-buffalo horn, edges of aged hammered brass, lashings of dark red abaca cord, fine carved wave and crescent lines. Realistic worn materials, sharp readable shapes, high detail. No text, no logo.",
+ "pieces": [
+  { "id": "cuirass", "faces": 14000, "prompt": "A torso cuirass of horn plates with an open neck and open armholes, hollow inside, a large brass crescent across the chest." },
+  { "id": "helm", "faces": 9000, "prompt": "An open-faced warrior helmet of horn plates with a low swept crest like a breaking wave, hollow inside, face fully open." },
+  { "id": "pauldron", "faces": 7000, "prompt": "One left shoulder guard of four overlapping curved horn plates, hollow underneath." },
+  { "id": "bracer", "faces": 5000, "prompt": "One forearm guard, a tapered open tube of horn plates with a brass rim at the wrist." },
+  { "id": "belt", "faces": 9000, "prompt": "A wide warrior's waist guard, a closed ring, with a round carved brass buckle and short hanging horn plates at both sides, hollow in the middle." },
+  { "id": "greave", "faces": 6000, "prompt": "One shin guard with a pointed knee plate, open at the back, upright." },
+  { "id": "kampilan", "faces": 9000, "prompt": "A long single-edged Philippine kampilan sword, lying straight and horizontal in full side view, blade widening toward the tip, carved dark wood hilt shaped like an open crocodile jaw, brass guard, red cord tassel." }
+ ]
+}
