@@ -1,41 +1,762 @@
 {
- "mode": "speak",
- "model": "eleven_v4",
- "maxChars": 30000,
- "settings": {
-  "stability": 0.4,
-  "similarity_boost": 0.75
- },
+ "mode": "sound",
+ "maxSeconds": 1200,
  "lines": [
   {
-   "f": "zy7ns0",
-   "w": "elder",
-   "v": "Jod6zH469kvE2qsQFKvp",
-   "t": "[warm, fussing old grandmother] You're from Payaw? With Isko? In THAT boat? Then you're either brave or you can't swim. Welcome to Tulay. Watch the third plank."
+   "f": "slash.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
+   "d": 0.9,
+   "loop": false
   },
   {
-   "f": "mq09gj",
-   "w": "dodong",
-   "v": "vy5FHcwTzRxpcxreOntL",
-   "t": "[young, excited, talking too fast] It held! Did you see that? It HELD!"
+   "f": "slash.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
+   "d": 0.9,
+   "loop": false
   },
   {
-   "f": "v374bx",
-   "w": "dodong",
-   "v": "vy5FHcwTzRxpcxreOntL",
-   "t": "[young, excited, talking too fast] It slipped! That was me! That was completely me, I'm so sorry!"
+   "f": "slash.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
+   "d": 0.9,
+   "loop": false
   },
   {
-   "f": "1ckpn5z",
-   "w": "uring",
-   "v": "J8DkQVPWPjh6B66q6Bcr",
-   "t": "[deadpan old gossip, smoky voice] Good choice. I'd have charged you more if you'd smiled."
+   "f": "slash.3",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
+   "d": 0.9,
+   "loop": false
   },
   {
-   "f": "a3s2jl",
-   "w": "elder",
-   "v": "Jod6zH469kvE2qsQFKvp",
-   "t": "[warm, fussing old grandmother] You did enough today. Eat, sleep. The boat won't leave without you."
+   "f": "heavy.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "heavy.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "heavy.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "axe.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: massive two-handed axe swing, brutal low whoosh, leather and chain rattle",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "axe.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: massive two-handed axe swing, brutal low whoosh, leather and chain rattle",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "dagger.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "dagger.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "dagger.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "hit.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "hit.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "hit.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "hit.3",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "crit.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "crit.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "crit.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "hurt.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body struck by a heavy blow, dull thud and breathless impact",
+   "d": 0.8,
+   "loop": false
+  },
+  {
+   "f": "hurt.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body struck by a heavy blow, dull thud and breathless impact",
+   "d": 0.8,
+   "loop": false
+  },
+  {
+   "f": "kill.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: monster dissolves into ash and spirit wisps, airy crumble with soft reversed tail",
+   "d": 1.4,
+   "loop": false
+  },
+  {
+   "f": "kill.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: monster dissolves into ash and spirit wisps, airy crumble with soft reversed tail",
+   "d": 1.4,
+   "loop": false
+  },
+  {
+   "f": "boom.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: enormous ground explosion, sub bass boom, rock debris scattering, long rumbling tail",
+   "d": 2.6,
+   "loop": false
+  },
+  {
+   "f": "boom.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: enormous ground explosion, sub bass boom, rock debris scattering, long rumbling tail",
+   "d": 2.6,
+   "loop": false
+  },
+  {
+   "f": "quake.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fist slams the earth, ground cracks open, stones burst upward, deep rumble",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "quake.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fist slams the earth, ground cracks open, stones burst upward, deep rumble",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "ultup.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: power charging riser, reversed cymbal and electric energy gathering, sucking inward to sudden silence",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "ultup.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: power charging riser, reversed cymbal and electric energy gathering, sucking inward to sudden silence",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "ultgo.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cinematic ultimate ability release, gigantic braam hit, shockwave and shattering air",
+   "d": 3,
+   "loop": false
+  },
+  {
+   "f": "ultgo.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cinematic ultimate ability release, gigantic braam hit, shockwave and shattering air",
+   "d": 3,
+   "loop": false
+  },
+  {
+   "f": "bowshot.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
+   "d": 0.9,
+   "loop": false
+  },
+  {
+   "f": "bowshot.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
+   "d": 0.9,
+   "loop": false
+  },
+  {
+   "f": "bowshot.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
+   "d": 0.9,
+   "loop": false
+  },
+  {
+   "f": "bowpull",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: longbow being drawn slowly, creaking wood and tightening string",
+   "d": 1,
+   "loop": false
+  },
+  {
+   "f": "arrowhit.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: arrow slams into wood and flesh, thunk with vibrating shaft",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "arrowhit.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: arrow slams into wood and flesh, thunk with vibrating shaft",
+   "d": 0.7,
+   "loop": false
+  },
+  {
+   "f": "parry.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: perfect sword parry, bright ringing steel clash with sparks and deep impact",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "parry.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: perfect sword parry, bright ringing steel clash with sparks and deep impact",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "block.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy blow blocked by a wooden and iron shield, solid clang",
+   "d": 0.8,
+   "loop": false
+  },
+  {
+   "f": "block.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy blow blocked by a wooden and iron shield, solid clang",
+   "d": 0.8,
+   "loop": false
+  },
+  {
+   "f": "dodge.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: quick cloth and air dash whoosh",
+   "d": 0.6,
+   "loop": false
+  },
+  {
+   "f": "dodge.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: quick cloth and air dash whoosh",
+   "d": 0.6,
+   "loop": false
+  },
+  {
+   "f": "perfect",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: time slows down, deep reversed whoosh into muffled heartbeat and glassy shimmer",
+   "d": 1.8,
+   "loop": false
+  },
+  {
+   "f": "level",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: triumphant level up, warm bronze gong swell, rising golden energy, sparkling tail",
+   "d": 3.2,
+   "loop": false
+  },
+  {
+   "f": "rare",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: legendary item revealed, deep bronze bell hit and shimmering magical bloom",
+   "d": 2.4,
+   "loop": false
+  },
+  {
+   "f": "launch",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body launched into the air by an uppercut, upward whoosh and impact",
+   "d": 0.9,
+   "loop": false
+  },
+  {
+   "f": "slam.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy body smashes into stone wall, cracks and dust",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "slam.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy body smashes into stone wall, cracks and dust",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "warn",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ominous danger cue, low pulsing tone swelling quickly",
+   "d": 1,
+   "loop": false
+  },
+  {
+   "f": "s_cleave",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: crescent blade of moonlight swings in a wide arc, silvery tearing whoosh with bass",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "s_rush",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: armoured shield charge, heavy running momentum whoosh ending in a metal slam",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "s_bulwark",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war shout aura, bronze shield resonance, protective golden energy wave expanding",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_split",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: sword plunged into the earth, ground splits open in a line, cracking rock and sub boom",
+   "d": 2.2,
+   "loop": false
+  },
+  {
+   "f": "s_eclipse",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: three giant blades of burning energy launched one after another, tearing roars",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_lance",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spear of fire ignites and launches, roaring flame jet and crackle",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "s_bloom",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ice erupts from the ground, crystals growing and cracking violently, frozen shimmer",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_chain",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: violent chain lightning strike, electric cracks jumping between targets, thunder tail",
+   "d": 1.8,
+   "loop": false
+  },
+  {
+   "f": "s_blink",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: magical teleport, space folds inward then pops out with airy shimmer",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "s_star",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant meteor falling from the sky, whistling roar growing louder",
+   "d": 3.4,
+   "loop": false
+  },
+  {
+   "f": "s_well",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: sacred healing water pool appears, warm deep resonance and liquid shimmer",
+   "d": 2.4,
+   "loop": false
+  },
+  {
+   "f": "s_thread",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ethereal spirit thread lashes out and tightens, ghostly string and breath",
+   "d": 1.4,
+   "loop": false
+  },
+  {
+   "f": "s_ward",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: protective barrier of seashells forms, layered hollow chimes and energy lock",
+   "d": 1.8,
+   "loop": false
+  },
+  {
+   "f": "s_reeds",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: vines and reeds burst out of the soil and wrap tightly, creaking plants",
+   "d": 1.7,
+   "loop": false
+  },
+  {
+   "f": "s_tide",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal ocean wave rises and crashes outward, roaring water and deep boom",
+   "d": 3.2,
+   "loop": false
+  },
+  {
+   "f": "s_harvest",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: berserk spinning axe whirlwind, repeated heavy blade whooshes speeding up",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_heave",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant grabs a body and hurls it, strained cloth, huge throw whoosh",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "s_fall",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: warrior leaps high into the air, rushing wind then falling fast",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "s_blood",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: blood rage awakens, pounding heartbeat and burning red energy burst",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_amok",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: frenzied flurry of savage axe blows, rapid brutal slashes and impacts",
+   "d": 2.6,
+   "loop": false
+  },
+  {
+   "f": "s_rain",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: volley of hundreds of arrows raining down and thudding into the ground",
+   "d": 2.6,
+   "loop": false
+  },
+  {
+   "f": "s_snare",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: bamboo trap springs, rope snaps tight and bends with a crack",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "s_mark",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: hunter focus lock-on, breath held, faint high tone and deep pulse",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "s_vault",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: agile backward leap, cloth flutter and wind",
+   "d": 1,
+   "loop": false
+  },
+  {
+   "f": "s_moonfall",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: one enormous arrow of moonlight released, sonic boom, beam tearing through the sky",
+   "d": 3,
+   "loop": false
+  },
+  {
+   "f": "s_fan",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fan of steel throwing knives released, many thin metallic whistles",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "s_veil",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: smoke bomb vanish, soft burst and everything turning muffled and whispery",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "s_cut",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: lightning fast dash in silence, a beat of stillness, then many delayed sword cuts burst open at once",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_venom",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: blades coated in hissing poison, bubbling acid and dark shimmer",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "s_hundred",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: time stops, dozens of razor slashes from every direction, then one final shattering cut",
+   "d": 3.4,
+   "loop": false
+  },
+  {
+   "f": "s_raise",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: the dead rise from their shadows, deep ghostly choir breath, dark energy surging upward",
+   "d": 2.6,
+   "loop": false
+  },
+  {
+   "f": "s_soulchain",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spectral iron chains shoot out and drag bodies together, ghostly metal",
+   "d": 1.7,
+   "loop": false
+  },
+  {
+   "f": "s_order",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ghost army answers a command, unison spectral roar and weapon strike",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "s_lastorder",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spirits detonate one after another in cold blue explosions, hollow wails",
+   "d": 2.2,
+   "loop": false
+  },
+  {
+   "f": "s_legion",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: an entire ghost army rises from the ground, thunderous low horn, marching spirits",
+   "d": 3.6,
+   "loop": false
+  },
+  {
+   "f": "s_swarm",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: swarm of thousands of beetles unleashed, dense aggressive insect wings buzzing past",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_rot",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cursed ground rots and bubbles, wet decay and dark hiss",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_doll",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: needle pushed through a straw doll, dry crunch and sinister stretched string",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "s_omen",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: terrifying curse released, demonic whisper cloud and reversed scream",
+   "d": 2,
+   "loop": false
+  },
+  {
+   "f": "s_plague",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: gigantic storm of black moths and insects spiralling, roaring wings and deep dread",
+   "d": 3.6,
+   "loop": false
+  },
+  {
+   "f": "m_husk.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: undead wooden ghoul growl, hoarse and hollow",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "m_husk.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: undead wooden ghoul growl, hoarse and hollow",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "m_croc.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant crocodile hiss and bellow, guttural",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "m_croc.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant crocodile hiss and bellow, guttural",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "m_horse.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: demonic horse snort and scream",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "m_horse.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: demonic horse snort and scream",
+   "d": 1.5,
+   "loop": false
+  },
+  {
+   "f": "m_small.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: small evil goblin creature cackle and chitter",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "m_small.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: small evil goblin creature cackle and chitter",
+   "d": 1.1,
+   "loop": false
+  },
+  {
+   "f": "m_roar.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal monster roar, deep layered beast, echoing valley",
+   "d": 3,
+   "loop": false
+  },
+  {
+   "f": "m_roar.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal monster roar, deep layered beast, echoing valley",
+   "d": 3,
+   "loop": false
+  },
+  {
+   "f": "m_bat.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: winged vampire creature shriek",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "m_bat.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: winged vampire creature shriek",
+   "d": 1.3,
+   "loop": false
+  },
+  {
+   "f": "m_fish",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: gurgling aquatic monster growl, wet throat",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "m_bull.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant bull demon bellow, furious snort",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "m_bull.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant bull demon bellow, furious snort",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "m_goat.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: twisted goat creature bleat turned demonic",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "m_goat.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: twisted goat creature bleat turned demonic",
+   "d": 1.2,
+   "loop": false
+  },
+  {
+   "f": "m_dragon.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
+   "d": 3.2,
+   "loop": false
+  },
+  {
+   "f": "m_dragon.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
+   "d": 3.2,
+   "loop": false
+  },
+  {
+   "f": "m_dragon.2",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
+   "d": 3.2,
+   "loop": false
+  },
+  {
+   "f": "fireball.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: large fireball launched and exploding with roaring flames",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "fireball.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: large fireball launched and exploding with roaring flames",
+   "d": 1.6,
+   "loop": false
+  },
+  {
+   "f": "lava",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: lava geyser erupting from molten rock, thick roar and spatter",
+   "d": 2.4,
+   "loop": false
+  },
+  {
+   "f": "splash.0",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge water splash and spray",
+   "d": 1.8,
+   "loop": false
+  },
+  {
+   "f": "splash.1",
+   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge water splash and spray",
+   "d": 1.8,
+   "loop": false
+  },
+  {
+   "f": "amb1",
+   "t": "Calm tropical mountain night ambience, soft wind over rice terraces, distant crickets, trickling water, no birds, no music",
+   "d": 22,
+   "loop": true
+  },
+  {
+   "f": "amb2",
+   "t": "Flooded mangrove swamp at night, frogs, insects, gentle lapping water, dripping leaves, distant creaking wood, no music",
+   "d": 22,
+   "loop": true
+  },
+  {
+   "f": "amb3",
+   "t": "Volcanic mountain at night, low rumbling earth, hissing steam vents, falling ash wind, distant lava, no music",
+   "d": 22,
+   "loop": true
+  },
+  {
+   "f": "m_title",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Majestic slow main theme, mysterious and emotional, seven moons rising over mountains, builds to a grand swell, 70 bpm.",
+   "d": 80,
+   "music": 1
+  },
+  {
+   "f": "m_z1",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Peaceful night exploration over moonlit rice terraces, tender bamboo flute melody, sparse gongs, warm strings, hopeful and a little lonely, 72 bpm, even dynamics, no big ending.",
+   "d": 110,
+   "music": 1
+  },
+  {
+   "f": "m_z2",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Eerie beautiful exploration in a glowing drowned forest, low hollow flute, water-like gong patterns, dark ambient strings, sense of wonder and danger, 66 bpm, even dynamics, no big ending.",
+   "d": 110,
+   "music": 1
+  },
+  {
+   "f": "m_z3",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Ominous exploration on a burning volcano, low throat drones, slow war drums far away, embers of melody on bowed strings, tense and grand, 68 bpm, even dynamics, no big ending.",
+   "d": 110,
+   "music": 1
+  },
+  {
+   "f": "m_fight1",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Driving battle music, fast interlocking gong ostinato, taiko and frame drums, aggressive low strings and brass stabs, 138 bpm, constant energy from the first second.",
+   "d": 80,
+   "music": 1
+  },
+  {
+   "f": "m_fight2",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Relentless dark battle music, distorted hybrid bass, pounding tribal drums, rapid bronze gong patterns, staccato strings, 146 bpm, constant energy from the first second.",
+   "d": 80,
+   "music": 1
+  },
+  {
+   "f": "m_boss1",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Epic boss battle, colossal sea serpent eating the moon, huge wordless choir, thunderous drums, brass braams, frantic gongs, tragic heroic melody, 150 bpm, intense from the first second.",
+   "d": 110,
+   "music": 1
+  },
+  {
+   "f": "m_boss2",
+   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Epic final boss battle against a seven-headed fire dragon, savage choir chants without words, massive hybrid percussion, screaming strings, bronze gongs, 156 bpm, intense from the first second.",
+   "d": 110,
+   "music": 1
   }
  ]
 }
