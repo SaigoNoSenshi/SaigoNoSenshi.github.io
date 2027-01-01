@@ -1,1 +1,611 @@
-{"mode":"probe","shared":{"filF":"gender=female&language=fil","filM":"gender=male&language=fil","youngF":"gender=female&age=young&search=cheerful%20conversational","oldF":"gender=female&age=old&search=grandmother","midM":"gender=male&age=middle_aged&search=tired%20deadpan","oldM":"gender=male&age=old&search=precise%20butler","midF":"gender=female&age=middle_aged&search=commanding%20warrior","host":"gender=female&search=elegant%20sinister%20aristocrat"}}
+{
+ "mode": "speak",
+ "model": "eleven_v4",
+ "maxChars": 30000,
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
+ "lines": [
+  {
+   "f": "1pob83h",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[hushed, uneasy] You see that? No, LOWER. On the water. That's a city. There's no island there. I've fished that water since I was nine, there's nothing there!"
+  },
+  {
+   "f": "7hjv6l",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[low, fearful] My father saw it too. He said, if you ever see Biringan, turn the boat around. And then he said, if you can't turn the boat around, don't eat anything."
+  },
+  {
+   "f": "3cwgq6",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] You're going, aren't you. I can see it in your feet. Take something to eat. I'm serious. Take a LOT to eat."
+  },
+  {
+   "f": "bngiro",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] Oh, a person! A real one! You've got mud on you! Sorry, I'm so happy about the mud. I'm Salin. I do deliveries. I just need a signature and then I can go home."
+  },
+  {
+   "f": "vypq2d",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] So it's one parcel. For the lady of the house. I've been to the door, I don't know, four times? And the doormen just smile at me and say, please, stay for dinner."
+  },
+  {
+   "f": "hv1xkx",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] And I say no thank you, I've got two more drops before five. And they say, it's always before five. Which is a weird thing to say, right?"
+  },
+  {
+   "f": "1j4h7mk",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] I think they took my parcel. Can you talk to them? You look like someone who talks to people."
+  },
+  {
+   "f": "1884r1g",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] You talked REALLY loudly. I heard it from here. They still don't have my parcel, though. Okay. It's fine. What time is it?"
+  },
+  {
+   "f": "1lhcvmy",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[puzzled, trying to laugh] My watch says ten to five. It said that when I got here. I thought it was broken, but it's ticking. Listen. It's TICKING."
+  },
+  {
+   "f": "3n6axn",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] There's a big clock on the east side. I asked Mang Tinong what it says and he wouldn't look at me. He just said, don't count the lamps, Salin."
+  },
+  {
+   "f": "wwk17s",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] There are babies crying over there, too. I don't think they're babies. Could you go and look? At the clock, I mean. Or both."
+  },
+  {
+   "f": "8qxrz8",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[frightened, small] It stopped. My watch stopped. And my knees hurt, all of a sudden. Why do my knees hurt? I'm twenty-six."
+  },
+  {
+   "f": "yhe2ka",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[formal, quietly relieved] You stopped my clock. Good. I built it. I am not proud. She wanted a clock that would be polite, so it never tells the guests they are late."
+  },
+  {
+   "f": "1m2b2hd",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] I like your kind. You are always in a hurry, and you make soup. When a guest stays too long, the mirrors keep what is left over. The years have to go somewhere."
+  },
+  {
+   "f": "1jwv02x",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] Bring me the glass. And make something at my bench, I would like to hear hammering. It is so quiet here. You have no idea how quiet."
+  },
+  {
+   "f": "1w50l02",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[very gentle, grieving] Look, here. This piece. A girl with a bicycle, and mud on her shoes. This is nineteen ninety-six. I am so sorry. You should be the one to tell her. I am a coward, and also I am a clock."
+  },
+  {
+   "f": "1ln2rdo",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[bored, going through the motions] I've got a fare. She said wait here, I'll only be five minutes. So I'm waiting. Meter's running."
+  },
+  {
+   "f": "kcifk9",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[defensive, tired, starting to admit it] I know what you're going to say. Salin told me you've got that face on. Look, I've seen the lamps. I can count. I just didn't."
+  },
+  {
+   "f": "t4ov4w",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[low, resolved] There's a laundry, out west. They wash what people came in. If it's true, our things are there. You go. I have to stay with the car. And hey. The rice is black in there. Burn what you find."
+  },
+  {
+   "f": "1xs5ls6",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[stunned, voice thinning] That's my shirt. My wife ironed that. Look at the collar, she always does that with the collar. So, uh. How long? No. Don't tell me. Let me turn off the meter first."
+  },
+  {
+   "f": "wagjo7",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[flat, holding herself together] Boyet told me. He thinks he told me gently."
+  },
+  {
+   "f": "wl9ynj",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[breaking, trying to keep her voice even] My daughter was four. I had a cake on the back of the bike. It wasn't for work, it was for her. That's the one thing I didn't put on the list. I keep thinking, it's still on the bike."
+  },
+  {
+   "f": "l1bhpw",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[hard, determined] I want my parcel back. The Valet's got it, he keeps what people leave. I'm a courier. I've never lost one. I'm not starting today, whatever day it is."
+  },
+  {
+   "f": "1ro7yi0",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[quiet, proud, tearful] It's still tied. That's my knot. I'm going to deliver this. I'm going to knock on that door and she's going to SIGN for it."
+  },
+  {
+   "f": "1m2yue8",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[quiet, sad] I looked at who it's from. You're not supposed to. It's from her. She sent it to herself. It's empty. She just wanted somebody to come to the door."
+  },
+  {
+   "f": "1l55hrb",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[wry, bitter] Don't feel sorry for her. I do, and look where it got me."
+  },
+  {
+   "f": "jeu9k7",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[urgent, practical] When she's polite, move. When she offers you something, move faster. And if you hear the clock, jump. I'll be at the boat with Boyet, and we're leaving today. I've decided it's today."
+  },
+  {
+   "f": "127xnpe",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[overjoyed, out of breath, laughing and crying] The lamps went out. All of them. Look, you can see the actual stars! It's Tuesday! I don't know why, it just feels like a Tuesday."
+  },
+  {
+   "f": "13lwgfr",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[awed, scared, hopeful] She's thirty-four now. My daughter. She's older than me. What do I even bring? No, don't tell me. I know a place. I'm going to be late with a cake."
+  },
+  {
+   "f": "wx7dy5",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] Sit, hija, hijo, whichever you are, my eyes are terrible. Did you eat? From out THERE? Good. Then you can have half of this."
+  },
+  {
+   "f": "1quxxok",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] I've been here longer than any of them, and I've never touched a grain. I brought rice from home. I make it last. One spoon a day, and I chew very slowly."
+  },
+  {
+   "f": "9tlb0p",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] But those little ones with the teeth keep coming for it. Ten of their milk teeth, please. I'm going to string them where the others can see."
+  },
+  {
+   "f": "ef88qm",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] Very pretty! Like a little fence. Here. No, take it. I've been saving the egg for someone who'd appreciate it."
+  },
+  {
+   "f": "ujuxlf",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[sad, practical] There's a big one. In the nursery. It was somebody's, once, they all were. That one remembers, and it's angry about it."
+  },
+  {
+   "f": "ne6apt",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[distant, remembering] It carries a rattle. Gold. I know that rattle. I was the nursemaid here, before I learned to keep my mouth shut and bring my own lunch."
+  },
+  {
+   "f": "u4ttwu",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] Be quick with it. Don't be cruel. And bring me the rattle, I want to hold it for a minute."
+  },
+  {
+   "f": "15g9xel",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[lullaby soft, tearful] Shh, shh. There. It's the sound they liked, you know. Not the song. They never liked my singing. Thank you. I'll sit with this a while."
+  },
+  {
+   "f": "xep8g5",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] The guests arrive with luggage. They do not leave with it. They do not leave. So there is a great deal of luggage."
+  },
+  {
+   "f": "122jk4r",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] I am supposed to throw it away. I have been putting it in boxes instead. Please do not tell anyone, I have a reputation."
+  },
+  {
+   "f": "wpboov",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] Open five. Tell me what is inside. I have been guessing for eighty years and I would like to know if I am any good at it."
+  },
+  {
+   "f": "idz1zq",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[delighted, wondering] A football. A wedding dress. Forty tins of sardines! I guessed a trombone. I have never once been right. It is wonderful."
+  },
+  {
+   "f": "11gaqjf",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] I want to see if the engine still turns. I can't do it with those glass things floating over the road. I keep seeing myself in them, and I look tired."
+  },
+  {
+   "f": "fmb1cb",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] So do me a favour. Fifteen. Just along the avenue. You break them, I'll warm her up."
+  },
+  {
+   "f": "yq3gsp",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] I'll take you anywhere you want after. First ride's free. Second ride, we'll talk."
+  },
+  {
+   "f": "170dfvo",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[ecstatic, disbelieving] Hear that? HEAR that? First try! Thirty years in the damp and she starts first try! They don't make them like this. They really don't, do they. They probably don't."
+  },
+  {
+   "f": "ez1ei1",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] If anyone asks, I'm early."
+  },
+  {
+   "f": "zdq5bn",
+   "w": "salin",
+   "v": "BtcCEANLn920ZIoN9grW",
+   "t": "[bright, friendly, hurried young courier, making light of it] I've still got two more drops. It's fine. They'll understand. It's fine."
+  },
+  {
+   "f": "sgea7s",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] It is a quarter past something. That is the best I can do."
+  },
+  {
+   "f": "1tldy70",
+   "w": "tinong",
+   "v": "7Cug2nNDOFy2owR0xckJ",
+   "t": "[precise, formal, gentle, melancholy clockmaker] Your kind make such loud tools. Please, continue."
+  },
+  {
+   "f": "v6nuz1",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] Where to? No, wait. I'm taken. I'm pretty sure I'm taken."
+  },
+  {
+   "f": "1xwe8yi",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] Nice boat. Does it do airport runs?"
+  },
+  {
+   "f": "qtrwue",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[tough, dry, commanding older warrior] Both doors are still there. They don't go anywhere. You do."
+  },
+  {
+   "f": "1x3du5v",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[tough, dry, commanding older warrior] Kidlat told you there were four of us? Did he say I was the good one? He didn't. He wouldn't."
+  },
+  {
+   "f": "1tk4lft",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] Did you eat? From out there?"
+  },
+  {
+   "f": "1af4e7t",
+   "w": "amparo",
+   "v": "A0g6t0RQc9zkMPsGNEIG",
+   "t": "[very old, warm, sly, unhurried] It smells wonderful, doesn't it? That's how you know."
+  },
+  {
+   "f": "s6imx7",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Now hold on. I've crossed this water my whole life and that wasn't there. Keep your lunch where you can see it!"
+  },
+  {
+   "f": "14258u",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] You were gone a good while. Or a minute. My stew's still hot, so I'm going to say a minute."
+  },
+  {
+   "f": "1q9286j",
+   "w": "dona",
+   "v": "ksryVoNAGZT8GxWCTiVm",
+   "t": "[gracious, delighted, hungry for company] You came. Oh, you came all the way to the door! Sit, sit. You must be starving. You're not leaving until you've eaten something."
+  },
+  {
+   "f": "v3kzvs",
+   "w": "dona",
+   "v": "ksryVoNAGZT8GxWCTiVm",
+   "t": "[gracious, silky, too polite, quietly menacing] Back so soon? I kept your chair warm. I kept everyone's chair warm."
+  },
+  {
+   "f": "1vjpwtu",
+   "w": "dona",
+   "v": "ksryVoNAGZT8GxWCTiVm",
+   "t": "[hurt, dangerous] You haven't touched your plate."
+  },
+  {
+   "f": "j0258a",
+   "w": "dona",
+   "v": "ksryVoNAGZT8GxWCTiVm",
+   "t": "[screaming politely, losing control] Nobody leaves before the cake."
+  },
+  {
+   "f": "9h5kee",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] I can't leave the car. But if you're walking anyway, there's some trouble on the road."
+  },
+  {
+   "f": "wg1547",
+   "w": "boyet",
+   "v": "VzHuKGjObzRQbWeN6XG5",
+   "t": "[tired, deadpan taxi driver, good-natured] Nice. Clear run. I'd give you a receipt but the printer thinks it's 1996."
+  },
+  {
+   "f": "felr0g",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[dry amusement] So Kidlat's still alive. Does he still shout again? He shouted it at me for six years. I was the third one to reach twenty. I'm the only one who reached forty."
+  },
+  {
+   "f": "11h8qd5",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[serious, old pain] He taught you one way to do it. That's all he had. There are two. There are always two, and you have to walk away from one of them, and nobody tells you how much that hurts."
+  },
+  {
+   "f": "ymoqql",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[commanding, low] Touch the mirror and pick. Somebody will come out of the other door. That's the you who chose differently. They'll be very good. Be better."
+  },
+  {
+   "f": "1ywo5op",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[gentle, respectful] You looked back at the other door. Good. Everybody does. Kidlat looked back for so long he missed dinner."
+  },
+  {
+   "f": "75x1o1",
+   "w": "amihan",
+   "v": "KzAyD2tTf9r77ytc2bYC",
+   "t": "[tough, dry, commanding older warrior] If you ever can't sleep for wondering, come back. I can open it again. It isn't free, but it isn't locked."
+  },
+  {
+   "f": "1mhn7pm",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[calm, quiet certainty] Guardian. Yeah. I was already doing that. Now it's official."
+  },
+  {
+   "f": "1ymwdeo",
+   "w": "warriorM",
+   "v": "cWp9JnUjm1q5tyh8NXZI",
+   "t": "[calm, surprised at himself] Warlord. People keep following me anyway. I might as well know where I'm going."
+  },
+  {
+   "f": "gfenk7",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[grinning, cracking knuckles] Guardian! So they hit me, and then THEY fall down? I love it here!"
+  },
+  {
+   "f": "bw39uh",
+   "w": "warriorF",
+   "v": "xkdepimrEiIB4ANN0Rqc",
+   "t": "[loud, delighted] I get a FLAG? I get a flag! Everybody look at my flag!"
+  },
+  {
+   "f": "1rmzv3h",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[vain, thrilled] Stormcaller. Finally, a sky with some taste."
+  },
+  {
+   "f": "8fjtd4",
+   "w": "wizardM",
+   "v": "yKNO4DAfd907Akey1wDE",
+   "t": "[dramatic, then uneasy] Voidmage. I look incredible in black. It's looking back, though. Is it meant to look back?"
+  },
+  {
+   "f": "19cevp5",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[deadpan, electric] The storm was going to happen. Now it asks me first."
+  },
+  {
+   "f": "4a0pqw",
+   "w": "wizardF",
+   "v": "3YMJvGH8HlrOcHJkHNKl",
+   "t": "[very quiet] There's nothing in there. I checked. It's restful."
+  },
+  {
+   "f": "1v2egt0",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[relaxed, warm] Lifekeeper. Nobody goes under on my watch. That's it. That's the whole speech."
+  },
+  {
+   "f": "skmdpb",
+   "w": "shamanM",
+   "v": "XmtRGley2uf49UYUk2NR",
+   "t": "[half laughing] You want me to hit people with a song? Okay. I know some bad ones."
+  },
+  {
+   "f": "tqbalq",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[bright, motherly, firm] Lifekeeper. Good. Now eat something, all of you, you look terrible."
+  },
+  {
+   "f": "12qumwf",
+   "w": "shamanF",
+   "v": "6LW3c1KIrbSiLq6DZ0tr",
+   "t": "[warm, rising, fierce] They taught me that song to put babies to sleep. Let's see who else it works on."
+  },
+  {
+   "f": "v4bpoj",
+   "w": "berserkerM",
+   "v": "Ye1MpqqwU4fY5iXl4rqN",
+   "t": "[soft, a little ashamed] It's only mine if I spill it. Sorry. That came out wrong."
+  },
+  {
+   "f": "1bkzdp9",
+   "w": "berserkerM",
+   "v": "Ye1MpqqwU4fY5iXl4rqN",
+   "t": "[gentle, awed] I feel really tall. Is this what it's like? I should be careful with doors."
+  },
+  {
+   "f": "1b8tffn",
+   "w": "berserkerF",
+   "v": "WWjStfhmh4HIKlVxkeVK",
+   "t": "[bubbly, cheerful] Oh, it's so RED! It goes with everything!"
+  },
+  {
+   "f": "1dx7s0f",
+   "w": "berserkerF",
+   "v": "WWjStfhmh4HIKlVxkeVK",
+   "t": "[sweet, excited] I can pick up the GROUND! Hold on, hold on, who wants it?"
+  },
+  {
+   "f": "17kfyhi",
+   "w": "marksmanM",
+   "v": "1df1PgQ3nBT4ttezcs4Z",
+   "t": "[flat] One shot. Good. Arrows are expensive."
+  },
+  {
+   "f": "1p5ltfn",
+   "w": "marksmanM",
+   "v": "1df1PgQ3nBT4ttezcs4Z",
+   "t": "[flat, slowly softening] It's a hawk. It landed on me. I'm not going to name it. Her name's Biscuit."
+  },
+  {
+   "f": "iedj9h",
+   "w": "marksmanF",
+   "v": "1y13AZVBVdi3UwMhDhaI",
+   "t": "[low, steady] Breathe in. That's when it's already over."
+  },
+  {
+   "f": "rhjc3i",
+   "w": "marksmanF",
+   "v": "1y13AZVBVdi3UwMhDhaI",
+   "t": "[low, fond] She's been following me since the terraces. I thought I was tracking her."
+  },
+  {
+   "f": "j49gmj",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[soft, courteous] I'd like it to be quick, for everybody. I think that's only polite."
+  },
+  {
+   "f": "ihx3hf",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[soft, curious] Excuse me. Which of us were you looking for?"
+  },
+  {
+   "f": "ypfoi1",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[quick, whispering, cheeky] They won't even get to say ow. I checked."
+  },
+  {
+   "f": "1f186n4",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[giggling, whispering] There's two of me! Oh, we are going to steal SO much."
+  },
+  {
+   "f": "1n5u7q0",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[gravelly, moved] More of you. All right. Fall in, there's room. There's always room."
+  },
+  {
+   "f": "ps43u5",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[grave, old] Somebody has to go and collect them. I'd rather it was me than somebody who didn't know their names."
+  },
+  {
+   "f": "b512jx",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[crisp, pleased] Six! Now we can do proper rows."
+  },
+  {
+   "f": "1lpwy4a",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[brisk, then quietly sad] Right. Names, please. One at a time. I'm writing them down, don't push."
+  },
+  {
+   "f": "bx7ofs",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[eager, soft, delighted] They want a house! I'm going to build them a little house!"
+  },
+  {
+   "f": "1gwyq9p",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[soft, fascinated] I rolled it, and it was bad. Then I rolled it again, and it was bad for somebody else."
+  },
+  {
+   "f": "1m2pxhm",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sugary] It's only a small nest, neighbor. You won't even notice until Thursday."
+  },
+  {
+   "f": "17b5aam",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sweet, dangerous] Nobody's unlucky, dear. Somebody just keeps a list."
+  }
+ ]
+}
