@@ -1,7 +1,7 @@
 import{MeshoptSimplifier}from'meshoptimizer/simplifier';
 export const lodReady=()=>MeshoptSimplifier.ready;
 import*as T from'three/webgpu';import*as N from'three/tsl';import*as BGU from'three/addons/utils/BufferGeometryUtils.js';
-import{SIZE,N as GN,CELL,H,MASK,height,slope,maskAt,pathDist,PADS,ARENA,PATH}from'./terrain.js';import{A}from'./assets.js';import{rng,clamp,lerp,noise,ss}from'./util.js';
+import{SIZE,N as GN,CELL,H,MASK,LAND,height,slope,maskAt,pathDist,PADS,ARENA,PATH}from'./terrain.js';import{A}from'./assets.js';import{rng,clamp,lerp,noise,ss}from'./util.js';
 const{vec2,vec3,vec4,float,texture,positionWorld,positionLocal,normalWorld,normalLocal,cameraPosition,attribute,uniform,mix,smoothstep,sin,cos,fract,floor,time,uv,Fn,normalize,dot,pow,max,min,abs,transformNormalToView,color,mx_noise_float,mx_fractal_noise_float,positionGeometry,normalGeometry,instanceIndex,hash,step,length,exp,clamp:nclamp}=N;
 export const MOON=new T.Vector3(.10,.235,-1).normalize();
 export const OPT={light:false};export const U={player:uniform(new T.Vector3()),wind:uniform(1),grade:uniform(0),danger:uniform(0),six:uniform(0),bite:uniform(0),red:uniform(0),dim:uniform(1)};// six: how lit the sixth moon is, bite: how much of it is gone, red: eclipse colour
@@ -37,9 +37,11 @@ export function sky(){
 export function fogNode(){return Fn(([col])=>{const v=positionWorld.sub(cameraPosition);const d=length(v);const dir=v.div(max(d,.001));const f=float(1.).sub(exp(d.mul(-.0021)));const low=float(1.).sub(exp(d.mul(-.0075))).mul(exp(max(positionWorld.y.sub(1.),0.).mul(-.055))).mul(.72);const k=nclamp(max(f,low),0.,.97);
   return mix(col,skyColor(normalize(vec3(dir.x,max(dir.y,.015),dir.z))),k)})}
 let hTex,mTex;
-export function dataTex(){const n=GN+1;const f=new Float32Array(n*n*4);for(let i=0;i<n*n;i++){f[i*4]=H[i];f[i*4+3]=1}const half=new Uint16Array(n*n*4);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(f[i]);
+export function dataTex(){const n=GN+1;const f=new Float32Array(n*n*4);for(let i=0;i<n*n;i++){f[i*4]=H[i];f[i*4+1]=LAND.flow?LAND.flow[i]/255:0;f[i*4+2]=LAND.ao?LAND.ao[i]/255:1;f[i*4+3]=LAND.sh?LAND.sh[i]/255:1}const half=new Uint16Array(n*n*4);for(let i=0;i<half.length;i++)half[i]=T.DataUtils.toHalfFloat(f[i]);
  hTex=new T.DataTexture(half,n,n,T.RGBAFormat,T.HalfFloatType);mTex=new T.DataTexture(MASK,n,n,T.RGBAFormat,T.UnsignedByteType);for(const t of[hTex,mTex]){t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true}}
 const toUV=p=>p.div(SIZE).add(.5).mul(GN/(GN+1)).add(.5/(GN+1));
+// The seventh moon mirrored in still or moving water: disc, halo and a broken path of light.
+const moonMirror=(nw,soft)=>{const v=normalize(positionWorld.sub(cameraPosition));const r=N.reflect(v,nw);const m=dot(r,moonDir);const f=pow(max(float(1.).sub(max(dot(v.negate(),nw),0.)),0.),5.).mul(.94).add(.06);return vec3(.96,.93,.84).mul(smoothstep(.9855-soft,.9855+soft*.4,m).mul(1.25)).add(vec3(.55,.66,.85).mul(pow(max(m,0.),48.)).mul(.5)).mul(f).mul(U.dim)};
 export function terrainMesh(){
  const g=new T.PlaneGeometry(SIZE,SIZE,GN,GN);g.rotateX(-Math.PI/2);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,H[i]);
  const ix=g.index.array;for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){const k=(j*GN+i)*6,a=j*(GN+1)+i;ix[k]=a;ix[k+1]=a+GN+1;ix[k+2]=a+1;ix[k+3]=a+GN+1;ix[k+4]=a+GN+2;ix[k+5]=a+1}
@@ -50,27 +52,33 @@ export function terrainMesh(){
  const grass=mix(vec3(lum(g1)),g1,.62).mul(vec3(.86,1.02,.94));const dirt=texture(x.Ground023_C,xz.mul(.2)).rgb.mul(vec3(1.0,.92,.86));
  const pv=texture(x.PavingStones046_C,xz.mul(.24)).rgb.mul(vec3(.84,.8,.78));
  const tri=(t,s)=>{const w=pow(abs(gn),vec3(4.));const n=w.div(w.x.add(w.y).add(w.z));return texture(t,wp.zy.mul(s)).mul(n.x).add(texture(t,wp.xz.mul(s)).mul(n.y)).add(texture(t,wp.xy.mul(s)).mul(n.z))};
- const rk=tri(x.Rock051_C,.13).rgb;const moss=smoothstep(-.1,.5,mx_noise_float(wp.mul(.22)));const rock=mix(vec3(lum(rk)).mul(vec3(.82,.84,.9)),grass.mul(.9),moss.mul(.42));
+ const rk=tri(x.Rock051_C,.13).rgb;const moss=smoothstep(-.1,.5,mx_noise_float(wp.mul(.22)));const by=OPT.light?wp.y.add(sin(xz.x.mul(.031)).add(sin(xz.y.mul(.027))).mul(5.)):wp.y.add(mx_noise_float(vec3(xz.mul(.016),2.)).mul(9.)).add(mx_noise_float(vec3(xz.mul(.09),5.)).mul(1.6));const band=sin(by.mul(.62)).mul(.5).add(sin(by.mul(1.9).add(1.3)).mul(.28)).add(.5);const rf=OPT.light?texture(x.Rock051_C,wp.xy.add(wp.zy).mul(.021)).rgb:tri(x.Rock051_C,.021).rgb;
+ const rb=mix(vec3(lum(rk)),vec3(lum(rk).mul(lum(rf)).mul(3.1)),.6).mul(mix(vec3(.66,.69,.80),vec3(1.08,.96,.84),nclamp(band,0.,1.)));const rock=mix(rb,grass.mul(.9),moss.mul(.42).mul(smoothstep(.45,.75,gn.y)));
+ const ld=texture(hTex,toUV(xz)),far=smoothstep(34.,58.,length(xz.sub(U.player.xz)));
  const sand=vec3(.33,.30,.28).mul(lum(texture(x.Ground023_C,xz.mul(.12)).rgb).mul(.7).add(.72));
  const pad=smoothstep(.44,.5,mk.g.add(mx_noise_float(vec3(xz.mul(1.3),7.)).mul(.06))).mul(rockK.oneMinus());const pathK=smoothstep(.25,.75,mk.r.add(wob));const broken=smoothstep(-.35,.15,mx_noise_float(vec3(xz.mul(.14),4.)));
  let c=mix(grass,dirt,smoothstep(.62,.2,mk.b).mul(.75));c=mix(c,mix(dirt,pv,broken),pathK);c=mix(c,sand,mk.a.mul(pathK.mul(.6).oneMinus()));c=mix(c,rock,rockK);
  const edge=smoothstep(.12,.34,mk.g).mul(smoothstep(.62,.46,mk.g));c=mix(c,vec3(.05,.075,.085),pad);c=mix(c,dirt.mul(.34),edge.mul(.9));
  const wet=smoothstep(1.5,.2,wp.y);c=c.mul(mix(float(1.),.5,wet));
+ const gul=ld.g;c=mix(c,mix(dirt,vec3(lum(dirt)),.5).mul(.62),smoothstep(.35,.95,gul).mul(.6).mul(pad.oneMinus()));
+ c=c.mul(mix(float(1.),pow(ld.b,1.5),.62)).mul(mix(float(1.),mix(float(.36),1.,ld.a),far));m.aoNode=ld.b;
  m.colorNode=c;m.roughnessNode=mix(mix(float(.93),.7,pathK.mul(broken)),.045,pad).mul(mix(float(1.),.45,wet));m.metalnessNode=float(0.);
  const dn=(t,s)=>texture(t,xz.mul(s)).xyz.mul(2.).sub(1.);const n1=mix(dn(x.Grass001_N,.19),dn(x.PavingStones046_N,.24),pathK.mul(broken));const rn=tri(x.Rock051_N,.13).xyz.mul(2.).sub(1.);
  const rip=vec3(sin(xz.x.mul(2.1).add(time.mul(.9)).add(xz.y)),0.,cos(xz.y.mul(2.4).sub(time.mul(.7)).add(xz.x.mul(.7)))).mul(.012);
  const det=mix(vec3(n1.x,0.,n1.y.negate()).mul(.75),vec3(rn.x,rn.y.mul(.5),rn.x.add(rn.y).mul(.6)).mul(1.0),rockK);
- m.normalNode=transformNormalToView(normalize(mix(gn.add(det),vec3(0.,1.,0.).add(rip),pad)));
+ const rn2=OPT.light?vec3(0.):tri(x.Rock051_N,.021).xyz.mul(2.).sub(1.);const nW=normalize(mix(gn.add(det).add(vec3(rn2.x,0.,rn2.y).mul(rockK).mul(.8)),vec3(0.,1.,0.).add(rip),pad));m.normalNode=transformNormalToView(nW);m.emissiveNode=moonMirror(nW,.006).mul(pad);
  const C=8,q=GN/C,L=OPT.light?2:1,full=g.index.array,G=new T.Group();for(let cj=0;cj<C;cj++)for(let ci=0;ci<C;ci++){const ix=new Uint32Array(q*q*6/(L*L));let o=0,lo=1e9,hi=-1e9;for(let j=cj*q;j<(cj+1)*q;j++){const k=(j*GN+ci*q)*6;if(L==1){ix.set(full.subarray(k,k+q*6),o);o+=q*6}else if((j-cj*q)%2==0)for(let i=ci*q;i<(ci+1)*q;i+=2){const w=GN+1,a=j*w+i,c=a+2*w;ix[o++]=a;ix[o++]=c;ix[o++]=a+2;ix[o++]=c;ix[o++]=c+2;ix[o++]=a+2}for(let i=ci*q;i<=(ci+1)*q;i+=4){const h=H[j*(GN+1)+i];lo=Math.min(lo,h);hi=Math.max(hi,h)}}
   const cg=new T.BufferGeometry();for(const k in g.attributes)cg.setAttribute(k,g.attributes[k]);cg.setIndex(new T.BufferAttribute(ix,1));const w=SIZE/C;const c=new T.Vector3(-SIZE/2+(ci+.5)*w,(lo+hi)/2,-SIZE/2+(cj+.5)*w);cg.boundingSphere=new T.Sphere(c,Math.hypot(w/2,w/2,(hi-lo)/2+4));cg.boundingBox=new T.Box3().setFromCenterAndSize(c,new T.Vector3(w,hi-lo+8,w));const s=new T.Mesh(cg,m);s.receiveShadow=true;G.add(s)}return G}
 export function water(){
  const g=new T.PlaneGeometry(3000,3000,1,1);g.rotateX(-Math.PI/2);const m=new T.MeshStandardNodeMaterial({transparent:true});const xz=positionWorld.xz;
  const inb=step(max(abs(xz.x),abs(xz.y)),SIZE/2-2);const h=mix(float(-7.),texture(hTex,toUV(xz)).r,inb);const depth=h.negate();
- const n=(s,v,k)=>{const q=vec3(xz.mul(s).add(vec2(time.mul(v),time.mul(v*.6))),time.mul(.12));return vec2(mx_noise_float(q),mx_noise_float(q.add(19.7))).mul(k)};const dist=length(positionWorld.sub(cameraPosition));const fl=smoothstep(520.,40.,dist).mul(.8).add(.2);
- const nn=n(.16,.05,.16).add(n(.55,-.09,.10)).add(n(1.7,.14,.05)).mul(fl);
- m.normalNode=transformNormalToView(normalize(vec3(nn.x,1.,nn.y)));
- const foamN=mx_noise_float(vec3(xz.mul(.9),time.mul(.25)));const foam=smoothstep(.55,.0,depth.add(sin(time.mul(.8).add(xz.x.mul(.12))).mul(.12)).add(foamN.mul(.35)));
- m.colorNode=mix(mix(vec3(.10,.20,.24),vec3(.014,.035,.075),smoothstep(.0,4.,depth)),vec3(.75,.82,.88),foam.mul(.65));m.roughnessNode=mix(float(.075),.8,foam);m.metalnessNode=float(.05);m.opacityNode=max(smoothstep(-.02,1.6,depth).mul(.55).add(.42),foam);
+ /*waves*/const n=(s,v,k)=>{const q=vec3(xz.mul(s).add(vec2(time.mul(v),time.mul(v*.6))),time.mul(.12));return vec2(mx_noise_float(q),mx_noise_float(q.add(19.7))).mul(k)};const dist=length(positionWorld.sub(cameraPosition));const fl=smoothstep(520.,40.,dist).mul(.8).add(.2);
+ // a real sea: many crossing waves, long ones faster than short ones, each fading out before it can shimmer
+ const K=OPT.light?9:18,wr=rng(41);let hx=float(0.),hz=float(0.),hh=float(0.);const wq=xz.add(n(.045,.02,3.2));for(let i=0;i<K;i++){const t=i/(K-1),L=34*Math.pow(.55/34,t),k=6.283/L,a=-1.25+(wr()-.5)*2.3+t*.5,cx=Math.cos(a),cz=Math.sin(a),sl=.050*(1-.35*t),w=Math.sqrt(9.8*k)*.62,ph=wr()*6.28;const p=wq.x.mul(cx*k).add(wq.y.mul(cz*k)).sub(time.mul(w)).add(ph);const fa=smoothstep(L*60,L*12,dist);const c=cos(p).mul(fa).mul(sl);hx=hx.add(c.mul(cx));hz=hz.add(c.mul(cz));if(i<7)hh=hh.add(sin(p).mul(sl/k))}
+ const calm=smoothstep(-.1,2.6,depth).mul(.85).add(.15),nn=vec2(hx,hz).mul(calm);const wn=normalize(vec3(nn.x.negate(),1.,nn.y.negate()));
+ m.normalNode=transformNormalToView(wn);m.emissiveNode=moonMirror(wn,.012);
+ const foamN=mx_noise_float(vec3(xz.mul(.9),time.mul(.25)));const crest=smoothstep(.34,.62,hh).mul(smoothstep(-.1,.5,foamN)).mul(smoothstep(1.,3.,depth)).mul(.5);const foam=max(crest,smoothstep(.55,.0,depth.add(sin(time.mul(.8).add(xz.x.mul(.12))).mul(.12)).add(foamN.mul(.35))));
+ m.colorNode=mix(mix(vec3(.10,.20,.24),mix(vec3(.014,.035,.075),vec3(.03,.10,.13),smoothstep(-.1,.7,hh)),smoothstep(.0,4.,depth)),vec3(.75,.82,.88),foam.mul(.65));m.roughnessNode=mix(float(.075),.8,foam);m.metalnessNode=float(.05);m.opacityNode=max(smoothstep(-.02,1.6,depth).mul(.55).add(.42),foam);
  const s=new T.Mesh(g,m);s.receiveShadow=true;s.position.y=.0;return s}
 export function grass(count,R=84){
  const b=new T.BufferGeometry();const seg=3,pos=[],idx=[];for(let i=0;i<=seg;i++){const y=i/seg,w=(1-y*y*.92)*.5;pos.push(-w,y,0,w,y,0);if(i<seg){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}

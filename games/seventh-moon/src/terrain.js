@@ -29,9 +29,12 @@ export function rawHeight(x,z){
  const ad=Math.hypot(x-ARENA.x,z-ARENA.z)+noise(x*.07,z*.07)*2;const am=1-ss(ARENA.r,ARENA.r+10,ad);sea=lerp(sea,1.25+.16*noise(x*.13,z*.13),am);
  return sea}
 export const H=new Float32Array((N+1)*(N+1)),MASK=new Uint8Array((N+1)*(N+1)*4);
+// Eroded mountains and baked light, made by art/erode.mjs. Without the file the plain hills still work.
+export const LAND={flow:null,ao:null,sh:null};let delta=null;export function setLand(u){const S=(N+1)*(N+1);if(u.length!=S*5)return;delta=new Int16Array(S);for(let k=0;k<S;k++){const v=u[k]<<8|u[S+k];delta[k]=((v>>>1)^-(v&1))+(k%(N+1)?delta[k-1]:0)}['flow','ao','sh'].forEach((n,c)=>{const a=LAND[n]=new Uint8Array(S),o=S*(2+c);for(let k=0;k<S;k++)a[k]=(k%(N+1)?a[k-1]:0)+u[o+k]})}
 export function build(){
  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++)H[j*(N+1)+i]=rawHeight(i*CELL-SIZE/2,j*CELL-SIZE/2);
  {const B=H.slice(),W=N+1;for(let j=1;j<N;j++)for(let i=1;i<N;i++){const k=j*W+i;H[k]=(B[k]*4+(B[k-1]+B[k+1]+B[k-W]+B[k+W])*2+B[k-W-1]+B[k-W+1]+B[k+W-1]+B[k+W+1])/16}}
+ if(delta)for(let k=0;k<H.length;k++)H[k]+=delta[k]/10;
  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const x=i*CELL-SIZE/2,z=j*CELL-SIZE/2,k=(j*(N+1)+i)*4,h=H[k/4];const s=slope(x,z);
   const pd=pathDist(x,z)+noise(x*.09,z*.09)*1.4;const path=1-ss(2,4.6,pd);const flat=1-ss(.07,.34,s);
   const cx=26*Math.sin(z*.013),dx=Math.abs(x-cx);let paddy=flat*ss(-.3,-.1,noise(x*.014+40,z*.014)+.35*ss(50,90,dx))*ss(8,13,pd)*ss(14,34,dx)*(1-ss(180,215,dx))*ss(3,6,h)*(1-ss(290,320,z));

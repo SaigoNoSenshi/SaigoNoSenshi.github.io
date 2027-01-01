@@ -15,7 +15,8 @@ Browser action RPG. Zone 1, levels 1 to 20 in two chapters. Served from `public/
 - Animation: base clips must restart after an override ends and weights must sum to 1, or the hero shows the bind pose.
 - `src/auto.js`: path finding (2 m grid, A*), quest goals, auto path and auto fight. Pure logic, also drives the playtest bot, which plays every main, side and job quest.
 - `src/ui2.js`: quests, forge, materials, conversation. `src/data.js` holds items, rarity values (`RK`, `RSOCK`, `RMAX`), sets, stones, recipes and quests.
-- Voices: dialogue clips are `assets/voice/<hash of speaker + text>.mp3`. After changing any dialogue, run `voice/lines.mjs` then `voice/render.py` (paths at the top assume /tmp/tts with the sherpa-onnx Kokoro model). A line without a clip stays silent.
+- Voices: dialogue clips are `assets/voice/<hash of speaker + text>.mp3`. After changing dialogue, run `voice/eleven.mjs <out.json>` to list the lines, put that file on the `voice-lab` branch as `voice/eleven/request.json`, then `voice/master.py` trims, levels and checks the results. A line without a clip stays silent. Hero lines and voices live in `src/heroes.js`.
 - Logo, loading picture and interface frames are generated: see `art/` (Python for the shapes, `bake.mjs` for the final images).
 - The opening lives in `src/intro.js`, one entry per shot. The sky follows the camera, so moons stay put when a shot moves far from the village.
 - ElevenLabs recording runs only on the `voice-lab` branch through GitHub Actions and reads the key from the repository secret. Results land on `voice-out`.
+- Mountains, their erosion and their baked light come from `art/erode.mjs`, which writes `assets/land.bin`. Run it again after changing `src/terrain.js`.
