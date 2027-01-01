@@ -20,3 +20,4 @@ Browser action RPG. Zone 1, levels 1 to 20 in two chapters. Served from `public/
 - The opening lives in `src/intro.js`, one entry per shot. The sky follows the camera, so moons stay put when a shot moves far from the village.
 - ElevenLabs recording runs only on the `voice-lab` branch through GitHub Actions and reads the key from the repository secret. Results land on `voice-out`.
 - Mountains, their erosion and their baked light come from `art/erode.mjs`, which writes `assets/land.bin`. Run it again after changing `src/terrain.js`.
+- Physics: rules (momentum, launches, collisions, breakables) are in `src/sim.js`; bodies, planted feet, cloth and debris are in `src/physics.js`; jars and crates in `src/wares.js`, placed by `PROPS` in `src/data.js`.

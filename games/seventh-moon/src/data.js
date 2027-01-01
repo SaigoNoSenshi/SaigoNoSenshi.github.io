@@ -25,6 +25,8 @@ export const SKILLS={
  ward:{n:'Ward of Shells',i:'ward',cd:16,mp:20,d:r=>`Shields you and nearby allies for ${90+r*16}% healing power.`,m:['Sharp Shells','Attackers take damage back','Tidal Ward','Cleanses and speeds up allies']},
  reeds:{n:'Hex of Reeds',i:'reeds',cd:12,mp:20,d:r=>`Roots enemies in an area for 2.5 s, ${90+r*14}% damage, and they take 15% more.`,m:['Strangling Reeds','Keeps dealing damage','Deep Roots','They take 30% more instead']},
  tide:{n:'Tidecall',i:'tide',cd:45,mp:45,ult:1,d:r=>`A great wave: ${420+r*60}% damage to enemies, ${180+r*26}% healing to allies.`,m:['Returning Tide','The wave comes back','Low Tide','Survivors deal 25% less for 8 s']}};
+// clay jars and crates: [centre x, z, how many, spread, share that are crates]
+export const PROPS=[[-13.5,272.5,5,1.9,.5],[13.6,273.6,6,2,.3],[7.2,266.5,3,1.2,0],[11.5,286.5,5,1.8,.1],[-10.5,243.2,4,1.6,.8],[-14,253,5,2,.4],[25,262,5,2,.5],[21,-25,4,1.7,.6],[106,66,5,2.2,.3],[-99,50,5,2.2,.4],[88,-103,4,2,.1],[-12,-123,4,1.8,.5],[7,-183,4,1.5,.6],[-16,112,4,1.6,.5],[30,24,4,1.7,.4],[-142,193,4,2,.4]];
 export const MOB={
  husk:{n:'Ash Husk',hp:62,atk:11,def:4,xp:17,spd:3.5,r:.45,sight:17,scale:1.02,poise:22,card:'Husk Card',cd:'Max health +6%',cs:{hpP:6},gold:[4,9],lore:'What is left when the serpent takes the light out of a farmer.'},
  wisp:{n:'Santelmo',hp:44,atk:13,def:2,xp:20,spd:3.4,r:.5,sight:22,poise:12,ranged:1,card:'Santelmo Card',cd:'Skill damage +6%',cs:{skP:6},gold:[5,11],lore:'A drowned sailor who refuses to go out.'},
