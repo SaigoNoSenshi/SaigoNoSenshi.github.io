@@ -1,0 +1,11 @@
+import c1 from './c1.js'
+import c2 from './c2.js'
+import c3 from './c3.js'
+import c4 from './c4.js'
+import c5 from './c5.js'
+import * as b1 from './b1.js'
+import * as b2 from './b2.js'
+import * as b3 from './b3.js'
+import * as b4 from './b4.js'
+import * as b5 from './b5.js'
+export const CASES = [{ ...c1, build: b1 }, { ...c2, build: b2 }, { ...c3, build: b3 }, { ...c4, build: b4 }, { ...c5, build: b5 }]

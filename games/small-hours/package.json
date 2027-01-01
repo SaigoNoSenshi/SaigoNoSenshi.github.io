@@ -1,0 +1,17 @@
+{
+  "name": "small-hours",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/solve.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/courier-prime": "^6.0.1",
+    "@fontsource/sorts-mill-goudy": "^6.0.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "private": true,
+  "type": "module"
+}

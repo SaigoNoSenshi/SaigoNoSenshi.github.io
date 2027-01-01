@@ -1,0 +1,299 @@
+{
+"hilario": {
+"h": 1.68,
+"w": 1.12,
+"belly": 0.06,
+"outfit": "suit",
+"hairs": "slick",
+"age": 1,
+"jaw": 1.15,
+"nose": 1.15
+},
+"celia": {
+"h": 1.6,
+"outfit": "gown",
+"fem": true,
+"hairs": "waves",
+"hat": "flower",
+"arms": "hips",
+"jaw": 0.88,
+"nose": 0.85
+},
+"arturo": {
+"h": 1.72,
+"w": 0.92,
+"outfit": "suit",
+"hairs": "slick",
+"arms": "smoke",
+"jaw": 0.92
+},
+"ben": {
+"h": 1.66,
+"w": 1.05,
+"outfit": "shirt",
+"hairs": "short",
+"arms": "fold",
+"prop": "towel",
+"jaw": 1.1
+},
+"ignacio": {
+"h": 1.62,
+"w": 0.95,
+"belly": 0.03,
+"outfit": "suit",
+"hairs": "bald",
+"prop": "glasses",
+"arms": "pocket",
+"age": 1,
+"nose": 1.2
+},
+"milagros": {
+"h": 1.56,
+"w": 1.12,
+"belly": 0.03,
+"outfit": "saya",
+"fem": true,
+"hairs": "bun",
+"arms": "carry",
+"prop": "ledger",
+"age": 1,
+"jaw": 1.0
+},
+"rivas": {
+"h": 1.7,
+"w": 1.02,
+"outfit": "uniform",
+"hairs": "bald",
+"arms": "hips",
+"prop": "medals",
+"age": 1,
+"jaw": 1.08,
+"nose": 1.2
+},
+"fidel": {
+"h": 1.68,
+"w": 0.88,
+"outfit": "shirt",
+"hairs": "short",
+"arms": "carry",
+"prop": "glasses",
+"jaw": 0.9
+},
+"luz": {
+"h": 1.5,
+"w": 0.92,
+"outfit": "saya",
+"fem": true,
+"hairs": "bun",
+"arms": "clasp",
+"jaw": 0.88,
+"nose": 0.9
+},
+"violeta": {
+"h": 1.6,
+"outfit": "gown",
+"fem": true,
+"hairs": "bob",
+"arms": "chest",
+"age": 1,
+"jaw": 0.92,
+"nose": 1.0
+},
+"arnaiz": {
+"h": 1.66,
+"w": 1.15,
+"belly": 0.07,
+"outfit": "suit",
+"hairs": "slick",
+"hat": "fedora",
+"arms": "down",
+"age": 1,
+"jaw": 1.15
+},
+"leandro": {
+"h": 1.86,
+"w": 0.95,
+"outfit": "shirt",
+"hairs": "short",
+"arms": "hips",
+"jaw": 1.0,
+"nose": 1.15
+},
+"alma": {
+"h": 1.5,
+"outfit": "terno",
+"fem": true,
+"hairs": "waves",
+"arms": "clasp",
+"jaw": 0.86,
+"nose": 0.84
+},
+"gorio": {
+"h": 1.64,
+"w": 1.02,
+"outfit": "work",
+"hairs": "short",
+"hat": "cap",
+"arms": "fold",
+"jaw": 1.08,
+"nose": 1.1
+},
+"perla": {
+"h": 1.58,
+"outfit": "dress",
+"fem": true,
+"hairs": "bob",
+"arms": "down",
+"prop": "torch",
+"jaw": 0.88,
+"nose": 0.9
+},
+"julian": {
+"h": 1.7,
+"w": 1.12,
+"belly": 0.05,
+"outfit": "barong",
+"hairs": "slick",
+"arms": "down",
+"prop": "cane",
+"age": 1,
+"jaw": 1.12,
+"nose": 1.15
+},
+"ramon": {
+"h": 1.7,
+"w": 0.9,
+"outfit": "suit",
+"hairs": "slick",
+"arms": "carry",
+"prop": "glasses",
+"jaw": 0.92
+},
+"beatriz": {
+"h": 1.62,
+"outfit": "gown",
+"fem": true,
+"hairs": "bun",
+"arms": "chest",
+"jaw": 0.88,
+"nose": 0.9
+},
+"lucas": {
+"h": 1.76,
+"w": 1.06,
+"outfit": "uniform",
+"hairs": "short",
+"hat": "cap",
+"arms": "pocket",
+"jaw": 1.12,
+"nose": 1.05
+},
+"pilar": {
+"h": 1.58,
+"outfit": "habit",
+"fem": true,
+"hairs": "veil",
+"arms": "clasp",
+"age": 1,
+"jaw": 0.95
+},
+"mariano": {
+"h": 1.66,
+"w": 1.02,
+"outfit": "work",
+"hairs": "short",
+"arms": "down",
+"age": 1,
+"jaw": 1.08,
+"nose": 1.1
+},
+"isidro": {
+"h": 1.72,
+"w": 0.98,
+"outfit": "work",
+"hairs": "short",
+"hat": "straw",
+"arms": "down",
+"jaw": 1.0,
+"nose": 1.0
+},
+"severo": {
+"h": 1.7,
+"w": 1.0,
+"outfit": "barong",
+"hairs": "slick",
+"arms": "pocket",
+"jaw": 1.0,
+"nose": 1.1
+},
+"charing": {
+"h": 1.5,
+"w": 1.08,
+"belly": 0.03,
+"outfit": "saya",
+"fem": true,
+"hairs": "bun",
+"arms": "hips",
+"age": 1
+},
+"remy": {
+"h": 1.1,
+"w": 0.86,
+"outfit": "child",
+"fem": true,
+"hairs": "braids",
+"arms": "clasp",
+"jaw": 0.9,
+"nose": 0.82
+},
+"santo": {
+"h": 1.78,
+"w": 0.98,
+"outfit": "work",
+"hairs": "short",
+"hat": "halo",
+"arms": "chest",
+"prop": "spade",
+"jaw": 1.0
+},
+"remedios": {
+"h": 1.58,
+"outfit": "dress",
+"fem": true,
+"hairs": "bun",
+"arms": "clasp",
+"jaw": 0.9,
+"nose": 0.92
+},
+"tomas": {
+"h": 1.74,
+"w": 1.04,
+"outfit": "uniform",
+"hairs": "short",
+"arms": "pocket",
+"jaw": 1.1,
+"nose": 1.08
+},
+"severo2": {
+"h": 1.68,
+"w": 1.02,
+"belly": 0.03,
+"outfit": "barong",
+"hairs": "slick",
+"arms": "down",
+"prop": "cane",
+"age": 1,
+"jaw": 1.0,
+"nose": 1.15
+},
+"isidro2": {
+"h": 1.69,
+"w": 0.88,
+"outfit": "work",
+"hairs": "bald",
+"arms": "clasp",
+"age": 1,
+"jaw": 0.94,
+"nose": 1.05
+}
+}
