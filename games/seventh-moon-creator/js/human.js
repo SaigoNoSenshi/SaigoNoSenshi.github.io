@@ -71,7 +71,7 @@ export class Human {
   asymWarp(P) { const a = this.asym; if (!a) return; for (let i = 0; i < P.length; i += 3) { const x = P[i], y = P[i + 1], z = P[i + 2]; if (y < 145) continue; const f = Math.min(1, Math.max(0, (z - 2) / 6)); P[i] += a * f * (.075 * Math.exp(-(((y - 156) / 4) ** 2)) - .03 * Math.exp(-(((y - 160) / 1.6) ** 2)) * Math.exp(-((x / 2.5) ** 2))); P[i + 1] += a * f * (.045 * Math.tanh(x / 2.5) * Math.exp(-(((y - 163.4) / 2.6) ** 2)) - .055 * Math.tanh(x / 1.6) * Math.exp(-(((y - 155.6) / 1.6) ** 2))); } }
   // neck thickness: a smooth widening around the neck's own axis, shared by skin and collar. The jaw, skull and shoulders keep their shape
   neckAt(x, y, z, o) { const k = this.neck * .15; o[0] = o[1] = o[2] = 0; if (!k || y < 138 || y > 163) return; const S = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, dz = z - ((y - 147) * .4 - .5), r = Math.hypot(x, dz), w = k * S(138, 148, y) * (1 - S(149.5, 156.5, y)) * (1 - S(7.5, 13, r)); o[0] = x * w; o[2] = dz * w; }
-  setIdentity(quick) { this.once = false; this.headAt = (this.headAt || 0) + 1; // quick: while a slider is moving, hair keeps its last shape
+  setIdentity(quick) { this.formed = (this.formed || 0) + 1; this.once = false; this.headAt = (this.headAt || 0) + 1; // quick: while a slider is moving, hair keeps its last shape
     this.measureLegs(); this.head.identity(this.coef); this.ways.move(this.coef, this.reach, this.head.base); { const B = this.head.base, o = [0, 0, 0]; for (let i = 0; i < B.length; i += 3) { this.neckAt(B[i], B[i + 1], B[i + 2], o); B[i] += o[0]; B[i + 2] += o[2]; } } applyFace(this.faceT ||= faceTable(this.head.d.pos, this.head.n), this.moonFace || {}, this.head.base); this.asymWarp(this.head.base); this.shaped('head');
     const D = this.D.head;
     this.eyes[0].fit(this.pts(D.rimR, this.head.base), [-3.21, 162.5, 10.55]); this.eyes[1].fit(this.pts(D.rimL, this.head.base), [3.21, 162.5, 10.55]);
@@ -170,7 +170,7 @@ export class Human {
     let W = 0, X = 0, Y = 0; for (const [v, i] of L) { const w = Math.exp((v - best) / .12); W += w; X += w * D[i * 3]; Y += w * D[i * 3 + 1]; } if (W) this.w.spot.value.set(Math.min(20, Math.max(3, X / W + dx)), Math.min(140, Math.max(112, Y / W - .4 + dy)), 1.45);
   }
   // how far the arms are held off for these clothes
-  room(f) { const a = TOP[f.top].spread || 0, o = OUTER[f.outer]; return Math.max(o.cut ? a * .5 + o.spread : a, BOTTOM[f.bottom].spread || 0); }
+  room(f) { const a = TOP[f.top].spread || 0, o = OUTER[f.outer]; return Math.max(o.cut ? a * .5 + o.spread : a, BOTTOM[f.bottom].spread || 0, this.plated ? 9 : 0); }
   // colours and prints change without sewing anything again
   tint(c) {
     if (c) { this.paintFit?.(c); this.dyes = c; } const u = this.cu, P = this.clothes.parts, q = this.dyes, K = Object.keys(CLOTH_PARTS), C = this.dyeing ||= new THREE.Color(), soft = v => { C.set(v); const g = C.r * .3 + C.g * .59 + C.b * .11; return C.setRGB(C.r + (g - C.r) * .16, C.g + (g - C.g) * .16, C.b + (g - C.b) * .16); };
