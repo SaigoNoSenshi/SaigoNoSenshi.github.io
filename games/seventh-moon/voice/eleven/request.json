@@ -1,762 +1,1151 @@
 {
- "mode": "sound",
- "maxSeconds": 1200,
+ "mode": "speak",
+ "model": "eleven_v4",
+ "maxChars": 30000,
+ "settings": {
+  "stability": 0.4,
+  "similarity_boost": 0.75
+ },
  "lines": [
   {
-   "f": "slash.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
-   "d": 0.9,
-   "loop": false
+   "f": "1a2dfg2",
+   "w": "marikit",
+   "v": "juMopR8KoY8Z6qNKkrLM",
+   "t": "[low, worried] Look at my hand. That's ash. It's been falling on the bridge since morning, and we don't have a mountain."
   },
   {
-   "f": "slash.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
-   "d": 0.9,
-   "loop": false
+   "f": "it7ru2",
+   "w": "marikit",
+   "v": "juMopR8KoY8Z6qNKkrLM",
+   "t": "[brisk, dry, commanding boat captain] Abuhan does. It's a day north, if the wind is kind. My cousin runs the bathhouse there and she hasn't written. She ALWAYS writes. Mostly to complain."
   },
   {
-   "f": "slash.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
-   "d": 0.9,
-   "loop": false
+   "f": "t02njo",
+   "w": "marikit",
+   "v": "juMopR8KoY8Z6qNKkrLM",
+   "t": "[brisk, dry, commanding boat captain] Take the boat. Find a man called Laon, old, loud, you can't miss him. And if my cousin's alive, tell her she still owes me a pot."
   },
   {
-   "f": "slash.3",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: single fast katana sword slash through air, sharp metallic whoosh with a thin ringing tail",
-   "d": 0.9,
-   "loop": false
+   "f": "1fzu7nx",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] You're the one who killed the lake? HA! Stand up straight, let me look at you. Too thin. In my day a hero had shoulders. Sit, sit. I'm going to tell you about mine."
   },
   {
-   "f": "heavy.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
-   "d": 1.2,
-   "loop": false
+   "f": "127etut",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Seven heads. I cut off every one of them, right up there, sixty years ago. They gave me a mountain! They named it after me! And now it's growing them BACK."
   },
   {
-   "f": "heavy.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
-   "d": 1.2,
-   "loop": false
+   "f": "knjbhk",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[blustering, comic] I'd go myself. I would! It's the knee. It's both knees. It's the stairs, really."
   },
   {
-   "f": "heavy.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge heavy greatsword swing, deep air-tearing whoosh with low end weight",
-   "d": 1.2,
-   "loop": false
+   "f": "ittjdk",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Start small. The sigbin came down with the heat. Ugly things, walk backwards, smell like a boot. They've got the whole road scared."
   },
   {
-   "f": "axe.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: massive two-handed axe swing, brutal low whoosh, leather and chain rattle",
-   "d": 1.2,
-   "loop": false
+   "f": "15tsii1",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Twelve! I once did fourteen. It was raining. But twelve is good. Twelve is very good for a first day."
   },
   {
-   "f": "axe.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: massive two-handed axe swing, brutal low whoosh, leather and chain rattle",
-   "d": 1.2,
-   "loop": false
+   "f": "1j89cb3",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[dropping the act, quiet, ashamed] Can I tell you something? I've never told anybody this. I didn't do it alone."
   },
   {
-   "f": "dagger.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
-   "d": 0.7,
-   "loop": false
+   "f": "1s4dfa4",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] The night before, I went to the king of the ants. I said, please. Me! On my knees, in the dirt, to an ANT. And in the morning they were under its scales, every one of them, biting. I left that part out of the song."
   },
   {
-   "f": "dagger.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
-   "d": 0.7,
-   "loop": false
+   "f": "1d92y8u",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Go and ask him. West, the red hill. But the busaw have been digging there for bones, so clear them out first. He won't talk while somebody's eating his cousins."
   },
   {
-   "f": "dagger.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: two very fast dagger slices in quick succession, thin razor whooshes",
-   "d": 0.7,
-   "loop": false
+   "f": "dszdla",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[voice breaking, overwhelmed] He said yes? He remembered me? Ay. Sixty years. I thought he'd be dead. I thought he'd be angry. Give me a minute. It's the smoke."
   },
   {
-   "f": "hit.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
-   "d": 0.7,
-   "loop": false
+   "f": "zc1kxu",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] The bees went for the eyes. Fourteen eyes! You should have heard it scream."
   },
   {
-   "f": "hit.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
-   "d": 0.7,
-   "loop": false
+   "f": "15wfnjn",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Their terraces are past the second river. The sarangay have been tearing up the hives for the wax, for their horns, the vain things. Break some horns. Bring them to her, she likes to see that kind of thing."
   },
   {
-   "f": "hit.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
-   "d": 0.7,
-   "loop": false
+   "f": "1857i8p",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] And don't swat. Whatever happens. I swatted ONE, and she brought it up for an hour."
   },
   {
-   "f": "hit.3",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: visceral sword hit into armoured body, crunchy impact with tight low punch",
-   "d": 0.7,
-   "loop": false
+   "f": "c09poz",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] You've got one on your ear. No, leave her. That's a yes. That's how they say yes."
   },
   {
-   "f": "crit.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
-   "d": 1.2,
-   "loop": false
+   "f": "jgndby",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] You're going up there? Up UP there? Okay. Okay. Then somebody has to tell you about the eagle, and nobody else will, because it's my fault."
   },
   {
-   "f": "crit.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
-   "d": 1.2,
-   "loop": false
+   "f": "44johh",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[ashamed, rushing, near tears] I was guiding. Bone pass, last winter. The Butcher came, and I ran. And there was a nest right there, and I saw him take the egg, and I kept running. She's been circling ever since. Looking. I can't even look up anymore."
   },
   {
-   "f": "crit.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: devastating critical strike, bone crunch, metallic shing and deep sub bass drop",
-   "d": 1.2,
-   "loop": false
+   "f": "7dyq93",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[pleading, whispering] He keeps it. He likes it warm. Please. I drew you a map. My hands shook, so the rivers are a bit wiggly."
   },
   {
-   "f": "hurt.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body struck by a heavy blow, dull thud and breathless impact",
-   "d": 0.8,
-   "loop": false
+   "f": "1yg9iw6",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[stunned, tearful, full of wonder] I heard her. Just now. That wasn't the looking sound. That was the other one. I'd forgotten there was another one. Thank you. I'm going to go stand outside for a while."
   },
   {
-   "f": "hurt.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body struck by a heavy blow, dull thud and breathless impact",
-   "d": 0.8,
-   "loop": false
+   "f": "pr1bsb",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] Sixty years I've been hearing about that dragon. Every bath. Every single bath. And now he wants to send YOU up there in THAT? That's linen! Who did this to you!"
   },
   {
-   "f": "kill.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: monster dissolves into ash and spirit wisps, airy crumble with soft reversed tail",
-   "d": 1.4,
-   "loop": false
+   "f": "557amz",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] Busaw claw doesn't burn. Sigbin hide doesn't burn, it just smells. Bring me both, and make two things at my forge, whatever you like, I don't care, I need it hot."
   },
   {
-   "f": "kill.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: monster dissolves into ash and spirit wisps, airy crumble with soft reversed tail",
-   "d": 1.4,
-   "loop": false
+   "f": "1ff8f6x",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] And tell my cousin I'm not giving the pot back. It's a good pot."
   },
   {
-   "f": "boom.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: enormous ground explosion, sub bass boom, rock debris scattering, long rumbling tail",
-   "d": 2.6,
-   "loop": false
+   "f": "1gcr7s6",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] There. You could take a bath in the lava now. Don't. Somebody always asks, so I'm telling you. Don't."
   },
   {
-   "f": "boom.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: enormous ground explosion, sub bass boom, rock debris scattering, long rumbling tail",
-   "d": 2.6,
-   "loop": false
+   "f": "9n63qd",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[very quiet, no more boasting, honest] This is my sword. I know, it's small. Everybody thinks it was bigger. I've been sitting here every morning for a month, holding it, trying to get up."
   },
   {
-   "f": "quake.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fist slams the earth, ground cracks open, stones burst upward, deep rumble",
-   "d": 2,
-   "loop": false
+   "f": "1s0u43n",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[grave, urgent, tender] Listen to me now. No song. When you take a head, the others get angrier. When it breathes in, get off the line. When the whole floor glows, jump. And when you're tired, look up. You're not alone. I lied about that for sixty years, and it's the only part that matters."
   },
   {
-   "f": "quake.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fist slams the earth, ground cracks open, stones burst upward, deep rumble",
-   "d": 2,
-   "loop": false
+   "f": "1nkklm",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[soft, proud, holding back tears] Go on. I'll be right here. I'm going to tell everybody it was you."
   },
   {
-   "f": "ultup.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: power charging riser, reversed cymbal and electric energy gathering, sucking inward to sudden silence",
-   "d": 1.3,
-   "loop": false
+   "f": "1h4ktqe",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[choked with relief] You came back. I had a whole speech for if you didn't. It was a good speech. I hated it."
   },
   {
-   "f": "ultup.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: power charging riser, reversed cymbal and electric energy gathering, sucking inward to sudden silence",
-   "d": 1.3,
-   "loop": false
+   "f": "vvslxb",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[quiet, pleading, sincere] They'll want to put my name on this one too. Don't let them. Tell them about the ants. Promise me. Tell them it was the ants."
   },
   {
-   "f": "ultgo.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cinematic ultimate ability release, gigantic braam hit, shockwave and shattering air",
-   "d": 3,
-   "loop": false
+   "f": "a8brbk",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] Hello, hello, you look like a person with pockets! I'm Pila. I sell salt. I also sell maps, rope, good luck, and bad luck, but that one's for other people."
   },
   {
-   "f": "ultgo.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cinematic ultimate ability release, gigantic braam hit, shockwave and shattering air",
-   "d": 3,
-   "loop": false
+   "f": "1rd7pco",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] My whole stock is out there because something with a tail jumped on my cart. And then it licked everything. LICKED it. So I don't want that salt anymore. I want REVENGE."
   },
   {
-   "f": "bowshot.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
-   "d": 0.9,
-   "loop": false
+   "f": "1rzhhmk",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] Six hides! I'll sell them as rugs. Don't tell the rug people what it is."
   },
   {
-   "f": "bowshot.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
-   "d": 0.9,
-   "loop": false
+   "f": "1xq0gbf",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] Ooh, soft! And it only smells when it's wet. Or dry. I'll say it's perfume. Pleasure doing business, you have a very trusting face!"
   },
   {
-   "f": "bowshot.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war bow release, tight string snap and arrow hissing away",
-   "d": 0.9,
-   "loop": false
+   "f": "17d4vsn",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] I want to go back to work. I've decided. I told my wife, I'm a guide, I guide. And I got as far as the bridge, and there's this bull."
   },
   {
-   "f": "bowpull",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: longbow being drawn slowly, creaking wood and tightening string",
-   "d": 1,
-   "loop": false
+   "f": "sz2il2",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] It's not a bull. It stands up. It wears JEWELRY. Datu Ginto, they call him, he's got a gold ring in his ear and he looks at you like you owe him rent."
   },
   {
-   "f": "arrowhit.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: arrow slams into wood and flesh, thunk with vibrating shaft",
-   "d": 0.7,
-   "loop": false
+   "f": "1ld958s",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] If he wasn't there, I think I could do it. I think I could cross the bridge."
   },
   {
-   "f": "arrowhit.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: arrow slams into wood and flesh, thunk with vibrating shaft",
-   "d": 0.7,
-   "loop": false
+   "f": "15w8c40",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[small, amazed, relieved] Is that it? It's so small. I thought it was bigger. Everything was bigger. Can I keep this? I want to put it on my hat. I'm crossing that bridge tomorrow."
   },
   {
-   "f": "parry.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: perfect sword parry, bright ringing steel clash with sparks and deep impact",
-   "d": 1.3,
-   "loop": false
+   "f": "6dsu03",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] You. Dirty one. I'd offer you a bath but somebody's been sitting in my springs, and now they're cold, and there's BONES in them."
   },
   {
-   "f": "parry.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: perfect sword parry, bright ringing steel clash with sparks and deep impact",
-   "d": 1.3,
-   "loop": false
+   "f": "ajspto",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] I run a clean house! Forty years! I've thrown out drunk people, naked people, one horse. I'm not being beaten by some ghoul with a toothpick."
   },
   {
-   "f": "block.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy blow blocked by a wooden and iron shield, solid clang",
-   "d": 0.8,
-   "loop": false
+   "f": "1kdi43v",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] Fifteen of them. I want my springs back."
   },
   {
-   "f": "block.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy blow blocked by a wooden and iron shield, solid clang",
-   "d": 0.8,
-   "loop": false
+   "f": "o5qr4i",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] Feel that! That's HOT! Get in. Get IN. No charge. You're paying for the towel, though."
   },
   {
-   "f": "dodge.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: quick cloth and air dash whoosh",
-   "d": 0.6,
-   "loop": false
+   "f": "10j5u44",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[heavy, quiet] There were eight of us who went up. Did I say that? No. I never say that."
   },
   {
-   "f": "dodge.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: quick cloth and air dash whoosh",
-   "d": 0.6,
-   "loop": false
+   "f": "fbecjc",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[grieving, guilty] Seven of them are still on the mountain. We put things in the ground where they fell, in boxes, so the ash wouldn't take them. I was going to go back every year. I went back no years."
   },
   {
-   "f": "perfect",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: time slows down, deep reversed whoosh into muffled heartbeat and glassy shimmer",
-   "d": 1.8,
-   "loop": false
+   "f": "zbnd75",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[gentle, broken] If you find the boxes, open them. Don't bring me anything. Just let some air in. Tell them it's nearly over."
   },
   {
-   "f": "level",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: triumphant level up, warm bronze gong swell, rising golden energy, sparkling tail",
-   "d": 3.2,
-   "loop": false
+   "f": "1eu3ita",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[weeping softly, grateful] Isko's brother. Two girls from the coast. A cook. I don't know why he came, he was a COOK. Thank you. I'm going to put them in the song. All eight. It won't rhyme. I don't care."
   },
   {
-   "f": "rare",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: legendary item revealed, deep bronze bell hit and shimmering magical bloom",
-   "d": 2.4,
-   "loop": false
+   "f": "d3yr3u",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] Did I tell you about the third head? Sit down, this is good."
   },
   {
-   "f": "launch",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: body launched into the air by an uppercut, upward whoosh and impact",
-   "d": 0.9,
-   "loop": false
+   "f": "aiij1w",
+   "w": "laon",
+   "v": "cWPYuizBLJAZzOwhWuP6",
+   "t": "[boastful old storyteller, theatrical, warm] My knee says rain. My knee's been saying rain for eleven years."
   },
   {
-   "f": "slam.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy body smashes into stone wall, cracks and dust",
-   "d": 1.1,
-   "loop": false
+   "f": "1m1u5c7",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] Towel's two silver. Advice is free. My advice is, buy the towel."
   },
   {
-   "f": "slam.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: heavy body smashes into stone wall, cracks and dust",
-   "d": 1.1,
-   "loop": false
+   "f": "vksaq7",
+   "w": "bising",
+   "v": "TZ7BhD9tnZ1MiqZognh2",
+   "t": "[loud, brisk, no-nonsense bathhouse owner] You're dripping ash on my floor. I just did that floor."
   },
   {
-   "f": "warn",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ominous danger cue, low pulsing tone swelling quickly",
-   "d": 1,
-   "loop": false
+   "f": "18h6fvy",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] I'm fine. I'm fine! That was a goat. I know that now."
   },
   {
-   "f": "s_cleave",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: crescent blade of moonlight swings in a wide arc, silvery tearing whoosh with bass",
-   "d": 1.6,
-   "loop": false
+   "f": "79tcv0",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] Left at the burned tree. They're all burned. I see the problem."
   },
   {
-   "f": "s_rush",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: armoured shield charge, heavy running momentum whoosh ending in a metal slam",
-   "d": 1.3,
-   "loop": false
+   "f": "1uw5niy",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] Everything must go! Mostly because I have to leave before tomorrow!"
   },
   {
-   "f": "s_bulwark",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: war shout aura, bronze shield resonance, protective golden energy wave expanding",
-   "d": 2,
-   "loop": false
+   "f": "18xunmj",
+   "w": "pila",
+   "v": "67QoKHeooCWu3thgV1jt",
+   "t": "[fast cheerful street seller, mischievous] Lucky charm? Used only once! By a man who doesn't need it anymore!"
   },
   {
-   "f": "s_split",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: sword plunged into the earth, ground splits open in a line, cracking rock and sub boom",
-   "d": 2.2,
-   "loop": false
+   "f": "1a2hjbm",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Smell that? That's not cooking. Hold on to your hat, we're going to the mountain!"
   },
   {
-   "f": "s_eclipse",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: three giant blades of burning energy launched one after another, tearing roars",
-   "d": 2,
-   "loop": false
+   "f": "1eyl8v2",
+   "w": "fisher",
+   "v": "iljmMN0zl5ceRGcDsC6h",
+   "t": "[delighted old storyteller] Home it is. I've got ash in places I didn't know I had."
   },
   {
-   "f": "s_lance",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spear of fire ignites and launches, roaring flame jet and crackle",
-   "d": 1.6,
-   "loop": false
+   "f": "1e0s1vy",
+   "w": "drag",
+   "v": "1XSJXu98OIr2zutf3jHf",
+   "t": "[many voices at once, slow, ancient, amused, hungry] Another little sword. We remember little swords. Come closer. Which of us would you like to meet first?"
   },
   {
-   "f": "s_bloom",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ice erupts from the ground, crystals growing and cracking violently, frozen shimmer",
-   "d": 2,
-   "loop": false
+   "f": "1mfb4fb",
+   "w": "drag",
+   "v": "1XSJXu98OIr2zutf3jHf",
+   "t": "[many voices at once, slow, ancient, amused, hungry] Again? We grew them back for you. All seven. We practiced your name."
   },
   {
-   "f": "s_chain",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: violent chain lightning strike, electric cracks jumping between targets, thunder tail",
-   "d": 1.8,
-   "loop": false
+   "f": "tvw59z",
+   "w": "uring",
+   "v": "J8DkQVPWPjh6B66q6Bcr",
+   "t": "[deadpan old gossip, smoky voice] Work? There's always work. Something's eating my customers. Go and discuss it with them."
   },
   {
-   "f": "s_blink",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: magical teleport, space folds inward then pops out with airy shimmer",
-   "d": 1.1,
-   "loop": false
+   "f": "m4qved",
+   "w": "uring",
+   "v": "J8DkQVPWPjh6B66q6Bcr",
+   "t": "[deadpan old gossip, smoky voice] Good. Business is up. Don't ask me how I know."
   },
   {
-   "f": "s_star",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant meteor falling from the sky, whistling roar growing louder",
-   "d": 3.4,
-   "loop": false
+   "f": "12y3hvm",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] So, um, the road. There's things on the road. I'd go with you, but I'd be running."
   },
   {
-   "f": "s_well",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: sacred healing water pool appears, warm deep resonance and liquid shimmer",
-   "d": 2.4,
-   "loop": false
+   "f": "1fb8tz1",
+   "w": "gardo",
+   "v": "rhrQOclcQP65mh8J4Dke",
+   "t": "[nervous, hushed, talking himself into it] Really? All of them? Okay. Okay! I might walk to the gate today."
   },
   {
-   "f": "s_thread",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ethereal spirit thread lashes out and tightens, ghostly string and breath",
-   "d": 1.4,
-   "loop": false
+   "f": "ibyprg",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Assassin! Where did you... don't DO that! I'm an old man, I have a heart!"
   },
   {
-   "f": "s_ward",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: protective barrier of seashells forms, layered hollow chimes and energy lock",
-   "d": 1.8,
-   "loop": false
+   "f": "x1mjbh",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Twelve cuts from behind. Not the side. Behind! If they turn around and say hello, it doesn't count."
   },
   {
-   "f": "s_reeds",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: vines and reeds burst out of the soil and wrap tightly, creaking plants",
-   "d": 1.7,
-   "loop": false
+   "f": "19u920",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] I counted twelve. I only saw four of them happen. Good. Now go stand where I can see you."
   },
   {
-   "f": "s_tide",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal ocean wave rises and crashes outward, roaring water and deep boom",
-   "d": 3.2,
-   "loop": false
+   "f": "1vs8lpl",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Spiritbinder! You're dragging them around like a sack of rice! They were people!"
   },
   {
-   "f": "s_harvest",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: berserk spinning axe whirlwind, repeated heavy blade whooshes speeding up",
-   "d": 2,
-   "loop": false
+   "f": "58x120",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Call ten of them back. And before you do, think about who they were. They'll fight better for somebody who bothered to ask."
   },
   {
-   "f": "s_heave",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant grabs a body and hurls it, strained cloth, huge throw whoosh",
-   "d": 1.3,
-   "loop": false
+   "f": "1c85h0y",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] One of them saluted me on the way out. I trained him. Forty years ago. Thank you for that."
   },
   {
-   "f": "s_fall",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: warrior leaps high into the air, rushing wind then falling fast",
-   "d": 1.5,
-   "loop": false
+   "f": "pqll4g",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Hexer! Something just crawled out of your sleeve. No, don't tell me. I don't want its name!"
   },
   {
-   "f": "s_blood",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: blood rage awakens, pounding heartbeat and burning red energy burst",
-   "d": 2,
-   "loop": false
+   "f": "6mnc6i",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] Curse twenty of them. Properly! A hex is a promise, and I don't want to see you break one."
   },
   {
-   "f": "s_amok",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: frenzied flurry of savage axe blows, rapid brutal slashes and impacts",
-   "d": 2.6,
-   "loop": false
+   "f": "inlnf3",
+   "w": "mentor",
+   "v": "1o4hStdR6paTOOlAcExF",
+   "t": "[barking drill sergeant] I've got an itch I can't find. If that's you, stop it. If it's not you, then well done, and go away."
   },
   {
-   "f": "s_rain",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: volley of hundreds of arrows raining down and thudding into the ground",
-   "d": 2.6,
-   "loop": false
+   "f": "1loolqc",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[soft, courteous, unhurried] Good evening. I'm sorry, I've been standing here a while. I didn't want to interrupt."
   },
   {
-   "f": "s_snare",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: bamboo trap springs, rope snaps tight and bends with a crack",
-   "d": 1.3,
-   "loop": false
+   "f": "1n0bh0x",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[gentle, professional, precise] I work from behind. It's kinder. Shadow Step puts me there, Quiet Cut is over before they notice, and if there's a crowd, Hundred Moons. They only feel the last one."
   },
   {
-   "f": "s_mark",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: hunter focus lock-on, breath held, faint high tone and deep pulse",
-   "d": 1.3,
-   "loop": false
+   "f": "1hdejam",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[warm, sincere] I always say thank you afterwards. Manners cost nothing."
   },
   {
-   "f": "s_vault",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: agile backward leap, cloth flutter and wind",
-   "d": 1,
-   "loop": false
+   "f": "kmaiop",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[courteous] Of course. It would be my pleasure."
   },
   {
-   "f": "s_moonfall",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: one enormous arrow of moonlight released, sonic boom, beam tearing through the sky",
-   "d": 3,
-   "loop": false
+   "f": "49duvg",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[soft] Consider it done. I'll let myself out."
   },
   {
-   "f": "s_fan",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: fan of steel throwing knives released, many thin metallic whistles",
-   "d": 1.1,
-   "loop": false
+   "f": "1if8kuw",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[gentle] Certainly. Do you have a preference about how?"
   },
   {
-   "f": "s_veil",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: smoke bomb vanish, soft burst and everything turning muffled and whispery",
-   "d": 1.6,
-   "loop": false
+   "f": "1ql69rz",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[quiet, polite] It's taken care of. I closed the door behind me."
   },
   {
-   "f": "s_cut",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: lightning fast dash in silence, a beat of stillness, then many delayed sword cuts burst open at once",
-   "d": 2,
-   "loop": false
+   "f": "1j87hht",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[modest] Finished. Nobody was inconvenienced."
   },
   {
-   "f": "s_venom",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: blades coated in hissing poison, bubbling acid and dark shimmer",
-   "d": 1.5,
-   "loop": false
+   "f": "1xb8kp",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[mildly pleased] Oh. My own footsteps just disappeared."
   },
   {
-   "f": "s_hundred",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: time stops, dozens of razor slashes from every direction, then one final shattering cut",
-   "d": 3.4,
-   "loop": false
+   "f": "19vrbvx",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[soft] After you. No? Then after me."
   },
   {
-   "f": "s_raise",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: the dead rise from their shadows, deep ghostly choir breath, dark energy surging upward",
-   "d": 2.6,
-   "loop": false
+   "f": "ijkmw8",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[strained, still polite] Excuse me. That hurt."
   },
   {
-   "f": "s_soulchain",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spectral iron chains shoot out and drag bodies together, ghostly metal",
-   "d": 1.7,
-   "loop": false
+   "f": "1cwa76r",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[a sharp breath] How rude of me, to bleed on your floor."
   },
   {
-   "f": "s_order",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ghost army answers a command, unison spectral roar and weapon strike",
-   "d": 1.6,
-   "loop": false
+   "f": "9k4uym",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[apologetic] Pardon me. I'm only borrowing it."
   },
   {
-   "f": "s_lastorder",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: spirits detonate one after another in cold blue explosions, hollow wails",
-   "d": 2.2,
-   "loop": false
+   "f": "1arej9v",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[very soft, bowing] Forgive me. This won't take long."
   },
   {
-   "f": "s_legion",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: an entire ghost army rises from the ground, thunderous low horn, marching spirits",
-   "d": 3.6,
-   "loop": false
+   "f": "1ugd2ma",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[whispering] Please, hold still."
   },
   {
-   "f": "s_swarm",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: swarm of thousands of beetles unleashed, dense aggressive insect wings buzzing past",
-   "d": 2,
-   "loop": false
+   "f": "u256t2",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[to himself, folding something] There. A clean knife is a kind knife."
   },
   {
-   "f": "s_rot",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: cursed ground rots and bubbles, wet decay and dark hiss",
-   "d": 2,
-   "loop": false
+   "f": "1d0um1o",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[murmuring] I do hope I locked the gate."
   },
   {
-   "f": "s_doll",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: needle pushed through a straw doll, dry crunch and sinister stretched string",
-   "d": 1.5,
-   "loop": false
+   "f": "bqu27x",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[faint, embarrassed] I'm terribly sorry. Did I land on anything important?"
   },
   {
-   "f": "s_omen",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: terrifying curse released, demonic whisper cloud and reversed scream",
-   "d": 2,
-   "loop": false
+   "f": "1x9ilf1",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[charmed] Listen to this one! Half dead and still apologizing. Your mother raised you well, anak."
   },
   {
-   "f": "s_plague",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: gigantic storm of black moths and insects spiralling, roaring wings and deep dread",
-   "d": 3.6,
-   "loop": false
+   "f": "2fm7kk",
+   "w": "assassinM",
+   "v": "M9umV91aYFeyuewSREwA",
+   "t": "[regretful] I would have knocked. You have no door."
   },
   {
-   "f": "m_husk.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: undead wooden ghoul growl, hoarse and hollow",
-   "d": 1.3,
-   "loop": false
+   "f": "16ar9td",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[quick, cheeky, whispering] Psst. Is this your coin? It was your coin. I'm just saying, tie your pouch better."
   },
   {
-   "f": "m_husk.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: undead wooden ghoul growl, hoarse and hollow",
-   "d": 1.3,
-   "loop": false
+   "f": "1b65f7k",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[fast, gleeful] Okay so, smoke goes poof, I'm gone, you're looking left, I'm on your right, and now you've got nine knives in you. And Black Nectar on every one, which, do not lick it, I learned that."
   },
   {
-   "f": "m_croc.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant crocodile hiss and bellow, guttural",
-   "d": 1.5,
-   "loop": false
+   "f": "q5y6su",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[grinning] I've never been caught. Well, twice. But I wasn't there when they told the story."
   },
   {
-   "f": "m_croc.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant crocodile hiss and bellow, guttural",
-   "d": 1.5,
-   "loop": false
+   "f": "1bcsudf",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[quick] Easy money. There is money, right?"
   },
   {
-   "f": "m_horse.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: demonic horse snort and scream",
-   "d": 1.5,
-   "loop": false
+   "f": "13ue4pg",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[cheeky] Done. I mean, not yet. But basically."
   },
   {
-   "f": "m_horse.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: demonic horse snort and scream",
-   "d": 1.5,
-   "loop": false
+   "f": "1c4f5g8",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[whispering, excited] Ooh, sneaky one. I love a sneaky one."
   },
   {
-   "f": "m_small.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: small evil goblin creature cackle and chitter",
-   "d": 1.1,
-   "loop": false
+   "f": "vlm0sm",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[breezy] All done! Nobody saw. I checked everybody's pockets too."
   },
   {
-   "f": "m_small.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: small evil goblin creature cackle and chitter",
-   "d": 1.1,
-   "loop": false
+   "f": "1inne37",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[smug, chewing] Finished. Also I found a mango."
   },
   {
-   "f": "m_roar.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal monster roar, deep layered beast, echoing valley",
-   "d": 3,
-   "loop": false
+   "f": "vylb2o",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[thrilled whisper] Did you see how fast that was? No? Exactly."
   },
   {
-   "f": "m_roar.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: colossal monster roar, deep layered beast, echoing valley",
-   "d": 3,
-   "loop": false
+   "f": "zwrhma",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[hushed, quick] This way. Walk normal. NORMAL."
   },
   {
-   "f": "m_bat.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: winged vampire creature shriek",
-   "d": 1.3,
-   "loop": false
+   "f": "1ffdt21",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[yelping] Ow! That was my good arm!"
   },
   {
-   "f": "m_bat.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: winged vampire creature shriek",
-   "d": 1.3,
-   "loop": false
+   "f": "hhl5p5",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[panting] Okay, new plan, new plan!"
   },
   {
-   "f": "m_fish",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: gurgling aquatic monster growl, wet throat",
-   "d": 1.2,
-   "loop": false
+   "f": "1skx7dh",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[delighted gasp] Hello, gorgeous."
   },
   {
-   "f": "m_bull.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant bull demon bellow, furious snort",
-   "d": 1.6,
-   "loop": false
+   "f": "tkwe2k",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[impressed, nervous laugh] Wow. Okay. Where do you even keep your neck?"
   },
   {
-   "f": "m_bull.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: giant bull demon bellow, furious snort",
-   "d": 1.6,
-   "loop": false
+   "f": "1bim971",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[sing-song whisper] Look behind you!"
   },
   {
-   "f": "m_goat.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: twisted goat creature bleat turned demonic",
-   "d": 1.2,
-   "loop": false
+   "f": "w43olf",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[counting coins] Four, five, six... this one's fake. I made this one."
   },
   {
-   "f": "m_goat.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: twisted goat creature bleat turned demonic",
-   "d": 1.2,
-   "loop": false
+   "f": "pda6kk",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[bored] I could rob that tree. Nobody robs trees."
   },
   {
-   "f": "m_dragon.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
-   "d": 3.2,
-   "loop": false
+   "f": "189qjno",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[groaning, patting herself] Ow. Wait. Wait, where are my knives? Who took my knives?"
   },
   {
-   "f": "m_dragon.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
-   "d": 3.2,
-   "loop": false
+   "f": "tndu5r",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[dry] I did. And my spoon back, please. I saw that."
   },
   {
-   "f": "m_dragon.2",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: ancient fire dragon roar, rumbling lava breath",
-   "d": 3.2,
-   "loop": false
+   "f": "d4xgpm",
+   "w": "assassinF",
+   "v": "Za9ykNtwxZTMIlcV3AAp",
+   "t": "[bright] Ooh, a moon? How much would you take for it?"
   },
   {
-   "f": "fireball.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: large fireball launched and exploding with roaring flames",
-   "d": 1.6,
-   "loop": false
+   "f": "vstwmv",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[gravelly, clipped, old soldier] Roll call. Mendoza. Here. Castillo. Here. You're late, all of you. Dying is not an excuse."
   },
   {
-   "f": "fireball.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: large fireball launched and exploding with roaring flames",
-   "d": 1.6,
-   "loop": false
+   "f": "1pzcqt8",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[firm, commanding] What falls near me gets back up, and it gets back up on our side. I raise them, I order them, and when it's hopeless, Last Command. They know what it means. They go anyway."
   },
   {
-   "f": "lava",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: lava geyser erupting from molten rock, thick roar and spatter",
-   "d": 2.4,
-   "loop": false
+   "f": "13k9mnh",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[lower, quieter] I lost a whole company once. I don't lose people anymore. I just call them again."
   },
   {
-   "f": "splash.0",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge water splash and spray",
-   "d": 1.8,
-   "loop": false
+   "f": "1nyl1gq",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[brisk] Understood. Moving out."
   },
   {
-   "f": "splash.1",
-   "t": "High-end cinematic game sound design, dry, punchy, no music, no voice: huge water splash and spray",
-   "d": 1.8,
-   "loop": false
+   "f": "1vu30m3",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[gruff] On your feet, boys. We have work."
   },
   {
-   "f": "amb1",
-   "t": "Calm tropical mountain night ambience, soft wind over rice terraces, distant crickets, trickling water, no birds, no music",
-   "d": 22,
-   "loop": true
+   "f": "19b2h4c",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[curt] Yes. Give me the ground and the number."
   },
   {
-   "f": "amb2",
-   "t": "Flooded mangrove swamp at night, frogs, insects, gentle lapping water, dripping leaves, distant creaking wood, no music",
-   "d": 22,
-   "loop": true
+   "f": "1cys8ya",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[gruff, satisfied] Ground's ours. No losses. None that stuck."
   },
   {
-   "f": "amb3",
-   "t": "Volcanic mountain at night, low rumbling earth, hissing steam vents, falling ash wind, distant lava, no music",
-   "d": 22,
-   "loop": true
+   "f": "hkqgpl",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[steady] It's done. I'll write the names down tonight."
   },
   {
-   "f": "m_title",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Majestic slow main theme, mysterious and emotional, seven moons rising over mountains, builds to a grand swell, 70 bpm.",
-   "d": 80,
-   "music": 1
+   "f": "vtwtwx",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[grim pride] More of them can hear me now."
   },
   {
-   "f": "m_z1",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Peaceful night exploration over moonlit rice terraces, tender bamboo flute melody, sparse gongs, warm strings, hopeful and a little lonely, 72 bpm, even dynamics, no big ending.",
-   "d": 110,
-   "music": 1
+   "f": "i0tx12",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[barking] Column of two! Keep up!"
   },
   {
-   "f": "m_z2",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Eerie beautiful exploration in a glowing drowned forest, low hollow flute, water-like gong patterns, dark ambient strings, sense of wonder and danger, 66 bpm, even dynamics, no big ending.",
-   "d": 110,
-   "music": 1
+   "f": "11bfuam",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[gritting his teeth] Hold the line. Hold it!"
   },
   {
-   "f": "m_z3",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Ominous exploration on a burning volcano, low throat drones, slow war drums far away, embers of melody on bowed strings, tense and grand, 68 bpm, even dynamics, no big ending.",
-   "d": 110,
-   "music": 1
+   "f": "6zxt0x",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[wheezing] Not yet. I'm not reporting for duty yet."
   },
   {
-   "f": "m_fight1",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Driving battle music, fast interlocking gong ostinato, taiko and frame drums, aggressive low strings and brass stabs, 138 bpm, constant energy from the first second.",
-   "d": 80,
-   "music": 1
+   "f": "ht1b2b",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[dry] Supplies. Finally, somebody did his job."
   },
   {
-   "f": "m_fight2",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Relentless dark battle music, distorted hybrid bass, pounding tribal drums, rapid bronze gong patterns, staccato strings, 146 bpm, constant energy from the first second.",
-   "d": 80,
-   "music": 1
+   "f": "821bq1",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[low, steady] Company. That's the one. Nobody runs."
   },
   {
-   "f": "m_boss1",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Epic boss battle, colossal sea serpent eating the moon, huge wordless choir, thunderous drums, brass braams, frantic gongs, tragic heroic melody, 150 bpm, intense from the first second.",
-   "d": 110,
-   "music": 1
+   "f": "10xm387",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[roaring, voice breaking] On your feet! All of you! One more time!"
   },
   {
-   "f": "m_boss2",
-   "t": "Instrumental, no vocals except wordless choir. Southeast Asian mythic fantasy film score: bronze kulintang gong chimes, deep agung gongs, bamboo flute, blended with full cinematic orchestra. Epic final boss battle against a seven-headed fire dragon, savage choir chants without words, massive hybrid percussion, screaming strings, bronze gongs, 156 bpm, intense from the first second.",
-   "d": 110,
-   "music": 1
+   "f": "m7q98d",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[quietly, to no one] At ease, Castillo. You can sit. You've been standing thirty years."
+  },
+  {
+   "f": "1k0r28w",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[humming an old march] Hm. Mendoza always sang it flat."
+  },
+  {
+   "f": "r5lmm8",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[hoarse, urgent] How many did we lose? Give me the number. Don't soften it."
+  },
+  {
+   "f": "z7i7i2",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[gently] None tonight, sir. Only you fell. Put the sword down and sit, ha?"
+  },
+  {
+   "f": "fj04md",
+   "w": "spiritbinderM",
+   "v": "LBx9hD0nDyLqCrog9zzj",
+   "t": "[cold] I've buried better than you."
+  },
+  {
+   "f": "n191sq",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[crisp, bossy, unimpressed] Okay, no. You stand there. He stands there. He's dead, he goes on the left. Dead people on the left. It's not hard."
+  },
+  {
+   "f": "1goubgr",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[rapid, organizing everyone] So I pull their souls in with Soul Chains, nice and tidy, and I raise them, and then Grave Order, and everybody hits the same one at the same time. At the same time! That's called teamwork."
+  },
+  {
+   "f": "175zuhk",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[softening, a little shy] They don't have to listen to me. They just do. I think nobody's told them what to do in a long time."
+  },
+  {
+   "f": "1r2tv9x",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[brisk] Fine. I already made a list."
+  },
+  {
+   "f": "hz0w4z",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[bossy] Yes. But we're doing it my way."
+  },
+  {
+   "f": "184ww6b",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[sighing] Obviously it has to be me."
+  },
+  {
+   "f": "2pfa90",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[satisfied] Done. And it was organized."
+  },
+  {
+   "f": "czdwrb",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[brisk] Finished. Somebody thank the skeletons, they've had a long day."
+  },
+  {
+   "f": "1tbi9p5",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[delighted, then composed] Ha! I mean. Yes. As planned."
+  },
+  {
+   "f": "afmiaq",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[snapping her fingers] This way. Single file. Not you, you float."
+  },
+  {
+   "f": "12rak36",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[outraged] Excuse me! I am in the MIDDLE of something!"
+  },
+  {
+   "f": "wyrzib",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[shaky, still bossy] Somebody stand in front of me. That's an order."
+  },
+  {
+   "f": "1tnits5",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[pleased] Good. That goes in the left bag."
+  },
+  {
+   "f": "s3bh7v",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[deep breath, hands on hips] Right. Who's in charge of this thing?"
+  },
+  {
+   "f": "enojnz",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[shouting, ringing] Everybody! Up! Now!"
+  },
+  {
+   "f": "avzt59",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[to an unseen soul] No, you can't wear that. Because you died in it, that's why."
+  },
+  {
+   "f": "1vsx61g",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[writing] Tuesday, war. Wednesday, laundry."
+  },
+  {
+   "f": "sdoy4m",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[groggy, already annoyed] Who organized this? Because I have notes."
+  },
+  {
+   "f": "1katzaz",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[delighted] Oh, I like this one. Finally, somebody who can handle the council."
+  },
+  {
+   "f": "1bteo6n",
+   "w": "spiritbinderF",
+   "v": "N7i46dewZVCb3btZskAp",
+   "t": "[flat] That's stealing. Spit it out."
+  },
+  {
+   "f": "138r47p",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[eager, soft, a little too close] Hi. Don't move. You've got one on your collar. Oh, she likes you. That's rare."
+  },
+  {
+   "f": "g5nixj",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[passionate, nerdy, speeding up] So these are mambabarang beetles, and everyone says they're evil, but they're just hungry! Beetle Swarm, they eat one, then they find another. Straw Doll ties the whole group together, so I poke one and they all go ow. It's very efficient."
+  },
+  {
+   "f": "195n7kw",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[shy, hopeful] People usually leave around now. You didn't leave."
+  },
+  {
+   "f": "ho1w2k",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[bright] Oh! Yes! They'd love to get out."
+  },
+  {
+   "f": "5v4dl7",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[eager] Okay. Okay okay okay. Let me get the big jar."
+  },
+  {
+   "f": "1r73p6t",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[soft] For you? Sure. Just, don't swat anything."
+  },
+  {
+   "f": "t3idub",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[happy sigh] All eaten. I mean, all done."
+  },
+  {
+   "f": "17239e3",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[earnest] Finished. Nobody got stepped on. On our side."
+  },
+  {
+   "f": "1lkpfo",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[awed whisper] They're hatching. They're all hatching!"
+  },
+  {
+   "f": "wsgv9q",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[following something small] She says left. She's usually right. About left."
+  },
+  {
+   "f": "jgxhui",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[wincing] Ow. It's fine. They'll stitch it."
+  },
+  {
+   "f": "objs7l",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[panicked, shielding something] Careful! There's eggs in here!"
+  },
+  {
+   "f": "1lj8nhc",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[hopeful] Is there something living in it?"
+  },
+  {
+   "f": "71xpal",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[breathless wonder] Look at the size of you. What do YOU eat?"
+  },
+  {
+   "f": "67hi37",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[ecstatic] Everybody out! Dinner!"
+  },
+  {
+   "f": "8ohkgf",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[cooing] Who's a good beetle? You are. You have nine hundred brothers."
+  },
+  {
+   "f": "1dtpukq",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[counting] Forty-one, forty-two... where's forty-three? Nobody panic. Where's forty-three?"
+  },
+  {
+   "f": "1k6sxb5",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[groggy, suddenly alarmed] The jar. Did the jar break? Nobody sit down!"
+  },
+  {
+   "f": "1ogl1wj",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[faint, standing on a chair] Anak. What was in the jar?"
+  },
+  {
+   "f": "1b0mtgw",
+   "w": "hexerM",
+   "v": "gcJ0xj24aA1VFkowEjnl",
+   "t": "[fascinated] Is that a parasite, or are you just like that?"
+  },
+  {
+   "f": "gaoxjl",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sugary, warm, gossiping] Hay naku, look at you, so thin! I brought food. Don't eat that one. That one's for somebody else."
+  },
+  {
+   "f": "cjn26e",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sweetly venomous] You know how it is. They're rude to you, you smile, you pull one hair, and by Thursday everything they own is rotten. Rot for the garden, Black Omen for the nerves. And the doll, well. The doll I made myself."
+  },
+  {
+   "f": "fg8yn4",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[light, dangerous] I never raise my voice, dear. I never need to."
+  },
+  {
+   "f": "9n7le1",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sweet] Of course, dear. I know her mother."
+  },
+  {
+   "f": "1qc62cb",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[honeyed] Oh, I'd been meaning to visit them."
+  },
+  {
+   "f": "pjj8zc",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[warm] Say no more. I already have a lock of their hair."
+  },
+  {
+   "f": "1flxyvn",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[pleasantly] All settled. Terrible what happened to them. Terrible."
+  },
+  {
+   "f": "nqkylh",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sweet sigh] Done. I left flowers."
+  },
+  {
+   "f": "bnxu0f",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[fanning herself] Ay! Something in me just curdled. Lovely."
+  },
+  {
+   "f": "majx7g",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[chatty] Come, come, it's just past the well. Don't drink from the well."
+  },
+  {
+   "f": "1bu37db",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[dropping the sweetness, icy] I'll remember that."
+  },
+  {
+   "f": "6im6rx",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[pained little laugh] Oh, you'll be sorry by Thursday."
+  },
+  {
+   "f": "5omog4",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[curious, nosy] Now who would hide this? And from whom?"
+  },
+  {
+   "f": "19jk3xd",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[tutting] Such a big boy, and no manners at all."
+  },
+  {
+   "f": "x1ls27",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[softly, smiling] Everyone gets what they deserve."
+  },
+  {
+   "f": "11lkar4",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sewing] A little button here. He had blue eyes, didn't he?"
+  },
+  {
+   "f": "9x3nak",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[gossiping to herself] And I told her, if he comes home late again, just give me his sock."
+  },
+  {
+   "f": "b78i51",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[weak but sweet] Who picked me up? I'd like to know everybody's full name, please."
+  },
+  {
+   "f": "1laf2l3",
+   "w": "elder",
+   "v": "Jod6zH469kvE2qsQFKvp",
+   "t": "[quickly, to everyone] Nobody tell her your name! Hello, dear. Welcome. Soup?"
+  },
+  {
+   "f": "1hdmhrh",
+   "w": "hexerF",
+   "v": "RpIRfdddqe9C5IvXYQUa",
+   "t": "[sweetly] I'll need one of your teeth, dear. Just a small one."
   }
  ]
 }
