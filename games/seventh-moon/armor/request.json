@@ -1,1 +1,1 @@
-{ "stage": "concept", "limit": 63 }
+{"stage": "concept", "limit": 27, "only": ["cuirass", "helm", "kampilan"], "redo": ["cuirass", "helm", "kampilan"]}
