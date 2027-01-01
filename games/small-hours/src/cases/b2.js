@@ -1,4 +1,5 @@
 // Case two: Casa Milagros, a boarding house in Quiapo, on the night of a storm.
+import { paper, grey, G } from '../paper.js'
 import * as T from 'three'
 import { F, W, wall, trim, capiz, wood } from '../furn.js'
 import { rain } from '../title.js'
@@ -61,3 +62,8 @@ export function build(s, K) {
   s.drops = rain(s, 800, { a: .28 })
 }
 export function state(s, i) { const dark = i >= 2; s.setClock(s.def.mins[i]); s.light(dark ? { captain: .05, student: .32, violeta: .05, sala: .035, zaguan: .1, kitchen: .34, azotea: .8 } : { captain: 1, student: 1, violeta: 1, sala: 1, zaguan: 1, kitchen: 1, azotea: 1 }); s.flood.visible = dark; s.key.intensity = dark ? 215 : 430 }
+
+export const inspect = {
+  grey: grey('Your landlady has written to', 'the Constabulary about', 'Captain Rivas.', 'They have answered her.'),
+  will: paper([['Last Will and Testament', 110, 46, G, '#3a2016', 'center'], ['Milagros Ayala', 160, 30, G, '#3a2016', 'center'], ['I leave this house and all that', 260], ['is in it to Luz Magno,', 304], ['my daughter,', 348], ['whom I have treated as a servant', 392], ['because I was ashamed.', 436], ['M. Ayala', 590, 52, 'italic ' + G, '#22204a', 'left', 330, -.06], ['3 May 1933', 690, 26]]),
+}

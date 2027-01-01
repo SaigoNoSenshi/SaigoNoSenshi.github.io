@@ -1,4 +1,5 @@
 // Case four: the steamer Dona Isidra, lying at anchor in Manila Bay.
+import { paper, grey, G } from '../paper.js'
 import * as T from 'three'
 import { U } from '../gfx.js'
 import { Kit } from '../kit.js'
@@ -64,3 +65,8 @@ export function build(s, K) {
 }
 
 export function state(s, i) { const to = i >= 3 ? 1 : 0, a = s.sv0 ?? to; s.sv0 = to; s.to('swing', 2600, t => { const e = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2; s.swing(a + (to - a) * e) }); s.key.intensity = 300 }
+
+export const inspect = {
+  grey: grey('The bank has written to him', 'twice about your signature.', 'It will not write a third time.'),
+  policy: paper([['Oriental Mutual Life', 104, 50, G, '#1f3f5a', 'center'], ['Policy of insurance', 150, 28, 'italic ' + G, '#1f3f5a', 'center'], ['On the life of:', 250, 26], ['Beatriz Ledesma', 296, 36], ['Sum:       P40,000', 380], ['Drowning:  double', 424], ['Payable to her husband,', 510], ['Julian Ledesma', 554], ['J. Ledesma', 700, 54, 'italic ' + G, '#22204a', 'left', 300, -.05]]),
+}

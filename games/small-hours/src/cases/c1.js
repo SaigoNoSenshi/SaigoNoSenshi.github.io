@@ -1,6 +1,6 @@
-import { B, E, N } from '../logic.js'
+import { B, E, N, V } from '../logic.js'
 export default {
-  id: 1, title: 'Ten Past Twelve', place: 'Café Lucero, Escolta', date: 'Sunday, 11 July 1937', times: ['11:40', '11:50', '12:00', '12:10'], mins: [700, 710, 720, 730], victim: 'hilario',
+  id: 1, level: 'Medium', title: 'Ten Past Twelve', place: 'Café Lucero, Escolta', date: 'Sunday, 11 July 1937', times: ['11:40', '11:50', '12:00', '12:10'], mins: [700, 710, 720, 730], victim: 'hilario',
   brief: [
     { who: 'tomas', text: 'Hilario Lucero, fifty-one. He owned the café with his name over the door. His singer found him at twenty past twelve, on the floor of his office, with his head broken.' },
     { who: 'tomas', text: 'Four other people were in the building. They had all night to agree on a story and they still have four different ones.' },
@@ -17,8 +17,13 @@ export default {
     letter: { name: 'A recording company\'s letter', text: 'They are buying a song. "Bago Mag-umaga", by Hilario Lucero. But look at the back. That is the manuscript, and it is in the piano player\'s handwriting.' },
     keys: { name: 'Stains on the piano keys', text: 'Blood. On the lowest keys, and nowhere else. Whoever played last had it on his hands when he sat down.' },
     ice: { name: 'The ice seller\'s receipt', text: 'One block of ice, twelve midnight, paid in the alley. And two bottles of the house gin under the sacking, with no receipt at all.' },
+    grey: { name: 'A grey letter', need: 'event:grey', given: 1, text: 'It came on Friday, and by Sunday a man was dead. The letter e is crooked. I will remember that e.' },
     mirror: { name: 'What Ignacio saw', sight: 1, text: 'The clock is behind him. He can only see it in the mirror, and a mirror turns a clock around. The hands say ten to twelve. The mirror says ten past.' },
   },
+  events: [
+    { id: 'wife', when: B('c1'), say: [{ fig: 'tomas', who: 'tomas', text: 'We opened his safe. There is a marriage certificate in it, nine years old. Celia Vergara is not his singer. She is his wife.' }, { who: 'you', text: 'She went upstairs to ask her own husband for her wages?' }, { fig: 'tomas', who: 'tomas', mood: 'sly', text: 'And he laughed. She gets the café now, every chair in it. I only mention it.' }] },
+    { id: 'grey', when: B('a3'), give: ['grey'], say: [{ who: 'you', text: 'There is an envelope in the lining of his coat. Grey paper, typed, no name. Somebody told him about the song. Somebody wanted him to know.' }] },
+  ],
   sights: [{ who: 'ignacio', room: 'bar', yaw: Math.PI / 2 + .1, pitch: .13, fov: 46, t: 1, gives: 'mirror' }],
   lines: [
     { id: 'i1', by: 'ignacio', text: 'I sat down at the bar at half past eleven and did not get up until somebody screamed. At my age one chooses a stool and commits to it.', claim: [{ who: 'ignacio', t: [0, 1, 2, 3], room: 'bar' }] },
@@ -38,7 +43,7 @@ export default {
     { id: 'a2', by: 'arturo', text: 'Then I went back to the piano. I was playing when she screamed, and the whole house heard me. You cannot play a piano and kill a man upstairs.', claim: [{ who: 'arturo', t: [3], room: 'salon' }] },
     { id: 'a3', by: 'arturo', text: 'Hilario and I had no quarrel. Eleven years I worked for him. He loved my music.' },
     { id: 'a1b', by: 'arturo', need: 'break:a1', text: 'Then I was walking up and down in front of the stage at midnight, getting the stiffness out of my hands. No, nobody saw me. The room was empty.', claim: [{ who: 'arturo', t: [2], room: 'salon' }] },
-    { id: 'a3b', by: 'arturo', need: 'break:a3', text: 'I wrote that song for my wife, the year she was ill. He told me it was not good enough to play. Then he sold it with his own name on the label.' },
+    { id: 'a3b', by: 'arturo', need: 'break:a3', text: 'I wrote it for my wife, the year she was dying. I never showed it to anybody. She gave it to him. That is how he had it. You may work out the rest yourself.' },
     { id: 'a4', by: 'arturo', need: 'break:a1b', text: 'I have nothing else to say about my hands.' },
   ],
   breaks: [
@@ -63,7 +68,7 @@ export default {
   accuse: {
     who: { answer: 'arturo' },
     how: { q: 'with', answer: 'siphon', opts: { siphon: 'the soda siphon', phone: 'the telephone', gin: 'a bottle of gin', stand: 'the microphone stand' } },
-    why: { q: 'because', answer: 'song', opts: { song: 'Hilario had sold a stolen song', wages: 'Hilario owed three months of wages', gin: 'Hilario had found out about the gin', read: 'Hilario had refused to settle a bar debt' } },
+    why: { q: 'because', answer: 'song', opts: { song: 'Hilario had sold a stolen song', wages: 'Hilario had been hiding a marriage', gin: 'Hilario had found out about the gin', read: 'Hilario had refused to settle a bar debt' } },
   },
   reveal: [
     { t: 1, room: 'bar', text: 'Ten minutes to twelve. Arturo gets up from his stool. Ignacio glances at the mirror and sees ten past.' },
@@ -75,7 +80,9 @@ export default {
   ],
   close: [
     { who: 'tomas', text: 'He asked me if he could finish the song before we left. I let him. Ignacio cried into his whisky.' },
-    { who: 'you', text: 'Will they print it with the right name?' },
+    { who: 'you', text: 'Who sent him the grey letter?' },
+    { who: 'tomas', text: 'A friend, he thought. I have been a policeman for twenty years, Remedios. A friend signs his name.' },
+    { who: 'you', text: 'And the song? Will they print it with the right name?' },
     { who: 'tomas', text: 'I sent the letter back to the company with a correction. You may look at it. I had Ignacio check the spelling.' },
   ],
 }

@@ -1,6 +1,6 @@
-import { B, E, N } from '../logic.js'
+import { B, E, N, V } from '../logic.js'
 export default {
-  id: 2, title: 'What the Shell Lets Through', place: 'Casa Milagros, Quiapo', date: 'Thursday, 26 August 1937', times: ['1:00', '1:15', '1:30', '1:45', '2:00'], mins: [60, 75, 90, 105, 120], victim: 'milagros', amb: { rain: .6 }, music: 'storm',
+  id: 2, level: 'Hard', rules: { patience: 5 }, title: 'What the Shell Lets Through', place: 'Casa Milagros, Quiapo', date: 'Thursday, 26 August 1937', times: ['1:00', '1:15', '1:30', '1:45', '2:00'], mins: [60, 75, 90, 105, 120], victim: 'milagros', amb: { rain: .6 }, music: 'storm',
   brief: [
     { who: 'tomas', text: 'Doña Milagros Ayala. She kept a boarding house in Quiapo and she kept a ledger. They found her this morning at the foot of her own stairs, with an oil lamp beside her.' },
     { who: 'tomas', text: 'There was a storm. The power failed, the street flooded, and an old woman fell down in the dark. That is what it looks like. My captain would like me to sign it.' },
@@ -19,8 +19,14 @@ export default {
     lamp: { name: 'The lamp on the stairs', text: 'Standing upright at the bottom step. The glass is whole and the wick is clean. It was never lit. It was put here to be found.' },
     slippers: { name: 'Her slippers', text: 'The soles are dry. By half past one the zaguan was ankle deep, and she has no water on her feet at all. She did not walk into this room. She was carried.' },
     boots: { name: 'Boots full of newspaper', text: 'Somebody is drying them out. There is a line of mud at the ankle, the same height as the flood downstairs.' },
+    will: { name: 'A will in a mattress', need: 'event:arrest', given: 1, text: 'Everything to Luz Magno, "my daughter, whom I have treated as a servant because I was ashamed." Four years old. She never told her.' },
+    grey: { name: 'A second grey letter', need: 'event:grey', given: 1, text: '"Your landlady has written to the Constabulary about Captain Rivas. They have answered her." The same machine. The same crooked e.' },
     capiz: { name: 'What the captain could see', sight: 1, text: 'The window between the azotea and the sala is capiz, and it was shut against the rain. Shell lets a glow through. It never lets a face through. And with the power gone there was not even a glow.' },
   },
+  events: [
+    { id: 'arrest', when: c => B('v1')(c) && B('f1')(c), give: ['will'], say: [{ fig: 'tomas', who: 'tomas', mood: 'anger', text: 'Put your coat on. They have arrested the maid.' }, { who: 'you', text: 'Luz? Why Luz?' }, { fig: 'tomas', who: 'tomas', text: 'Because she is poor, and because of this. It was sewn into the old woman\'s mattress. It is a will. She leaves the house and everything in it to Luz Magno.' }, { who: 'you', text: 'To the maid?' }, { fig: 'tomas', who: 'tomas', mood: 'sad', text: 'To her daughter. She put it in writing and she never said it out loud. Luz found out from a police sergeant.' }] },
+    { id: 'grey', when: B('r2b'), give: ['grey'], say: [{ who: 'you', text: 'There was a letter folded into the toe of his boot, under the newspaper. Grey paper. Typed.' }, { who: 'you', text: 'I know that e, Lieutenant. I have seen that crooked e before.' }, { fig: 'tomas', who: 'tomas', mood: 'worry', text: 'Two murders. Two letters. Do not say this to anybody. I am not going to put it in the report, and I am not going to tell the newspapers.' }] },
+  ],
   sights: [{ who: 'rivas', room: 'azotea', t: 3, yaw: -Math.PI / 2 - .1, pitch: -.06, fov: 62, gives: 'capiz' }, { who: 'luz', room: 'azotea', yaw: -Math.PI / 2 - .1, pitch: -.06, fov: 62, gives: 'capiz' }],
   lines: [
     { id: 'l5', by: 'luz', text: 'Doña Milagros was in the sala with her accounts until the lights went. She did not like to be spoken to while she was adding.', claim: [{ who: 'milagros', t: [0, 1], room: 'sala' }] },
@@ -28,6 +34,7 @@ export default {
     { id: 'l2', by: 'luz', text: 'I was out there until nearly two, soaked to the skin, fighting with that rope. There was nobody with me. I would have noticed a pair of hands.' },
     { id: 'l3', by: 'luz', text: 'At two I came back to the kitchen for a dry cloth. The iron was on the wrong shelf. I never put it on that shelf.', claim: [{ who: 'luz', t: [4], room: 'kitchen' }] },
     { id: 'l4', by: 'luz', text: 'The water came into the zaguan at half past one. I heard it knocking the buckets together.' },
+    { id: 'l6', by: 'luz', need: 'event:arrest', text: 'My mother. She took the price of a broken plate out of my wages in June. She stood there and counted it out of my hand, and she was my mother.' },
     { id: 'r1', by: 'rivas', text: 'I turned in at midnight and slept like a soldier until twenty to two, when the shutters woke me.', claim: [{ who: 'rivas', t: [0, 1, 2], room: 'captain' }] },
     { id: 'r2', by: 'rivas', text: 'At a quarter to two I was on the azotea, looking at the storm. I saw Doña Milagros through the window, walking about the sala with a candle. I saw her face as plainly as I see yours.', claim: [{ who: 'rivas', t: [3], room: 'azotea' }, { who: 'milagros', t: [3], room: 'sala' }] },
     { id: 'r3', by: 'rivas', text: 'Then I went and sat with the boy, Fidel. He is afraid of thunder. We were together when she must have fallen, poor woman.', claim: [{ who: 'rivas', t: [4], room: 'student' }] },
@@ -38,6 +45,7 @@ export default {
     { id: 'f2', by: 'fidel', text: 'Captain Rivas knocked at five minutes to two and sat on my bed until the quarter. He has never been in my room before. He kept asking me what time it was.', claim: [{ who: 'rivas', t: [4], room: 'student' }, { who: 'fidel', t: [4], room: 'student' }] },
     { id: 'f1b', by: 'fidel', need: 'break:f1', text: 'When the lights went, I took a candle and went to the sala and cut my page out of her book. Two hundred and ten pesos. I was back in my room well before a quarter to two.', claim: [{ who: 'fidel', t: [2], room: 'sala' }, { who: 'fidel', t: [0, 1, 3, 4], room: 'student' }] },
     { id: 'f3', by: 'fidel', need: 'break:f1', text: 'I heard her through the floor, down in the kitchen. She was talking to somebody. She said, "I wrote to them, and they answered." Then something heavy fell, and I ran.', claim: [{ who: 'milagros', t: [2], room: 'kitchen' }] },
+    { id: 'f4', by: 'fidel', need: 'event:arrest', text: 'Let her go. It was me. I was in the kitchen at half past one and I hit the old woman with the oil lamp. I will sign it. Just open that door and let Luz go home.', claim: [{ who: 'fidel', t: [2], room: 'kitchen' }] },
     { id: 'v1', by: 'violeta', text: 'I was in my own bed with a novel until two. I read by my lamp. I find a storm very restful, if one has a lamp.', claim: [{ who: 'violeta', t: [0, 1, 2, 3, 4], room: 'violeta' }] },
     { id: 'v3', by: 'violeta', text: 'At a quarter to two something was dragged across the stones downstairs, and then it splashed. The church had just struck the three quarters. I thought it was the furniture floating.', claim: [{ who: 'milagros', t: [3], room: 'zaguan' }] },
     { id: 'v1b', by: 'violeta', need: 'break:v1', text: 'I was in the captain\'s room at half past one. He had asked me to come. The bed was empty and the sheets were cold, so I waited a few minutes like a fool and went back to mine.', claim: [{ who: 'violeta', t: [2], room: 'captain' }, { who: 'violeta', t: [0, 1, 3, 4], room: 'violeta' }] },
@@ -45,6 +53,7 @@ export default {
   breaks: [
     { line: 'v1', with: ['electric'], say: [{ who: 'you', text: 'Your lamp is electric. The power failed at twenty past one.' }, { who: 'violeta', mood: 'sly', text: 'Then I must have been reading very quickly.' }, { who: 'you', text: 'Where were you, Miss Serrano?' }, { who: 'violeta', mood: 'sad', text: 'You may write this down. But look at the paper while you do it, not at me.' }] },
     { line: 'f1', with: ['ledger'], say: [{ who: 'you', text: 'A page was cut from her ledger by candlelight. You have the only candle in the house that was burning.' }, { who: 'fidel', mood: 'shock', text: 'That is circumstantial.' }, { who: 'you', text: 'It has your initials on the stub.' }, { who: 'fidel', mood: 'sad', text: 'Oh, no. I am going to be a terrible lawyer.' }] },
+    { line: 'f4', pair: [['lamp', 'iron']], say: [{ who: 'you', text: 'The lamp has never been lit, and there is not a crack in the glass. And there is a grey hair caught in the iron. You did not know about the iron, did you?' }, { who: 'fidel', mood: 'shock', text: 'The iron?' }, { who: 'you', text: 'You cannot even confess properly.' }, { who: 'fidel', mood: 'sad', text: 'I was going to ask her to marry me. After the examination. I had it all planned.' }] },
     { line: 'r1', with: ['v1b', 'boots'], say: [{ who: 'you', text: 'You were not in your bed at half past one, Captain. Somebody looked. And your boots have been in the flood.' }, { who: 'rivas', mood: 'anger', text: 'A gentleman does not discuss who was looking in his bed.' }, { who: 'rivas', mood: 'sly', text: 'Very well. I was thirsty.' }] },
     { line: 'r2', with: ['capiz'], near: { l2: 'It is her word against his, and they will take his. I need something that is not a word. I should stand where he says he stood.', electric: 'The lamps were out, yes. But he says she was carrying a candle. I should look through that window myself.' }, say: [{ who: 'you', text: 'I stood where you say you stood. That window is capiz shell, and it was closed.' }, { who: 'rivas', text: 'And?' }, { who: 'you', text: 'I grew up behind windows like that. You cannot see a face through them. You cannot see a church through them.' }, { who: 'rivas', mood: 'worry', text: 'I may have... It was dark. One sees what one expects.' }] },
     { line: 'r2b', with: ['l2', 'l1'], say: [{ who: 'you', text: 'Luz was on that azotea from half past one until nearly two. She was alone.' }, { who: 'rivas', mood: 'anger', text: 'The maid says so.' }, { who: 'you', text: 'The maid was the only person in this house who was doing her work that night. Yes. She says so.' }] },
@@ -52,6 +61,7 @@ export default {
   hints: [
     { until: B('v1'), say: ['Somebody was reading by a lamp after the lamps had gone out.', 'When did the power fail? Look for a clock in the sala.', 'Examine the electric clock in the sala. Then challenge Violeta\'s first line with it.'] },
     { until: B('f1'), say: ['One of the lodgers owed her money.', 'Open the ledger on the desk in the sala.', 'Challenge Fidel\'s first line with the ledger.'] },
+    { until: B('f4'), say: ['A boy in love has confessed to something he did not do.', 'He says it was the lamp. What did the lamp look like? And what else in that kitchen was put away wet?', 'Question Fidel. Hold the lamp against his confession, and then the charcoal iron. It needs both.'] },
     { until: B('r1'), say: ['Violeta went to see somebody, and he was not there.', 'The captain says he slept until twenty to two.', 'Challenge Rivas\'s first line with what Violeta said about the empty bed, or with the wet boots in his room.'] },
     { until: E('capiz'), say: ['Rivas saw a face through a window. Which window?', 'Put him where he says he was, at 1:45, and look for yourself.', 'Place Rivas on the azotea at 1:45, tap his figure, and choose "Stand here".'] },
     { until: B('r2'), say: ['Capiz is a shell, not a glass.', 'He could not have seen her.', 'Challenge Rivas\'s second line with what he could see.'] },
@@ -62,7 +72,8 @@ export default {
   accuse: {
     who: { answer: 'rivas' },
     how: { q: 'with', answer: 'iron', opts: { iron: 'the charcoal iron', lamp: 'the oil lamp', stairs: 'a push down the stairs', jar: 'a water jar' } },
-    why: { q: 'because', answer: 'name', opts: { name: 'she had learned that his name was not his own', debt: 'of a debt in the ledger', love: 'she had found out about a love affair', rent: 'she was going to put everybody out of the house' } },
+    why: { q: 'because', answer: 'name', opts: { name: 'she had learned that his name was not his own', debt: 'of a debt in the ledger', love: 'she had found out about a love affair', rent: 'she had left the house to her daughter' } },
+    when: { q: 'at', answer: 't2', opts: { t1: 'a quarter past one', t2: 'half past one', t3: 'a quarter to two', t4: 'two o\'clock' } },
   },
   reveal: [
     { t: 1, room: 'sala', text: 'The lights fail at twenty past one. Milagros closes her ledger and goes down to find a candle.' },
@@ -74,6 +85,7 @@ export default {
   ],
   close: [
     { who: 'tomas', text: 'His name is Ramos. He was the real captain\'s cook. He has been wearing a dead man\'s medals for twenty-six years.' },
+    { who: 'tomas', text: 'Luz is going home. It is her house now. The first thing she did was sit down in the old woman\'s chair and cry. The second thing was to put Fidel\'s rent down by half.' },
     { who: 'tomas', text: 'He was very polite about it. He wanted to know how you knew about the window.' },
     { who: 'you', text: 'My father\'s house had them. You learn what shell keeps to itself.' },
   ],

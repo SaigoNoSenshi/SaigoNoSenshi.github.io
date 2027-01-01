@@ -1,4 +1,5 @@
 // Case five: the carver's house in Paete, Laguna, fifteen years before.
+import { paper, grey, G } from '../paper.js'
 import * as T from 'three'
 import { Kit } from '../kit.js'
 import { F, W, wall, trim, capiz, wood } from '../furn.js'
@@ -43,6 +44,7 @@ export function build(s, K) {
   s.evd('weave', X + 3.22, .9, -1.05, q => q.at(0, 0, 0, -Math.PI / 2, z => { z.box(0, 0, 0, .12, .2, .006, { c: '#2f6a4c', c2: '#5a9a70', pat: 9, r: .3 }) }), { d: 1.4, el: .08, az: -.45, cy: .1 })
   s.evd('gouge', X + 1.55, 0, -2.35, q => q.at(0, .018, 0, 1.0, z => { z.rod([0, 0, -.14], [0, 0, .06], .022, wood('#8a5a30')); z.rod([0, 0, .06], [0, 0, .24], .012, { c: W.steel, m: .9, r: .25 }); z.box(0, -.014, .24, .04, .01, .06, { c: '#6b0f14', r: .3, no: 1 }) }), { d: 1.5, el: .45, cy: 0 })
   s.evd('virgin', X + 5.05, .37, -1.28, q => { q.box(0, 0, 0, .3, .03, .26, { c: '#c8b070', c2: '#a88a4a', pat: 9, r: 1 }); q.ball(0, .12, 0, [.07, .09, .075], { c: '#efe2c4', r: .25 }); q.ball(0, .12, -.02, [.076, .1, .075], { c: '#4a3424', r: .5 }); q.ball(0, .11, .075, [.008, .015, .01], { c: '#efe2c4', r: .25, s: 8 }); for (const x of [-.026, .026]) q.ball(x, .13, .07, [.01, .005, .004], { c: '#2a1a12', s: 8 }); q.ball(0, .083, .07, [.013, .005, .004], { c: '#a8443a', s: 8 }); q.cyl(0, .01, 0, .035, .05, { c: '#efe2c4', r: .25 }) }, { d: 1.2, el: .2, cy: .1 })
+  s.evd('comb', X + 1.05, Y1 + .03, -.62, q => { q.box(0, 0, 0, .34, .008, .22, { c: '#efe9da', r: .95 }); q.at(0, .016, 0, .3, z => { z.tube([[-.12, 0, 0], [-.07, 0, -.05], [.07, 0, -.05], [.12, 0, 0]], .016, { c: '#7a3d18', r: .15 }); for (let i = 0; i < 9; i++) z.rod([-.1 + i * .025, 0, -.03], [-.1 + i * .025, 0, .07], .005, { c: '#8a4a1e', r: .15 }) }) }, { d: 1.5, el: .5, cy: 0 })
   s.evd('receipt', X + 5.95, .425, -2.6, q => q.at(0, 0, 0, .2, z => F.paper(z, .18, .25)), { d: 1.3, el: .7, cy: 0 })
   s.evd('ferry', X + 8.3, 0, -1.3, q => { q.box(0, 0, 0, .34, .3, .3, wood('#6b4a2f')); q.at(0, .3, 0, .15, z => F.book(z, '#37466b', 1), .75) }, { d: 1.5, el: .55, cy: .3 })
   // outside
@@ -51,3 +53,11 @@ export function build(s, K) {
   s.drops = rain(s, 700, { z0: -3.2, zd: 7, a: .26 }); s.drops.visible = false
 }
 export function state(s, i) { s.drops.visible = i === 1; s.key.intensity = 250 }
+
+const cutting = (x, y, t, l) => [[t, y, 30, G, '#1d1a16', 'left', x], ...l.map((q, i) => [q, y + 34 + i * 26, 17, G, '#3a352c', 'left', x])]
+export const inspect = {
+  receipt: paper([['S. Paz', 100, 60, 'italic ' + G, '#5a2016', 'center'], ['Antiques and sacred art', 144, 26, G, '#5a2016', 'center'], ['To Mr. W. Hale, San Francisco', 260, 27], ['One ivory Virgin,', 340], ['seventeenth century.', 382], ['Received with thanks,', 480], ['8 May 1922', 522], ['S. Paz', 680, 58, 'italic ' + G, '#22204a', 'left', 360, -.05]], [['We swear that the above is', 120, 28], ['the property of Mr. Paz.', 160, 28], ['H. Lucero', 300, 56, 'italic ' + G, '#22204a', 'left', 70, -.05], ['M. Ayala', 420, 50, 'italic ' + G, '#3a2418', 'left', 250, .02], ['V. Arnaiz', 540, 58, 'italic ' + G, '#22204a', 'left', 90, -.03], ['J. Ledesma', 670, 52, 'italic ' + G, '#111', 'left', 220, -.06]]),
+  grey: grey('Ask him how he came by...', 'Your landlady has written...', 'He has sold your picture...', 'The bank has written twice...'),
+  press: paper([...cutting(40, 90, 'Pianist Held in Café Killing', ['Mr. Lucero was found in his office on Sunday.', 'Police say a quarrel over a song.']), ...cutting(60, 270, 'False Captain Unmasked', ['The man known as Rivas was a cook.', 'The landlady had found him out.']), ...cutting(36, 450, 'Director Charged. Theatre Burns', ['The picture was to be melted for silver.', 'The cause of the fire is not known.']), ...cutting(56, 630, 'Secretary Forged Sugar King\'s Name', ['A bank in Manila raised the alarm.', 'Mrs. Ledesma has left the city.'])], null, { c: '#ddd3b8' }),
+  cup: k => { k.lathe(0, 0, 0, [[0, 0], [.5, 0], [.58, .05], [.62, .09], [.57, .08], [.3, .04], [0, .04]], { c: '#e9e4d6', r: .2, s: 40 }); k.lathe(0, .05, 0, [[0, 0], [.18, 0], [.24, .06], [.32, .3], [.34, .44], [.325, .45], [.3, .3], [.22, .09], [0, .07]], { c: '#e9e4d6', r: .18, s: 40 }); k.lathe(0, .22, 0, [[.275, 0], [0, .002]], { c: '#1c100a', r: .1, s: 36 }); k.lathe(0, .24, 0, [[.29, 0], [.3, .03], [.285, .03], [.275, 0]], { c: '#f4f1e8', r: 1, s: 36 }); k.tube([[.31, .4, 0], [.46, .38, 0], [.46, .22, 0], [.29, .18, 0]], .028, { c: '#e9e4d6', r: .18 }); k.lathe(0, .36, 0, [[.337, 0], [.341, .02], [.34, .04]], { c: '#2f5b86', r: .3, s: 40 }); return { act: { kind: 'turn', start: [.55, .4], n: [0, 1, .6] } } },
+}

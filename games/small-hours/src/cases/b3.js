@@ -1,4 +1,5 @@
 // Case three: the Teatro Paraluman, on the night of a first screening.
+import { paper, grey, G } from '../paper.js'
 import * as T from 'three'
 import { F, W, wall, trim, wood } from '../furn.js'
 const H = 2.9, D = 3.4, Y1 = H + .14, TT = Y1 + H, X = -4.15
@@ -52,3 +53,5 @@ export function build(s, K) {
 }
 export function state(s, i) { s.beam.visible = s.scr2.visible = true; s.key.intensity = 300 }
 export const onEnter = s => { s.beam.material.uniforms.k.value = .3 }, onLeave = s => { s.beam.material.uniforms.k.value = 1 }
+
+export const inspect = { grey: grey('He has sold your picture', 'for the silver in it.', 'The truck comes at eight.') }

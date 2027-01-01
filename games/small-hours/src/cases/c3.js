@@ -1,6 +1,6 @@
-import { B, E, N } from '../logic.js'
+import { B, E, N, V } from '../logic.js'
 export default {
-  id: 3, title: 'The Hat on the Screen', place: 'Teatro Paraluman, Santa Cruz', date: 'Saturday, 2 October 1937', times: ['1:00', '1:15', '1:30', '1:45', '2:00'], mins: [60, 75, 90, 105, 120], victim: 'arnaiz', amb: { rain: .08, film: .3 }, music: 'case',
+  id: 3, level: 'Harder', rules: { hints: 2, rings: false, dots: false, patience: 4, report: 'near', vague: true, strikes: 0 }, title: 'The Hat on the Screen', place: 'Teatro Paraluman, Santa Cruz', date: 'Saturday, 2 October 1937', times: ['1:00', '1:15', '1:30', '1:45', '2:00'], mins: [60, 75, 90, 105, 120], victim: 'arnaiz', amb: { rain: .08, film: .3 }, music: 'case',
   brief: [
     { who: 'tomas', text: 'A private screening at one in the morning, for the people who made the picture. Vicente Arnaiz, the producer, watched it from the balcony. At two o\'clock the usherette brought him a coffee and he did not take it.' },
     { who: 'tomas', text: 'And at half past one, everybody in the house saw a shadow cross the bottom of the picture. A lady\'s hat, as wide as a cartwheel. There is only one hat like that in Manila, and it belongs to the star.' },
@@ -18,8 +18,14 @@ export default {
     spool: { name: 'A spool that is too full', text: 'A reel of film runs eleven minutes. This spool has two of them, joined end to end. For twenty-two minutes the projector did not need anybody.' },
     ring: { name: 'A ring on a nail', text: 'A woman\'s wedding ring, hung above the projector where the operator can see it while he works.' },
     contract: { name: 'A bill of sale', text: 'Arnaiz has sold the negative of this picture to a refinery, to be washed for the silver in it. Collection is tomorrow morning. By noon there would have been no picture.' },
+    grey: { name: 'A third grey letter', need: 'event:grey', given: 1, text: '"He has sold your picture for the silver in it. The truck comes at eight." The same machine. That is three.' },
     beam: { name: 'Over her head', sight: 1, text: 'The light leaves the booth high up and comes down toward the screen. Here in the last row, it passes clean over Alma\'s head, hat and all. To put a shadow on the screen from here you would have to be a great deal taller.' },
   },
+  events: [
+    { id: 'scandal', when: B('a1'), say: [{ fig: 'tomas', who: 'tomas', mood: 'sad', text: 'It is in the morning edition. "The Star and the Projectionist." Somebody sent them a photograph of the ring on its nail.' }, { who: 'you', text: 'I told you that two hours ago. I told nobody else.' }, { fig: 'tomas', who: 'tomas', mood: 'worry', text: 'I know. The studio has torn up her contract. There are four hundred people outside her house, and some of them are throwing things. And now she says she did it.' }] },
+    { id: 'fire', when: c => B('g1')(c) && B('d1')(c) && V('scandal')(c), music: 'storm', say: [{ who: 'you', fx: 'fire', text: 'What is that light? Over there, across the river.' }, { fig: 'tomas', who: 'tomas', mood: 'shock', text: 'That is Santa Cruz. That is the Paraluman.' }, { who: 'you', text: 'Nitrate. All that film.' }, { fig: 'tomas', who: 'tomas', mood: 'sad', text: 'The roof went in ten minutes. Perla ran back inside for the picture. She has burned her hands, and she will live. There is nothing left, Remedios. This is the only Teatro Paraluman there is now.' }] },
+    { id: 'grey', when: B('d1b'), give: ['grey'], say: [{ who: 'you', text: 'It was in his script. He was using it to mark the page. Grey paper, and a crooked e.' }, { fig: 'tomas', who: 'tomas', text: 'Three.' }, { who: 'you', text: 'Somebody finds the one person in the room with a reason, and hands them the match.' }] },
+  ],
   sights: [{ who: 'alma', room: 'balcony', yaw: Math.PI / 2 + .06, pitch: -.02, fov: 70, gives: 'beam' }],
   lines: [
     { id: 'p6', by: 'perla', text: 'Don Vicente shook hands in the lobby until one, and then he went up to the balcony. He always sat alone. He was there from a quarter past, and he was there when I found him.', claim: [{ who: 'arnaiz', t: [0], room: 'lobby' }, { who: 'arnaiz', t: [1, 2, 3, 4], room: 'balcony' }] },
@@ -27,6 +33,8 @@ export default {
     { id: 'p2', by: 'perla', text: 'At half past one Miss Alma walked through the light, up in the balcony. I saw her shadow on the screen, with that hat. Everybody saw it.', claim: [{ who: 'alma', t: [2], room: 'balcony' }] },
     { id: 'p3', by: 'perla', text: 'At a quarter to two I went out to the lobby. Mr. Crisol was there, all by himself, breathing hard. He asked me for a match. He does not smoke.', claim: [{ who: 'perla', t: [3], room: 'lobby' }, { who: 'leandro', t: [3], room: 'lobby' }] },
     { id: 'p2b', by: 'perla', need: 'break:p2', text: 'It was a hat, then. I saw a hat. I never saw her face, and I said her name to a policeman.' },
+    { id: 'p7', by: 'perla', need: 'event:fire', text: 'I got one can out, miss. One. But it did not start in the booth. It started upstairs in Don Vicente\'s office, where he kept his old papers. Film does not live in an office.' },
+    { id: 'd5', by: 'leandro', need: 'event:fire', text: 'You think I would burn it? Look at me. I would have burned the city first.' },
     { id: 'd1', by: 'leandro', text: 'I sat in the third row of the stalls from the first frame to the last. One does not walk out of one\'s own picture.', claim: [{ who: 'leandro', t: [0, 1, 2, 3, 4], room: 'auditorium' }] },
     { id: 'd2', by: 'leandro', text: 'Of course it was Alma in the balcony. I directed that walk for eleven weeks. I would know it from the shadow of her shoes.', claim: [{ who: 'alma', t: [2], room: 'balcony' }] },
     { id: 'd1b', by: 'leandro', need: 'break:d1', text: 'I went out to the lobby at half past one, for some air, and I stayed there until almost two. I could hear him breathing up in that balcony. Before that I was in my seat.', claim: [{ who: 'leandro', t: [2, 3], room: 'lobby' }, { who: 'leandro', t: [0, 1, 4], room: 'auditorium' }] },
@@ -36,6 +44,7 @@ export default {
     { id: 'a2', by: 'alma', text: 'That hat belongs to the picture. It lives in the trunk behind the screen. I have not put it on since March.' },
     { id: 'a4', by: 'alma', text: 'I watched the first reel from the stalls, and I was back in them by two. I was sitting there when Perla started to scream.', claim: [{ who: 'alma', t: [0, 4], room: 'auditorium' }] },
     { id: 'a1b', by: 'alma', need: 'break:a1', text: 'I was in the lobby at a quarter past, and then I went up to the booth. Gregorio is my husband. My contract says I am not allowed to have one. I was still up there when the sound failed.', claim: [{ who: 'alma', t: [1], room: 'lobby' }, { who: 'alma', t: [2, 3], room: 'booth' }] },
+    { id: 'a5', by: 'alma', need: 'event:scandal', text: 'I did it. Write it down. I put on my own hat, I went up to that balcony at half past one, and I killed him. Now leave my husband alone.', claim: [{ who: 'alma', t: [2], room: 'balcony' }] },
     { id: 'g1', by: 'gorio', text: 'I was in the booth from the first reel to the last. Two machines, and a change every eleven minutes. You cannot leave them.', claim: [{ who: 'gorio', t: [0, 1, 2, 3, 4], room: 'booth' }] },
     { id: 'g3', by: 'gorio', text: 'The hat? I saw it from behind. I saw the light go dark at the bottom edge, right outside my window. Whoever it was, they had to stoop to get out from under the beam.' },
     { id: 'g1b', by: 'gorio', need: 'break:g1', text: 'I joined two reels so that I could sit down for twenty minutes with my wife. I was in the booth, all but once.', claim: [{ who: 'gorio', t: [0, 1, 2, 4], room: 'booth' }] },
@@ -46,7 +55,8 @@ export default {
     { line: 'd1', with: ['p3'], say: [{ who: 'you', text: 'Perla met you in the lobby at a quarter to two. You asked her for a match.' }, { who: 'leandro', mood: 'anger', text: 'Then I asked her for a match.' }, { who: 'you', text: 'You said you never left your seat.' }, { who: 'leandro', text: 'I said one does not. I did not say one did not.' }] },
     { line: 'g1', with: ['spool'], say: [{ who: 'you', text: 'There are two reels on this spool. You gave yourself twenty-two minutes.' }, { who: 'gorio', mood: 'shock', text: 'You know how to read a spool?' }, { who: 'you', text: 'I know what it looks like when somebody builds himself a little time.' }, { who: 'gorio', mood: 'sad', text: 'We have been married since April. We have had about six hours of it.' }] },
     { line: 'p2', with: ['beam'], say: [{ who: 'you', text: 'I stood in the last row, where you say she stood. The light goes over her head, Perla. By the width of a hand.' }, { who: 'perla', mood: 'shock', text: 'But I saw the hat.' }, { who: 'you', text: 'You did. You saw a hat on somebody tall.' }] },
-    { line: 'd2', with: ['beam', 'p2b'], say: [{ who: 'you', text: 'Alma could stand in that row all night and never touch the light. She is not tall enough.' }, { who: 'leandro', mood: 'worry', text: 'With heels...' }, { who: 'you', text: 'I measured with heels. How tall are you, Mr. Crisol?' }] },
+    { line: 'a5', pair: [['beam', 'chalk'], ['beam', 'a1b']], say: [{ who: 'you', text: 'The light goes over your head, Mrs. Santos. And somebody had to walk through white dust to fetch that hat. There is no lady\'s shoe in it.' }, { who: 'alma', mood: 'anger', text: 'I am confessing. You are supposed to let me.' }, { who: 'you', text: 'You were in the booth, holding his hand.' }, { who: 'alma', mood: 'sad', text: 'They will ruin him. I can be hated. I have had practice. He only ever wanted to run the projector.' }] },
+    { line: 'd2', pair: [['beam', 'p2b']], say: [{ who: 'you', text: 'Alma could stand in that row all night and never touch the light. She is not tall enough.' }, { who: 'leandro', mood: 'worry', text: 'With heels...' }, { who: 'you', text: 'I measured with heels. How tall are you, Mr. Crisol?' }] },
     { line: 'd1b', with: ['chalk'], say: [{ who: 'you', text: 'There is a long, narrow shoe in the white dust behind the screen. Hold up your foot, please.' }, { who: 'leandro', mood: 'shock', text: 'This is absurd.' }, { who: 'you', text: 'It is in the welt of your shoe. You have walked it all over the theatre.' }] },
   ],
   hints: [
@@ -55,6 +65,7 @@ export default {
     { until: B('g1'), say: ['The projectionist says he could not leave. Is that true?', 'Look at the spool on the bench in the booth.', 'Challenge Gorio\'s first line with the spool that is too full.'] },
     { until: E('beam'), say: ['Everybody says it was Alma in the balcony. Put her there.', 'Stand in her place and look for the beam.', 'Place Alma in the balcony at 1:30, tap her figure, and choose "Stand here".'] },
     { until: c => c.s.broken.includes('p2') || c.s.broken.includes('d2'), say: ['The light goes over Alma\'s head.', 'Then the shadow was not hers.', 'Challenge Perla\'s line about the shadow, or Leandro\'s, with "Over her head".'] },
+    { until: B('a5'), say: ['She is not confessing because she did it.', 'The light goes over her head. And whose shoes are in the dust behind the screen? It takes both.', 'Question Alma. Hold "Over her head" against her confession, and then the white footprints.'] },
     { until: B('d1b'), say: ['The hat came out of a trunk. Who went to get it?', 'Look at the floor behind the screen.', 'Challenge Leandro\'s story about the lobby with the white footprints.'] },
     { until: N, say: ['Put the tallest person in the house in the balcony, and look at his head.', 'Leandro went behind the screen before half past one, and he was out of breath in the lobby after it.', 'Leandro: auditorium, backstage, balcony, lobby, auditorium. Alma: auditorium, lobby, booth, booth, auditorium. Gorio is behind the screen at 1:45. Perla: lobby, auditorium, auditorium, lobby, balcony. Arnaiz: lobby, then the balcony.'] },
     { until: c => c.s.done, say: ['What was going to happen in the morning?', 'The weapon and the disguise came out of the same box. The reason is on the ticket desk.', 'Leandro, with the hatpin, because Arnaiz had sold the picture to be destroyed.'] },
@@ -63,6 +74,7 @@ export default {
     who: { answer: 'leandro' },
     how: { q: 'with', answer: 'pin', opts: { pin: 'a hatpin', shears: 'the film shears', rope: 'a stage rope', coffee: 'a poisoned coffee' } },
     why: { q: 'because', answer: 'silver', opts: { silver: 'Arnaiz had sold the picture to be destroyed', marry: 'Arnaiz had forbidden a marriage', fired: 'Arnaiz was going to give the picture to another director', fake: 'Arnaiz had found the joined reels' } },
+    frame: { q: 'and meant the blame to fall on', answer: 'alma', opts: { alma: 'Alma Reyes', gorio: 'Gregorio Santos', perla: 'Perla Dizon', none: 'nobody. The shadow was an accident' } },
   },
   reveal: [
     { t: 0, room: 'lobby', text: 'In the lobby, Arnaiz leaves a bill of sale on the ticket desk. He does not think anybody will read it.' },
@@ -73,7 +85,9 @@ export default {
     { t: 3, room: 'lobby', text: 'He had tried to frame the only person in the picture he admired. He needed a match, he said. His hands wanted something to do.' },
   ],
   close: [
-    { who: 'tomas', text: 'The refinery\'s truck came at eight this morning. I told the driver the negative is evidence. I expect it will be evidence for a very long time.' },
+    { who: 'tomas', text: 'The negative was never in the theatre. It was in the laboratory. When the refinery\'s truck came I told the driver it was evidence. I expect it will be evidence for a very long time.' },
+    { who: 'you', text: 'Then who burned the theatre? Leandro killed a man to save that picture. He would never have put a match to it.' },
+    { who: 'tomas', text: 'No. Somebody wanted the papers in that office. They went back to 1922, the manager says. I wrote the year down. I did not like writing it.' },
     { who: 'you', text: 'And Alma\'s contract?' },
     { who: 'tomas', text: 'It was with Arnaiz. He is not in a position to object. They have taken the ring off the nail.' },
   ],

@@ -40,7 +40,7 @@ export class Inspect {
   solve() { const a = this.o.act; if (a.kind === 'lift') { this.lift = 1; this.pose() } if (a.kind === 'dust') a.all(); this.win() }
   // a flash photograph for the case file
   snap(id, px = 300) {
-    const st = this.st, o = this.make(id), a = o.act, S = new T.Scene(); S.background = new T.Color('#3a3a38'); S.environment = st.S.environment; S.environmentIntensity = .5; const l = new T.DirectionalLight('#fff', 4.2); l.position.set(.5, 1.1, 2.2); S.add(l, o.g)
+    const st = this.st, o = this.make(id), a = o.act, S = new T.Scene(); S.background = new T.Color('#3a3a38'); S.environment = st.S.environment; S.environmentIntensity = a.up && a.n?.[0] === 0 ? .12 : .5; const l = new T.DirectionalLight('#fff', a.up && a.n?.[0] === 0 && Math.abs(a.n[1]) < .05 ? 1.9 : 4.2); l.position.set(.5, 1.1, 2.2); S.add(l, o.g)
     if (a.n) { const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(...a.n).normalize(), new T.Vector3(.12, .42, 1).normalize()); o.g.quaternion.copy(q); if (a.up) { const e = new T.Euler().setFromQuaternion(q, 'YXZ'); e.z = 0; o.g.rotation.copy(e) } } else o.g.rotation.set(a.start?.[0] ?? .35, a.start?.[1] ?? (o.flat ? -1.3 : .45), 0)
     if (a.kind === 'lift') { const p = o.parts[a.part || 0]; p.position.addScaledVector(new T.Vector3(...(a.dir || [0, 1, 0])), a.dist * .75) } if (a.kind === 'dust') a.all()
     const c = new T.PerspectiveCamera(28, 1.25, .1, 20); c.position.set(0, .36, 2.3); c.lookAt(0, 0, 0); const w = px, h = Math.round(px / 1.25), rt = new T.WebGLRenderTarget(w, h, { samples: 4 }), R = st.G.r; R.setRenderTarget(rt); R.render(S, c); const b = new Uint8Array(w * h * 4); R.readRenderTargetPixels(rt, 0, 0, w, h, b); R.setRenderTarget(null); rt.dispose(); this.drop(o)

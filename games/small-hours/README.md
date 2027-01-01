@@ -40,3 +40,7 @@ Music is original, rendered from the tonejs-instruments sample library (CC BY 3.
 ## Voices
 
 Lines are recorded with ElevenLabs through a GitHub Action on the `small-hours-voices` branch (key in the repository secret, never in the code). `tools/voice.mjs` lists lines with no clip, `tools/voice-master.py` levels them and writes the lip track. A clip's file name is a hash of speaker and text, so a changed line needs recording again. Lines with no clip fall back to a wooden tick.
+
+## Difficulty and events
+
+Each case sets `rules` (see `RULES` in `src/logic.js`): how many hint steps, whether clues are ringed, whether a statement can be set down for you, how many bad accusations a suspect will take, what running the night tells you, and how many warrants the judge will read. A contradiction can list `pair`s: two proofs that only work together. `events` fire when their `when` is true and can play a scene, hand over evidence or clear the model. `npm test` proves one answer per case, that every event happens, and that no order of play can make a contradiction impossible.
