@@ -1,0 +1,7 @@
+// Fine on a weak device: falls back once, says so, keeps the hero, and respects a second choice
+import{chromium}from'playwright-core';const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']});
+const p=await (await b.newContext({viewport:{width:200,height:420}})).newPage();p.setDefaultTimeout(200000);const errs=[];p.on('pageerror',e=>errs.push(String(e)));const U='http://localhost:8323/seventh-moon-creator/?b=gl',up=()=>p.waitForFunction('window.creator',null,{polling:400});
+await p.goto(U);await up();await p.evaluate("creator.ed.pick(creator.ed.folk.find(x=>x.id==='tala'));creator.ed.show('Heroes')");await p.evaluate("creator.lab.ready");
+const pick=async()=>{await Promise.all([p.waitForNavigation(),p.evaluate("[...document.querySelectorAll('#pane-heroes button')].find(b=>b.textContent==='Fine').click()")]);await up();return p.evaluate('creator.st.opt.fast')};
+console.log('first pick, smooth?',await pick());await p.waitForNavigation({timeout:200000});await up();console.log('after fallback, smooth?',await p.evaluate('creator.st.opt.fast'),'|',await p.locator('#say').textContent(),'| hero',await p.evaluate('creator.ed.who'));
+console.log('second pick, smooth?',await pick());await p.waitForTimeout(45000);console.log('45 s later still fine?',await p.evaluate('!creator.st.opt.fast'));console.log('errors',errs);await b.close()
