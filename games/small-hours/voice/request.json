@@ -1,7 +1,7 @@
 {
  "mode": "speak",
  "model": "eleven_v4",
- "maxChars": 300,
+ "maxChars": 1500,
  "settings": {
   "stability": 0.42,
   "similarity_boost": 0.8,
@@ -10,25 +10,64 @@
  },
  "lines": [
   {
-   "f": "1jl6pfw-0",
-   "w": "arturo",
-   "v": "64BB2AQyI36004WgQGF3",
-   "t": "[very quiet, dangerous] Put that down, please.",
-   "seed": 21
+   "f": "1r9vuv9",
+   "w": "severo2",
+   "v": "s2eGmuqaEBjTQPWzMapp",
+   "t": "[gentle, sorrowful, kind] I saw it in the paper. That poor pianist. Eleven years of swallowing it, and then one letter."
   },
   {
-   "f": "1jl6pfw-1",
-   "w": "arturo",
-   "v": "64BB2AQyI36004WgQGF3",
-   "t": "[quietly, tense] Put that down... please.",
-   "seed": 22
+   "f": "8qcm07",
+   "w": "you",
+   "v": "ytY8mE6mqKdU3kR6tnVd",
+   "t": "[quiet, observant, dry, thinking aloud] Who sent him the grey letter?"
   },
   {
-   "f": "1jl6pfw-2",
+   "f": "12awsw6",
+   "w": "tomas",
+   "v": "1ZA0KgPdD0Tns6SR4FVQ",
+   "t": "[low, wry, tired police lieutenant] A friend, he thought. I have been a policeman for twenty years, Remedios. A friend signs his name."
+  },
+  {
+   "f": "rngqrz",
+   "w": "you",
+   "v": "ytY8mE6mqKdU3kR6tnVd",
+   "t": "[quiet, observant, dry, thinking aloud] And the song? Will they print it with the right name?"
+  },
+  {
+   "f": "opad3a",
+   "w": "tomas",
+   "v": "1ZA0KgPdD0Tns6SR4FVQ",
+   "t": "[low, wry, tired police lieutenant] We opened his safe. There is a marriage certificate in it, nine years old. Celia Vergara is not his singer. She is his wife."
+  },
+  {
+   "f": "1xs885n",
+   "w": "you",
+   "v": "ytY8mE6mqKdU3kR6tnVd",
+   "t": "[quiet, observant, dry, thinking aloud] She went upstairs to ask her own husband for her wages?"
+  },
+  {
+   "f": "6dsgpy",
+   "w": "tomas",
+   "v": "1ZA0KgPdD0Tns6SR4FVQ",
+   "t": "[dry half-smile] And he laughed. She gets the caf\u00e9 now, every chair in it. I only mention it."
+  },
+  {
+   "f": "pvid3s",
+   "w": "you",
+   "v": "ytY8mE6mqKdU3kR6tnVd",
+   "t": "[quiet, observant, dry, thinking aloud] There is an envelope in the lining of his coat. Grey paper, typed, no name. Somebody told him about the song. Somebody wanted him to know."
+  },
+  {
+   "f": "bc2tza",
    "w": "arturo",
    "v": "64BB2AQyI36004WgQGF3",
-   "t": "[low, controlled] Put that down, please.",
-   "seed": 23
+   "t": "[gentle, exhausted, holding something back] I wrote it for my wife, the year she was dying. I never showed it to anybody. She gave it to him. That is how he had it. You may work out the rest yourself."
+  },
+  {
+   "f": "khw5oq",
+   "w": "you",
+   "v": "ytY8mE6mqKdU3kR6tnVd",
+   "t": "[quiet, observant, dry, thinking aloud] It came on Friday, and by Sunday a man was dead. The letter e is crooked. I will remember that e."
   }
  ]
 }
