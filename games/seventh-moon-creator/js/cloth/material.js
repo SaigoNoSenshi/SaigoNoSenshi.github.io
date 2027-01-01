@@ -49,7 +49,8 @@ export function fabricMaterial(stage, bones, X, u, g, map) {
   const code = da.w.add(.5), part = code.div(16).floor(), low = code.sub(part.mul(16)), tag = mod(low.floor(), 8), faced = tag.equal(5).select(1, 0), inner = step(8, low).mul(faced.oneMinus()), rib = tag.equal(1).or(tag.equal(4)).select(L.rib ? 1 : 0, 0), size = vec2(...L.size), px = max(q.x.fwidth(), q.y.fwidth());
   m.positionNode = skinNode(bones); const hem = da.y, waist = da.z;
   // what is worked into the piece: distance to seams, how far inside a pocket, distance to openings and to plain stitching
-  const au = map && attribute('au', 'vec2').toVarying(), mt = map && texture(map, au), seam = map ? da.x.min(mt.r.mul(SPAN)) : da.x, sd = map ? mt.g.sub(.5).mul(SPAN) : null, slit = map ? mt.b.mul(SPAN) : null, sewn = map ? mt.a.mul(SPAN) : null, step1 = map && [1 / (RES * map.image.width), 1 / (RES * map.image.height)];
+  const au = map && attribute('au', 'vec2').toVarying(), nodes = [], tex = at => { const n = texture(map, at); nodes.push(n); return n; }, mt = map && tex(au), seam = map ? da.x.min(mt.r.mul(SPAN)) : da.x, sd = map ? mt.g.sub(.5).mul(SPAN) : null, slit = map ? mt.b.mul(SPAN) : null, sewn = map ? mt.a.mul(SPAN) : null, step1 = map && [uniform(1 / (RES * map.image.width)), uniform(1 / (RES * map.image.height))];
+  m.userData.remap = t => { for (const n of nodes) n.value = t; if (step1) { step1[0].value = 1 / (RES * t.image.width); step1[1].value = 1 / (RES * t.image.height); } };
   const field = FIELD[L.weave], P = L.slub ? q.add(noise(.05).rg.sub(.5).mul(.10)) : L.weave === 'cable' ? tag.equal(4).select(q.yx, q) : q;
   // pattern-space normal from three samples of the height field; it fades once a thread is smaller than a pixel or two
   const see = smoothstep(.55, .16, px.div(size.x.min(size.y))).toVar(), ribW = L.rib?.[0] || .42, seeRib = smoothstep(.6, .2, px.div(ribW)), seeAran = smoothstep(1.1, .4, px);
@@ -64,7 +65,7 @@ export function fabricMaterial(stage, bones, X, u, g, map) {
     // cloth puckers along a seam and dips into it
     const near = exp(seam.mul(-1.15)), pk = noise(.33, .2).r.sub(.5).add(noise(.9).g.sub(.5).mul(.5)); n.addAssign(vec2(pk, noise(.33, .6).r.sub(.5)).mul(near).mul(L.weave === 'cable' ? .1 : .22)); n.addAssign(vec2(noise(.045).r.sub(.5), noise(.045, .5).r.sub(.5)).mul(.05)); n.addAssign(cre);
     // a pocket stands off by its own thickness; at its mouth it gapes a little
-    if (map) { const E = .1, up = o => smoothstep(-.05, .17, texture(map, o).g.sub(.5).mul(SPAN)), a = up(au); n.addAssign(vec2(up(au.add(vec2(E * step1[0], 0))).sub(a), up(au.add(vec2(0, E * step1[1]))).sub(a)).mul(-.13 / E)); }
+    if (map) { const E = .1, up = o => smoothstep(-.05, .17, tex(o).g.sub(.5).mul(SPAN)), a = up(au); n.addAssign(vec2(up(au.add(vec2(step1[0].mul(E), 0))).sub(a), up(au.add(vec2(0, step1[1].mul(E)))).sub(a)).mul(-.13 / E)); }
     return T.normalMap(vec3(n.clamp(-.95, .95).mul(.5).add(.5), 1)); })();
   const hh = H(P), h = (L.aran ? hh.x.mul(.75).mul(seeAran).mul(plain).add(hh.y.mul(.35).mul(see)).add(float(.5).mul(rib)).add(.12) : hh.mul(see).add(float(.62).mul(see.oneMinus()))), fine = smoothstep(.34, .12, px), dash = a => mix(float(.55), smoothstep(.72, .5, tri(a.mul(2.7))), fine);
   // a line thinner than a pixel is drawn a pixel wide and that much fainter, instead of breaking into dashes

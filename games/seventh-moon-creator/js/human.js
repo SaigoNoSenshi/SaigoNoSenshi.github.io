@@ -112,7 +112,7 @@ export class Human {
   fitGarment(p) { const m = p.m; m.src = p.item.tuck ? m.d.posT : m.d.pos; m.identity(this.coef); m.pos.set(m.src); }
   // ---- wardrobe. Shoes are loaded, everything else is cut, sewn and draped for this body; until it is ready the old outfit stays on
   async wear(c, bareOK) {
-    const key = this.want = JSON.stringify([sewn(c), bareOK, c.sex, c.photo, this.shape]), f = outfit(c, c.sex, bareOK), tI = TOP[f.top], bI = BOTTOM[f.bottom], oI = OUTER[f.outer], fI = FEET[f.feet];
+    const key = this.want = JSON.stringify([sewn(c), bareOK, c.sex, c.photo, this.shape, this.sculptAt]), f = outfit(c, c.sex, bareOK), tI = TOP[f.top], bI = BOTTOM[f.bottom], oI = OUTER[f.outer], fI = FEET[f.feet];
     if (fI.file && !this.files[fI.file]) this.files[fI.file] = this.prepare(fI.file, unpack(await this.buf(fI.file + '.bin')));
     if (this.want !== key) return; const auto = v => v && v !== 'auto' ? v : undefined, list = [], add = (slot, I) => { if (!I.cut) return; const parts = {}; for (const k in c[slot + 'Parts'] || {}) if (c[slot + 'Parts'][k].f) parts[k] = c[slot + 'Parts'][k].f; list.push({ slot, id: I.cut, cut: c[slot + 'Cut'], moves: c[slot + 'Moves'], acts: c[slot + 'Acts'], fabric: auto(c[slot + 'Fabric']), parts, covered: slot === 'top' && !!oI.cut || undefined }); };
     add('bottom', bI); add('top', tI); if (bI.full && !c.tuck && list.length > 1) list[1].cut = { ...list[1].cut, length: Math.max(-26, (list[1].cut?.length || 0) - 6) };       // over the gathers of a full skirt a long top would bunch up
@@ -120,8 +120,16 @@ export class Human {
     add('outer', oI);
    
     // the arms make room for the new clothes just before these are put on: moved apart afterwards, the hands would take a coat along
-    await this.person(); if (this.want !== key) return; if (await this.clothes.wear(list, () => { this.spread = this.room(f); this.restArms(); this.stand(); }) === false || this.want !== key) return; this.dress(c, bareOK); this.tint();
+    this.outfit = { list, c, bareOK, fit: () => { this.spread = this.room(f); this.restArms(); this.stand(); } }; return this.dressUp();
   }
+  // Seventh Moon: clothes and hair are asked for here, and made together. Whoever goes on changing things waits for the last wish only
+  dressUp() {
+    this.wish = (this.wish || 0) + 1; return this.combing ||= (async () => { try { let at; do {
+      at = this.wish; await new Promise(r => setTimeout(r, this.dressed ? 90 : 0)); await this.idle; if (at !== this.wish) continue; const o = this.outfit; if (!o || !this.shape) break; const cfg = { ...this.hairCfg };
+      const want = { body: this.shape + '|' + this.sculptAt, skull: this.skull(), hair: this.skull() + JSON.stringify(cfg), list: o.list, cfg, fit: o.fit }, late = () => at !== this.wish;
+      if (await this.clothes.dress(want, late) && o === this.outfit) { this.dress(o.c, o.bareOK); this.tint(); this.dressed = true; setTimeout(() => { if (!late()) this.idle = this.clothes.mirror(want, late).catch(() => {}); }, 500); } } while (at !== this.wish); } finally { this.combing = null; } })();
+  }
+  skull() { return JSON.stringify([this.headShape, this.sculpt.head ? this.sculptAt : 0, this.rooted || 0]); }
   // Seventh Moon: a body that has just become taller or shorter needs a moment to find its stance. Clothes are only put on once it has, or they start at the wrong height
   stand() { const m = this.motion, k = [m.legLen, this.p[this.rig.P.scale_spine_length]].map(v => v.toFixed(2)).join(); if (this.stoodAs === k) return; const first = !this.stoodAs; this.stoodAs = k; if (first || this.held || this.tracker?.on) return; for (let i = 0; i < 45; i++) m.update(1 / 30, this.p, this.face); this.grown = 1; }
   prepare(file, d) {
@@ -174,7 +182,7 @@ export class Human {
     const G = this.garments, all = this.showAll, keep = this.clothes.keep; for (const [k, part] of [['body', this.bodyPart], ['arms', this.armPart]]) { const n = this[k].n, K = Uint8Array.from({ length: n }, (_, i) => all || !keep ? 1 : keep[k][i]); if (!all && k === 'body' && G.feet) { const P = this.D.body.pos; for (let i = 0; i < n; i++) if (P[i * 3 + 1] < 13) K[i] = 0; } if (!all && k === 'body' && LEGS[this.on?.bottom]) { const P = this.D.body.pos, [a, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) if (P[i * 3 + 1] > a && P[i * 3 + 1] < b) K[i] = 0; } this[k].need ||= this.clothes.col.uses(this[k]); part.limit(K.every(v => v) ? null : K); }
     for (const k of ['body', 'arms', 'head']) this[k].tuck = all || !keep ? null : keep[k + 'Tuck'];
     // Seventh Moon: fast moves outrun the cloth. Legs inside trousers are not drawn at all, and the skin under the waistband lies a little deeper
-    if (!all && keep && LEGS[this.on?.bottom]) { const P = this.D.body.pos, n = this.body.n, t = Float32Array.from(this.body.tuck || new Float32Array(n * 3)), [, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) { const y = P[i * 3 + 1], w = Math.max(0, 1 - Math.abs(y - b - .5) / 6.5) * 1.1, x = P[i * 3], z = P[i * 3 + 2], l = Math.hypot(x, z) || 1; if (w) { t[i * 3] -= x / l * w; t[i * 3 + 2] -= z / l * w; } } this.body.tuck = t; }
+    if (!all && keep && LEGS[this.on?.bottom]) { const P = this.D.body.pos, n = this.body.n, t = Float32Array.from(this.body.tuck || new Float32Array(n * 3)), [, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) { const y = P[i * 3 + 1], w = (1 - Math.min(1, Math.max(0, (y - b - 6) / 6))) ** 2 * (y > b - 9 ? 2.4 : 0), x = P[i * 3], z = P[i * 3 + 2], l = Math.hypot(x, z) || 1; if (w) { t[i * 3] -= x / l * w; t[i * 3 + 2] -= z / l * w; } } this.body.tuck = t; }
     this.feetPart.mesh.visible = all || !G.feet;
   }
   // one surface where two skin parts meet: same place, same normal
@@ -185,18 +193,14 @@ export class Human {
     for (const k in this.closet) this.closet[k].mesh.visible = !on && Object.values(this.garments).includes(this.closet[k]); this.cover();
   }
   // after the scalp was shaped: hair grows from the new surface
-  reroot() { this.headAt++; this.setHair(); }
+  reroot() { this.headAt++; this.rooted = this.headAt; this.setHair(); }
   // ---- hair is combed in the physics thread; the old style stays on until the new one is ready
   setHair(cfg) { Object.assign(this.hairCfg, cfg); return this.comb(); }
-  comb() {
-    if (!this.clothes) return; this.combs = (this.combs || 0) + 1; return this.combing ||= (async () => { try { let at; do { at = this.combs; await this.person(); if (this.headAt !== this.headSent) { this.headSent = this.headAt; await this.clothes.head(); } const c = { ...this.hairCfg }, g = c.style === 'bald' ? null : await this.clothes.groom(c); if (at === this.combs) this.putHair(g); } while (at !== this.combs); } catch (e) { console.warn('hair: ' + e.message); } finally { this.combing = null; } })();
-  }
+  comb() { if (this.clothes && this.outfit) this.dressUp().catch(() => {}); }
   putHair(g) { if (this.hair) { this.group.remove(this.hair.mesh); this.hair.dispose(); } this.hair = this.clothes.strands = null; this.stage.cloud.fill(null); if (this.hairTie) { this.group.remove(this.hairTie); this.hairTie.geometry.dispose(); this.hairTie = null; } if (!g) return; this.hair = this.clothes.strands = new Strands(this.stage, this.hu, g); this.hair.mesh.visible = !this.hideHair; this.hair.frame(this.headM || new THREE.Matrix4(), 100); this.group.add(this.hair.mesh); this.stage.cloud.fill(this.hair); this.brushed(); if (g.tie) this.group.add(this.hairTie = elastic(this.stage, this.bones, g.tie, this.rig.J.c_head)); }
   // what the hair brushes did to this style, as kept in the recipe: { d, l, c } or nothing. Shown at once, and laid into the strands by the next groom
   setBrush(o, style) { this.brushText = o || null; this.brushStyle = style; this.edits = null; this.brushed(); }
   brushed() { const H = this.hair; if (!H) return; if (H.style !== this.brushStyle) { H.take(); return; } const { guides: n, GK: K } = H.g; if (this.edits?.n !== n || this.edits.K !== K || this.edits.style !== H.style) { this.edits = Edits.read(this.brushText, n, K); this.edits.style = H.style; } H.brush(this.edits); }
-  // the tailor and the hairdresser both work on the body in its neutral pose
-  async person() { const k = this.shape + '|' + this.sculptAt; if (this.sized !== k) { this.sized = k; await this.clothes.person(); } }
   // leg length and hip height of the current body, so that the clips fit any stature
   measureLegs() { const r = this.rig, p = new Float32Array(NP); for (let i = 136; i < NP; i++) p[i] = this.p[i]; r.fk(p); const t = r.t, J = r.J, d = (a, b) => Math.hypot(t[J[a] * 3] - t[J[b] * 3], t[J[a] * 3 + 1] - t[J[b] * 3 + 1], t[J[a] * 3 + 2] - t[J[b] * 3 + 2]), m = this.motion; m.legLen = d('l_upleg', 'l_lowleg') + d('l_lowleg', 'l_foot'); m.scale = m.legLen / 84.03; { const a = J.l_foot * 3, b = J.l_ball * 3; m.footLen = Math.hypot(t[a] - t[b], t[a + 2] - t[b + 2]); } m.hipFix = 0; this.shoulderX = t[J.l_uparm * 3]; const j = J.c_head * 4; m.restHead = Array.from(r.q.subarray(j, j + 4)); }
   update(dt) {

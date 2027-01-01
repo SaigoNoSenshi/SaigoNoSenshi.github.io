@@ -11,45 +11,59 @@ export class Clothes {
   constructor(human, stage, { base, mode = 'auto', quality = 1 }) { this.h = human; this.stage = stage; this.base = base; this.mode = mode; this.parts = {}; this.leaving = []; this.claims = 0; this.wait = new Map(); this.n = 0; this.busy = false; this.dt = 0; this.bones = new BoneTexture(128); this.live = true; this.cfg = { gravity: 1, wind: [0, 0, 0], damping: 1, steps: 10, quality, on: true, self: true }; this.tools = {}; this.ms = 0; this.keep = null; }
   async init() {
     const h = this.h; this.col = new Collider(bodySets(h, h.rig.joints)); this.col.gather('base'); const wasm = await (await fetch(this.base + 'physics.bin')).arrayBuffer(), topo = { n: this.col.n, tri: this.col.tri, label: this.col.label, si: this.col.si, sw: this.col.sw };
-    if (this.mode !== 'sync') try { this.w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); await new Promise((ok, no) => { const t = setTimeout(() => no(Error('no answer')), 8000); this.w.onerror = e => { e.preventDefault?.(); no(Error(e.message || 'worker')); }; this.w.onmessage = e => { const d = e.data, f = this.wait.get(d.id); this.wait.delete(d.id); f?.(d); }; this.ask('init', { wasm: wasm.slice(0), topo }).then(() => { clearTimeout(t); ok(); }, no); });  } catch (e) { console.warn('Cloth runs on the page: ' + e.message); this.w?.terminate(); this.w = null; this.wait.clear(); }
+    this.hire = async () => { const w = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }); try { await new Promise((ok, no) => { const t = setTimeout(() => no(Error('no answer')), 8000); w.onerror = e => { e.preventDefault?.(); no(Error(e.message || 'worker')); }; w.onmessage = e => { const d = e.data, f = this.wait.get(d.id); this.wait.delete(d.id); f?.(d); }; this.ask('init', { wasm: wasm.slice(0), topo }, [], w).then(() => { clearTimeout(t); ok(); }, no); }); } catch (e) { w.terminate(); throw e; } return { w }; };
+    if (this.mode !== 'sync') try { this.seat = await this.hire(); this.w = this.seat.w; } catch (e) { console.warn('Cloth runs on the page: ' + e.message); this.w = null; this.wait.clear(); }
+    this.seat ||= { w: null };
     if (!this.w) { const { ClothEngine } = await import('./engine.js'), { instance } = await WebAssembly.instantiate(wasm, {}); this.E = new ClothEngine(instance.exports); this.E.body(topo); }
   }
-  ask(t, d = {}, move = []) { if (this.w) return new Promise((ok, no) => { const id = ++this.n; this.wait.set(id, m => m.error ? no(Error(m.error)) : ok(m.r)); this.w.postMessage({ t, id, ...d }, move); }); const E = this.E; if (this.line) return this.line = this.line.catch(() => {}).then(() => this.here(t, d)); return this.here(t, d); }
+  ask(t, d = {}, move = [], w = this.w) { if (w) return new Promise((ok, no) => { const id = ++this.n; this.wait.set(id, m => m.error ? no(Error(m.error)) : ok(m.r)); w.postMessage({ t, id, ...d }, move); }); const E = this.E; if (this.line) return this.line = this.line.catch(() => {}).then(() => this.here(t, d)); return this.here(t, d); }
   // the same without a thread, on the page itself. As soon as the second solver is in play, one thing waits for the other here too
   here(t, d) { const E = this.E; try { return Promise.resolve(t === 'person' ? E.person(d.who) : t === 'cfg' ? Object.assign(E.cfg, d.cfg) : t === 'wear' ? E.wear(d.list) : t === 'head' ? E.hair.head(d.head) : t === 'groom' ? E.hair.groom(d.cfg, d.at) : t === 'hair' ? Object.assign(E.hair.cfg, d.cfg) : t === 'step' ? E.step(d.o) : t === 'nedo' ? E.second.open(d.file) : t === 'plan' ? E.plan(d.spec) : null); } catch (e) { return Promise.reject(e); } }
-  set(cfg) { Object.assign(this.cfg, cfg); return this.ask('cfg', { cfg: { ...this.cfg } }); }
+  set(cfg) { Object.assign(this.cfg, cfg); if (this.spare) this.ask('cfg', { cfg: { ...this.cfg } }, [], this.spare.w); return this.ask('cfg', { cfg: { ...this.cfg } }); }
   // which solver moves the cloth: 'own', 'rest' (the neural one while the person stands still) or 'nedo' (always). Resolves to null, or to the reason why it cannot be
   async solver(kind) {
     if (kind !== 'own' && !this.second?.ok) { this.line ||= this.w ? null : Promise.resolve(); let r; try { const f = await fetch(this.base + 'nedo.bin'); if (!f.ok) throw Error('the network could not be loaded'); const file = await f.arrayBuffer(); r = await this.ask('nedo', { file }, this.w ? [file] : []); } catch (e) { r = { why: e.message }; } this.second = r; if (!r.ok) return r.why; }
     this.cfg.solver = kind; await this.set({}); return null;
   }
   // the body in the neutral pose at its full size: what the tailor measures
-  person() {
+  person(name) {
     const h = this.h, r = h.rig, p = new Float32Array(204); for (let i = 136; i < 204; i++) p[i] = h.p[i]; const keep = r.param.slice(); r.fk(p); const bones = r.updateBones().slice(), joints = {}, mesh = {}; r.joints.forEach((n, j) => joints[n] = Array.from(r.t.slice(j * 3, j * 3 + 3))); r.fk(keep); r.updateBones();
-    for (const k of ['body', 'arms', 'head']) { const m = h[k]; mesh[k] = { base: m.cpuSkin(bones, undefined, m.base), tri: m.triAll || m.tri }; } return this.ask('person', { who: { mesh, joints, bones, rest: this.col.gather('base', new Float32Array(this.col.n * 4)) } });
+    for (const k of ['body', 'arms', 'head']) { const m = h[k]; mesh[k] = { base: m.cpuSkin(bones, undefined, m.base), tri: m.triAll || m.tri }; } return { name, mesh, joints, bones, rest: this.col.gather('base', new Float32Array(this.col.n * 4)) };
   }
-  // the head as hair sees it: its shape, and once the maps that say where hair grows
-  head() { const m = this.h.head, d = m.d, first = !this.knows; this.knows = true; return this.ask('head', { head: { base: m.base.slice(), ...(first ? { tri: m.triAll || m.tri, pos: d.pos, face: d.face, vmap: d.vmap, hr: d.hr, fld: d.fld, si: d.si, sw: d.sw, joint: this.h.rig.J.c_head } : {}) } }); }
-  groom(cfg) { this.fresh(); const m = this.h.motion; return this.ask('groom', { cfg, at: { ramp: this.ramp(), x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw } }); }
-  // list: [{ slot, id, cut, moves, fabric, look }] from the skin outwards
-  async wear(list, fit) {
-    const turn = this.turn = (this.turn || 0) + 1, specs = this.specs = list.map(({ slot, id, cut, moves, acts, fabric, parts, covered }) => ({ slot, id, cut, moves, acts, fabric, parts, covered })), r = await this.ask('wear', { list: specs }); if (turn !== this.turn) return false; const old = this.parts, now = {}; this.made = r.ms;
-    r.pieces.forEach((g, i) => { const o = old[g.slot]; now[g.slot] = o?.key === g.key ? o : this.part(g); now[g.slot].look = list[i].look; now[g.slot].info = g; now[g.slot].veil = g.gone; });
-    // The old clothes stay on until the new ones hang on the body as it stands now. In between nobody is asked for a new frame, and one that is still
-    // on its way would show the new clothes before they are put on properly: the skeleton alone carries the old ones for that moment
-    for (const k in old) if (old[k] !== now[k]) this.leaving.push(old[k]); this.parts = now; this.settled = false; fit?.(); const f = r.pieces.length || this.strands ? await this.now() : null; if (turn !== this.turn) return false;
-    if (f) this.take(...f, true); for (const p of this.leaving) this.drop(p); this.leaving = []; this.keep = r.cover; for (const k in now) this.limit(now[k]); this.onParts?.(); this.onSewn?.(); return true;
+  // the head as hair sees it: its shape, and once for every thread the maps that say where hair grows
+  head(first) { const m = this.h.head, d = m.d; return { base: m.base.slice(), ...(first ? { tri: m.triAll || m.tri, pos: d.pos, face: d.face, vmap: d.vmap, hr: d.hr, fld: d.fld, si: d.si, sw: d.sw, joint: this.h.rig.J.c_head } : {}) }; }
+  // Seventh Moon. New clothes and new hair are made in a second thread, while the first keeps moving the old ones; then the two change places.
+  // want: { body, skull, hair: names of the three, list, cfg, fit() }. late(): nobody wants this any more. Resolves to false then
+  async dress(want, late) {
+    if (this.w && !this.spare && !this.alone) try { this.spare = await this.hire(); await this.ask('cfg', { cfg: { ...this.cfg } }, [], this.spare.w); } catch (e) { this.alone = true; }
+    if (late()) return false; const S = this.spare || this.seat, two = S !== this.seat, ask = (t, d, move) => this.ask(t, d, move, S.w), specs = want.list.map(({ slot, id, cut, moves, acts, fabric, parts, covered }) => ({ slot, id, cut, moves, acts, fabric, parts, covered }));
+    if (S.body !== want.body) { const who = this.person(want.body); S.body = want.body; await ask('person', { who }); }
+    if (S.skull !== want.skull) { const head = this.head(!S.skull); S.skull = want.skull; S.hair = null; await ask('head', { head }); } if (late()) return false;
+    const r = await ask('wear', { list: specs }); if (late()) return false; this.made = r.ms;
+    if (S.hair !== want.hair) { this.fresh(); const m = this.h.motion, at = { ramp: this.ramp(), x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw }; S.g = await ask('groom', { cfg: want.cfg, at }); S.hair = want.hair; } if (late()) return false;
+    // the first frame: from the neutral pose into the one of this moment
+    want.fit(); if (!two) { this.claims++; while (this.busy) await new Promise(r => setTimeout(r, 4)); this.claims--; this.busy = true; } const was = [this.settled, this.sent]; this.settled = false; this.fresh(); const o = this.pose(1 / 60), bones = o.bones, sent = this.sent; if (two) [this.settled, this.sent] = was; let f;
+    try { f = await ask('step', { o }, S.w ? [o.rest.buffer] : []); } finally { if (!two) this.busy = false; }
+    if (two) { this.spare = this.seat; this.seat = S; this.w = S.w; this.turn = (this.turn || 0) + 1; this.busy = false; this.flying = 0; } this.sent = sent; this.settled = true;
+    const old = this.parts, now = {}; r.pieces.forEach((g, i) => { const o = old[g.slot], p = now[g.slot] = o?.key === g.key ? o : this.part(g, o); p.look = want.list[i].look; p.info = g; p.veil = g.gone; if (p === o && this.hidden) p.hid = null; }); for (const k in old) if (!now[k]) this.drop(old[k]); this.parts = now;
+    if (S.g !== this.shown) { this.shown = S.g; this.h.putHair(S.g); } this.take(f, bones, true); this.follow(); this.keep = r.cover; for (const k in now) this.limit(now[k]); this.onParts?.(); return true;
+  }
+  // while nobody asks for anything, the other thread learns the hair of this one: then only clothes have to be made when the body changes
+  async mirror(want, late) {
+    const S = this.spare, ask = (t, d) => this.ask(t, d, [], S.w); if (!S || late()) return; if (!S.body) { const who = this.person(want.body); S.body = want.body; await ask('person', { who }); } if (late()) return;
+    if (S.skull !== want.skull) { const head = this.head(!S.skull); S.skull = want.skull; S.hair = null; await ask('head', { head }); } if (late() || S.hair === want.hair) return;
+    this.fresh(); const m = this.h.motion, g = await ask('groom', { cfg: want.cfg, at: { ramp: this.ramp(), x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw } }); S.g = g; S.hair = want.hair;
   }
   // the body may just have changed without having been drawn: bring its pose up to date, without moving on in time
-  fresh() { const h = this.h; if (h.held) h.refresh(); else h.update(0); }
-  // one frame of physics, asked for outside the usual rhythm
-  async now() { this.claims++; while (this.busy) await new Promise(r => setTimeout(r, 4)); this.claims--; this.busy = true; this.fresh(); const o = this.pose(1 / 60), bones = o.bones; try { return [await this.ask('step', { o }, this.w ? [o.rest.buffer] : []), bones]; } finally { this.busy = false; } }
+  fresh() { const h = this.h; if (h.held || h.tracker?.on) h.refresh(); else h.update(0); }
   drop(p) { p.mesh.parent?.remove(p.mesh); p.mesh.geometry.dispose(); for (const m of p.mats) m.dispose(); p.map?.dispose(); p.hard?.dispose(); }
-  part(g) {
+  part(g, was) {
     const n = g.nr, geo = new THREE.BufferGeometry(), v = new Float32Array(n * 7), sw = new Uint16Array(n * 4); for (let i = 0; i < n; i++) { v.set(g.at.subarray(i * 3, i * 3 + 3), i * 7); v.set(g.nor.subarray(i * 3, i * 3 + 3), i * 7 + 3); } for (let i = 0; i < sw.length; i++) sw[i] = Math.round(g.sw[i] * 65535);
     const ib = new THREE.InterleavedBuffer(v, 7).setUsage(THREE.DynamicDrawUsage); geo.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0)); geo.setAttribute('normal', new THREE.InterleavedBufferAttribute(ib, 3, 3)); if (g.groups.some(q => LOOKS[q.fabric]?.satin)) geo.setAttribute('weft', new THREE.InterleavedBufferAttribute(ib, 1, 6)); geo.setAttribute('uv', new THREE.BufferAttribute(g.uv, 2)); geo.setAttribute('si', new THREE.BufferAttribute(Uint16Array.from(g.si), 4)); geo.setAttribute('sw', new THREE.BufferAttribute(sw, 4, true)); geo.setAttribute('da', new THREE.BufferAttribute(g.da, 4)); if (g.au) geo.setAttribute('au', new THREE.BufferAttribute(g.au, 2)); geo.setIndex(new THREE.BufferAttribute(g.tri, 1));
-    const u = fabricUniforms(), map = g.map && detailTexture(g.map), mats = g.groups.map(q => fabricMaterial(this.stage, this.bones, this.h.X, u, { ...g, fabric: q.fabric }, map)), mesh = new THREE.Mesh(geo, mats.length > 1 ? mats : mats[0]); if (mats.length > 1) g.groups.forEach((q, i) => geo.addGroup(q.start, q.count, i)); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; this.h.group.add(mesh);
-    const hard = g.solid ? new Solids(this.stage, this.bones, g, u) : null; if (hard) { hard.mesh.visible = false; this.h.group.add(hard.mesh); } return { key: g.key, slot: g.slot, id: g.id, mesh, mats, map, hard, ib, u, n, open: g.open };
+    const sort = JSON.stringify([g.slot, g.id, !!g.map, !!g.solid, g.groups.map(q => q.fabric)]), groups = mesh => { if (g.groups.length > 1) g.groups.forEach((q, i) => geo.addGroup(q.start, q.count, i)); };
+    if (was?.sort === sort) { const o = was; groups(); if (g.map) { const t = detailTexture(g.map); for (const m of o.mats) m.userData.remap(t); o.map?.dispose(); o.map = t; } const geoWas = o.mesh.geometry; o.mesh.geometry = geo; geoWas.dispose(); if (o.hard) { const mat = o.hard.mesh.material; o.hard.dispose(true); o.hard = new Solids(this.stage, this.bones, g, o.u, mat); o.hard.mesh.visible = false; this.h.group.add(o.hard.mesh); } return Object.assign(o, { key: g.key, ib, n, open: g.open, hid: null }); }
+    if (was) this.drop(was); const u = fabricUniforms(), map = g.map && detailTexture(g.map), mats = g.groups.map(q => fabricMaterial(this.stage, this.bones, this.h.X, u, { ...g, fabric: q.fabric }, map)), mesh = new THREE.Mesh(geo, mats.length > 1 ? mats : mats[0]); groups(); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; this.h.group.add(mesh);
+    const hard = g.solid ? new Solids(this.stage, this.bones, g, u) : null; if (hard) { hard.mesh.visible = false; this.h.group.add(hard.mesh); } return { sort, key: g.key, slot: g.slot, id: g.id, mesh, mats, map, hard, ib, u, n, open: g.open };
   }
   // cloth deep inside the next layer is not drawn
   limit(p) { const v = p.veil, t = p.info.tri, was = p.hid || null, geo = p.mesh.geometry; if (!v && !was) return; const k = []; geo.clearGroups(); p.info.groups.forEach((q, j) => { const from = k.length; for (let i = q.start; i < q.start + q.count; i += 3) if (!v || !(v[t[i]] && v[t[i + 1]] && v[t[i + 2]])) k.push(t[i], t[i + 1], t[i + 2]); if (p.mats.length > 1 && k.length > from) geo.addGroup(from, k.length - from, j); }); p.hid = v; geo.setIndex(new THREE.BufferAttribute(new t.constructor(k), 1)); }
@@ -62,7 +76,7 @@ export class Clothes {
   step(dt) {
     const h = this.h, m = h.motion, L = this.at; this.dt += dt; if (L && Math.hypot(m.pos.x - L[0], m.pos.z - L[1]) > 45) this.settled = false; this.at = [m.pos.x, m.pos.z]; if (!this.any && !this.strands) { this.dt = 0; return; }
     if (!this.busy && !this.claims && this.dt > 0) { const o = this.pose(this.dt), bones = o.bones; this.dt = 0;
-      if (this.w) { this.busy = true; this.flying = performance.now(); this.ask('step', { o }, [o.rest.buffer]).then(r => { this.busy = false; this.flying = 0; this.take(r, bones); this.follow(); }, e => { this.busy = false; this.flying = 0; console.warn('cloth: ' + e.message); }); } else if (this.line) { this.busy = true; this.ask('step', { o }).then(r => { this.busy = false; this.take(r, bones); }, e => { this.busy = false; console.warn('cloth: ' + e.message); }); } else this.take(this.E.step(o), bones); }
+      if (this.w) { const turn = this.turn; this.busy = true; this.flying = performance.now(); this.ask('step', { o }, [o.rest.buffer]).then(r => { if (turn !== this.turn) return; this.busy = false; this.flying = 0; this.take(r, bones); this.follow(); }, e => { if (turn !== this.turn) return; this.busy = false; this.flying = 0; console.warn('cloth: ' + e.message); }); } else if (this.line) { this.busy = true; this.ask('step', { o }).then(r => { this.busy = false; this.take(r, bones); }, e => { this.busy = false; console.warn('cloth: ' + e.message); }); } else this.take(this.E.step(o), bones); }
     this.follow();
   }
   // The poses between two moments, about three centimetres apart, so that arms and legs move the cloth aside instead of appearing inside it: from the pose
@@ -75,10 +89,10 @@ export class Clothes {
     if (r.second) { this.neural = r.second; if (r.second.why && !this.told) { this.told = true; this.second = null; this.cfg.solver = 'own'; console.warn('NeDO: ' + r.second.why); this.onSolver?.(r.second.why); } }
     // While a slider is moved, the hairdresser is often one style ahead of the picture. Guides of another style would pull these strands all over the place
     if (r.hair && this.strands?.g.made === r.made) this.strands.take(r.hair); if (!r.long && !r.second) { this.ms += (r.ms - this.ms) * .1; if (this.w && (this.eased ? this.ms < 12 : this.ms > 26)) { this.eased = !this.eased; this.set({ steps: this.eased ? 7 : 10 }); } } // a slow or busy processor gets fewer, longer steps
-    if (!on && (this.leaving.length || (this.any && !r.out.some(g => this.parts[g.slot]?.key === g.key)))) return; this.then = bones; for (const g of r.out) { const p = this.parts[g.slot]; if (!p || p.key !== g.key || (!p.worn && !on)) continue; p.worn = true; p.ib.array.set(g.v); p.ib.needsUpdate = true; p.mesh.visible = this.live; if (p.hard) { p.hard.update(g.v, 7, p.veil); p.hard.mesh.visible = this.live; } }
+    if (!on && ((this.any && !r.out.some(g => this.parts[g.slot]?.key === g.key)))) return; this.then = bones; for (const g of r.out) { const p = this.parts[g.slot]; if (!p || p.key !== g.key || (!p.worn && !on)) continue; p.worn = true; p.ib.array.set(g.v); p.ib.needsUpdate = true; p.mesh.visible = this.live; if (p.hard) { p.hard.update(g.v, 7, p.veil); p.hard.mesh.visible = this.live; } }
   }
   // joint motion since the frame the cloth was computed for
   follow() { const T = this.then, B = this.h.rig.bones, D = this.bones.data; if (!T) return; for (let j = 0; j < 127; j++) { const o = j * 12, t = T.subarray(o, o + 12), b = B.subarray(o, o + 12); const e = back(t, 0, 0, 0), x = back(t, 1, 0, 0), y = back(t, 0, 1, 0), z = back(t, 0, 0, 1); for (let r = 0; r < 3; r++) { const q = r * 4, f = v => b[q] * v[0] + b[q + 1] * v[1] + b[q + 2] * v[2]; const c = f(e); D[o + q] = f(x) - c; D[o + q + 1] = f(y) - c; D[o + q + 2] = f(z) - c; D[o + q + 3] = c + b[q + 3]; } } this.bones.tex.needsUpdate = true; }
-  show(on) { this.live = on; for (const p of [...this.leaving, ...Object.values(this.parts)]) if (p.worn) { p.mesh.visible = on; if (p.hard) p.hard.mesh.visible = on; } }
+  show(on) { this.live = on; for (const p of Object.values(this.parts)) if (p.worn) { p.mesh.visible = on; if (p.hard) p.hard.mesh.visible = on; } }
 }
 export { PIECES };

@@ -21,7 +21,7 @@ export class ClothEngine {
   body(topo) { const x = this.x; this.topo = topo; x.release(this.base ??= x.mark()); x.body_new(topo.n, topo.tri.length / 3, 15000); this.u8(x.body_ptr(1), topo.n * 4).set(topo.si); this.f32(x.body_ptr(2), topo.n * 4).set(topo.sw); this.u32(x.body_ptr(3), topo.tri.length).set(topo.tri); this.u8(x.body_ptr(4), topo.n).set(topo.label); x.hash_new(16000); this.hair.room(); this.bones = x.alloc(128 * 48); this.top = x.mark(); this.worn = []; }
   pose(rest, bones, c = 1, s = 0, X = 0, Y = 0, Z = 0) { const x = this.x; if (rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(rest); const b = this.f32(this.bones, 128 * 12); b.set(bones.subarray(0, 127 * 12)); b.set([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0], 127 * 12); x.body_pose(this.bones, 128, c, s, X, Y, Z); }
   // --- the person in the neutral pose: { mesh: { body, arms, head } with base and tri, joints, bones, rest }
-  person(p) { this.who = p; this.M = null; this.cache = {}; this.stamp = (this.stamp || 0) + 1; }
+  person(p) { this.who = p; this.M = null; this.cache ||= {}; this.stamp = p.name ?? (this.stamp || 0) + 1; const K = Object.keys(this.cache); for (const k of K.slice(0, Math.max(0, K.length - 16))) delete this.cache[k]; }
   tape() { return this.M ||= measure({ ...this.who.mesh, J: n => this.who.joints[n] }); }
   // --- tailoring. spec: { slot, id, cut, moves, fabric, parts: { sleeve: fabric, ... }, covered: something is worn over it }
   // the flat pieces: drafted for this body, then with every change by hand. over: how thick the clothes are that it goes over
@@ -153,7 +153,7 @@ export class ClothEngine {
   // one frame. o: { dt, bones, rest, x, y, z, yaw, tools }
   step(o) {
     this.hair.lift = o.lift || 0; const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
-    if (jump) { x.body_fresh(); if (o.ramp && (W.length || this.hair.n)) { this.settle(o, c, s); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; this.newborn = false; return this.send(o, c, s, t0, this.hair.step(dt, T)); } }
+    if (jump) { x.body_fresh(); if (o.ramp && (W.length || this.hair.n)) { this.settle(o, c, s); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; this.newborn = false; this.hair.lift = 0; return this.send(o, c, s, t0, this.hair.step(dt, null)); } }
     if (!jump && o.path && W.length && cfg.on) { T = walk(1); this.along(o, c, s, dt, T); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; const t1 = now(), hair = this.hair.step(dt, T); this.hairMs = now() - t1; return this.send(o, c, s, t0, hair); }
     this.pose(null, o.bones, c, s, o.x, o.y, o.z); this.time += dt;
     if (!jump) { T = walk(.8); x.body_carry(...T); for (const G of W) x.cloth_carry(G.k, ...T); }

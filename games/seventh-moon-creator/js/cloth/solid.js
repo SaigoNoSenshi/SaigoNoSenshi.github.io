@@ -15,14 +15,14 @@ const SHAPE = {
 };
 export const METAL = { brass: '#a18a5e', silver: '#b9bcc0', dark: '#3b3d42' };
 export class Solids {
-  constructor(stage, bones, g, u) {
+  constructor(stage, bones, g, u, mat) {
     const V = [], ms = [], tri = [], si = [], sw = []; this.studs = []; this.lines = []; this.g = g;
     const add = (k, uv, r, own) => { V.push(0); ms.push(KIND[k], uv[0], uv[1], r); for (let q = 0; q < 4; q++) { si.push(g.si[own * 4 + q]); sw.push(Math.round(g.sw[own * 4 + q] * 65535)); } };
     for (const s of g.solid.studs) { const S = SHAPE[s.k](), at = V.length, own = s.v[s.w.indexOf(Math.max(...s.w))]; for (const v of S.v) add(s.k, [v[0], v[1]], s.r, own); for (const t of S.t) tri.push(at + t); this.studs.push({ ...s, at, S: Float32Array.from(S.v.flat()), n: S.v.length }); }
     for (const l of g.solid.lines) { const at = V.length, m = l.v.length; if (m < 3) continue; if (l.k === 'cord') { const N = 7, R = []; let d = 0; for (let i = 0; i < m; i++) { if (i) { const a = l.v[i] * 2, b = l.v[i - 1] * 2; d += hypot(g.uv[a] - g.uv[b], g.uv[a + 1] - g.uv[b + 1]); } R.push({ i, r: .26, k: 'cord', d }); } const tip = R.pop(); R.push({ ...tip, back: 1.7, r: .27 }, { ...tip, back: 1.7, r: .31, k: 'tip' }, { ...tip, back: 0, r: .29, k: 'tip' }, { ...tip, back: 0, r: .02, k: 'tip' }); for (const q of R) for (let s = 0; s < N; s++) add(q.k, [s / N, q.d - (q.back || 0)], q.r, l.v[q.i]); for (let i = 0; i + 1 < R.length; i++) for (let s = 0; s < N; s++) { const a = at + i * N + s, b = at + i * N + (s + 1) % N; tri.push(a, b, a + N, b, b + N, a + N); } this.lines.push({ ...l, at, R, N }); }
       else { let d = 0; l.v.forEach((v, i) => { if (i) { const a = v * 2, b = l.v[i - 1] * 2; d += hypot(g.uv[a] - g.uv[b], g.uv[a + 1] - g.uv[b + 1]); } add('tape', [-.12, d], 1, v); add('tape', [.42, d], 1, v); add('zip', [.26, d], 1, v); add('zip', [.6, d], 1, v); }); for (let i = 0; i + 1 < m; i++) for (const o of [0, 2]) { const a = at + i * 4 + o; tri.push(a, a + 1, a + 4, a + 1, a + 5, a + 4); } this.lines.push({ ...l, at }); } }
     const n = this.n = V.length, geo = new THREE.BufferGeometry(); this.ib = new THREE.InterleavedBuffer(new Float32Array(n * 6), 6).setUsage(THREE.DynamicDrawUsage); geo.setAttribute('position', new THREE.InterleavedBufferAttribute(this.ib, 3, 0)); geo.setAttribute('normal', new THREE.InterleavedBufferAttribute(this.ib, 3, 3)); geo.setAttribute('ms', new THREE.BufferAttribute(Float32Array.from(ms), 4)); geo.setAttribute('si', new THREE.BufferAttribute(Uint16Array.from(si), 4)); geo.setAttribute('sw', new THREE.BufferAttribute(Uint16Array.from(sw), 4, true)); geo.setIndex(tri);
-    this.mesh = new THREE.Mesh(geo, solidMaterial(stage, bones, u)); this.mesh.frustumCulled = false; this.mesh.receiveShadow = true; this.mesh.castShadow = false;
+    this.mesh = new THREE.Mesh(geo, mat || solidMaterial(stage, bones, u)); this.mesh.frustumCulled = false; this.mesh.receiveShadow = true; this.mesh.castShadow = false;
   }
   // new cloth has arrived. A: its drawn vertices, W floats each, position and normal first
   update(A, W, veil) {
@@ -33,7 +33,7 @@ export class Solids {
       else for (let i = 0; i < m; i++) { for (let q = 0; q < 3; q++) { D[q] = at(i + 1, q) - at(i - 1, q); N[q] = at(i, 3 + q); } unit(D); unit(N); cross(X, D, N); unit(X); for (let c = 0, o = (l.at + i * 4) * 6; c < 4; c++, o += 6) { const w = [-.12, .42, .26, .6][c], h = c < 2 ? -.12 : -.06; for (let q = 0; q < 3; q++) { B[o + q] = at(i, q) + X[q] * w + N[q] * h; B[o + 3 + q] = N[q]; } } } }
     this.ib.needsUpdate = true;
   }
-  dispose() { this.mesh.parent?.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+  dispose(keep) { this.mesh.parent?.remove(this.mesh); this.mesh.geometry.dispose(); if (!keep) this.mesh.material.dispose(); }
 }
 export const solidUniforms = () => ({ knob: uniform(new THREE.Color('#3a2f28')), metal: uniform(new THREE.Color(METAL.brass)), cord: uniform(new THREE.Color('#e4e2dc')) });
 function solidMaterial(stage, bones, u) {
