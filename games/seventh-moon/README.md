@@ -1,6 +1,6 @@
 # Seventh Moon
 
-Browser action RPG. Zone 1, levels 1 to 20 in two chapters. Served from `public/seventh-moon`.
+Browser action RPG. Payaw, levels 1 to 20, and Bakawan, levels 20 to 30. Five jobs, each male and female. Served from `public/seventh-moon`.
 
 - `src/sim.js`, `src/data.js`, `src/terrain.js`: all game rules, no rendering. Commands in, events out, so a co-op server can run the same code.
 - `src/main.js`: loop, camera, input, cinematics. `world.js`, `chars.js`, `serpent.js`, `fx.js`, `render.js`: visuals (Three.js WebGPU renderer, falls back to WebGL 2). `ui.js`, `audio.js`: interface and synthesised sound.
@@ -21,3 +21,7 @@ Browser action RPG. Zone 1, levels 1 to 20 in two chapters. Served from `public/
 - ElevenLabs recording runs only on the `voice-lab` branch through GitHub Actions and reads the key from the repository secret. Results land on `voice-out`.
 - Mountains, their erosion and their baked light come from `art/erode.mjs`, which writes `assets/land.bin`. Run it again after changing `src/terrain.js`.
 - Physics: rules (momentum, launches, collisions, breakables) are in `src/sim.js`; bodies, planted feet, cloth and debris are in `src/physics.js`; jars and crates in `src/wares.js`, placed by `PROPS` in `src/data.js`.
+- Zones: one page load holds one zone. `setZone` in `src/terrain.js` and `src/data.js` runs before `TR.build()`. Travel saves, stores the destination in `sm_go` and reloads, so a phone never holds both. `?zone=2` opens Bakawan directly. Bakawan's layout, people, quests and lines are in `src/zone2.data.js`, its scenery in `src/bakawan.js`, its baked light in `assets/land2.bin` (from `art/light2.mjs`; run again after changing its terrain). Chests there are saved as 100 and up.
+- `Z=2 M=45 node playtest-bot.mjs .55 marksman 1` plays Bakawan from a level 20 character made by `playtest-save.mjs`. `M` is the limit in minutes.
+- Adding a job: `JOBS`, `SKILLS`, `WN`, `ON`, `JOBQ` in `data.js`; `basic`, `alt`, `cast`, `derive` in `sim.js`; ranges in `auto.js`; `LOOKS`, `HER`, `weapon` in `chars.js`; lines in `heroes.js`; performances in `stage.js`; idles (`ACTS`) in `main.js`; `ALT` in `ui.js`.
+- Use `fuse()` in `chars.js` on anything made of many small parts, or the draw count climbs fast.
