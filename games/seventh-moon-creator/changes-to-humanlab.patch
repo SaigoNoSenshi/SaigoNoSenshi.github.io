@@ -1,13 +1,20 @@
 diff --git a/js/api.js b/js/api.js
-index e73ec89..9dfef78 100644
+index e73ec89..eee5aff 100644
 --- a/js/api.js
 +++ b/js/api.js
-@@ -27,7 +27,7 @@ export class HumanLab {
+@@ -21,13 +21,13 @@ import { fingered } from './hands.js';
+ import { setMakeup } from './makeup.js';
+ export { ACTIONS };
+ export class HumanLab {
+-  static async create(o) { const l = new HumanLab(); l.base = o.base || './data/'; l.stage = new Stage(o.canvas, { webgl: o.webgl }); await l.stage.init(); const h = l.human = new Human(l.stage, o.base || './data/', { physics: o.physics, clothQuality: o.clothQuality }); await h.loadAssets(o.onProgress); l.measures = new Measures(await (await fetch((o.base || './data/') + 'measures.json')).json()); l.world = new World(l.stage, h.X); if (o.world === false) l.world.root.visible = false; h.actions = new Actions(h, l.world); h.motion.ground = (x, z) => l.world.ground(x, z); h.motion.bounds = p => l.world.bounds(p); l.hairQ = o.hairQuality || 1; l.load(DEFAULT); h.update(1 / 60); await Promise.all([l.ready, h.combing]); return l; }
++  static async create(o) { const l = new HumanLab(); l.base = o.base || './data/'; l.stage = new Stage(o.canvas, { webgl: o.webgl, fast: o.fast }); await l.stage.init(); const h = l.human = new Human(l.stage, o.base || './data/', { physics: o.physics, clothQuality: o.clothQuality }); await h.loadAssets(o.onProgress); l.measures = new Measures(await (await fetch((o.base || './data/') + 'measures.json')).json()); l.world = new World(l.stage, h.X); if (o.world === false) l.world.root.visible = false; h.actions = new Actions(h, l.world); h.motion.ground = (x, z) => l.world.ground(x, z); h.motion.bounds = p => l.world.bounds(p); l.hairQ = o.hairQuality || 1; l.load(DEFAULT); h.update(1 / 60); await Promise.all([l.ready, h.combing]); return l; }
+   recipe() { return structuredClone(this.r); }
+   load(recipe) { const r = normalise(recipe), old = this.r; this.r = r; this.apply(old); return this.recipe(); }
    // push the recipe into the character; only what changed is rebuilt
    apply(old) {
      const { r, human: h, stage: st } = this, same = k => old && JSON.stringify(old[k]) === JSON.stringify(r[k]), sc = r.scale, P = h.rig.P;
 -    if (!same('coef') || !same('scale') || !same('asym')) {
-+    h.brawn = r.moon.muscle; { const k = Math.round(r.moon.tattoo); h.u.ink.value.set(k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0).multiplyScalar(r.moon.ink); } h.moonFace = r.face; h.figure = r.figure; h.cut = r.moon.cut; h.pecs = r.sex === 'f' ? .25 : 1; if (!same('coef') || !same('scale') || !same('asym')) {
++    h.brawn = r.moon.muscle; { const k = Math.round(r.moon.tattoo); h.u.ink.value.set(k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0).multiplyScalar(r.moon.ink); } h.moonFace = r.face; h.figure = r.sex === 'm' ? { ...r.figure, bust: 0 } : r.figure; h.cut = r.moon.cut; h.pecs = r.sex === 'f' ? .25 : 1; if (!same('coef') || !same('scale') || !same('asym')) {
        h.coef.fill(0); for (const k in r.coef) h.coef[k] = r.coef[k]; h.asym = r.asym; h.neck = r.scale.neck;
        const dh = sc.height - 172.6 - 0, legs = sc.legs * 4; const S = { scale_uplegs: (dh * .27 + legs * .52) / 10, scale_lowlegs: (dh * .25 + legs * .48) / 10, scale_spine_length: (dh * .41 - legs * .85) / 10, scale_neck_length: (dh * .07 - legs * .15) / 10, scale_uparms: (dh * .165 + sc.arms * 1.8) / 10, scale_lowarms: (dh * .13 + sc.arms * 1.5) / 10, scale_shoulder_width: sc.shoulders * .17, scale_r_hands: dh * .0025 + sc.hands * .11, scale_l_hands: dh * .0025 + sc.hands * .11 }; for (const q of 'lr') for (const f of ['index', 'middle', 'ring', 'pinky', 'thumb']) { const t = f === 'thumb' ? .65 : 1; S[`scale_${q}_${f}2_length`] = sc.fingers * .45 * t; S[`scale_${q}_${f}3_length`] = sc.fingers * .35 * t; } for (const k in S) h.p[P[k]] = S[k];
      }
@@ -22,6 +29,41 @@ index e73ec89..9dfef78 100644
      // a bare chest is shown as it is on men with a flat enough one; anybody else without a top is shown as a plain model
      const bare = this.bare = r.sex === 'm' && h.flat(); h.judge(bare && !r.photo); const wk = JSON.stringify([sewn(c), r.sex, bare, r.photo, h.shape]); if (wk !== this.wk && !this.dragging) { this.wk = wk; const job = this.ready = h.wear({ ...c, sex: r.sex, photo: r.photo }, bare).then(() => { if (this.ready === job) { this.sewing = false; this.onSewn?.(true); } }, e => { console.warn('sewing: ' + e.message); if (this.ready === job) { this.sewing = false; this.onSewn?.(false); } }); this.sewing = true; }
      h.face.user.set(expand(r.expr)); h.motion.handPose = { l: fingered(r.hands.l, r.fingers.l), r: fingered(r.hands.r, r.fingers.r) }; h.motion.userHand = { ...h.motion.handPose }; if (h.face.target !== r.mood) h.face.setEmotion(r.mood); if (st.lightName !== r.light) st.light(r.light);
+diff --git a/js/cloth/client.js b/js/cloth/client.js
+index 8cf05b2..8fa4d33 100644
+--- a/js/cloth/client.js
++++ b/js/cloth/client.js
+@@ -55,7 +55,7 @@ export class Clothes {
+   limit(p) { const v = p.veil, t = p.info.tri, was = p.hid || null, geo = p.mesh.geometry; if (!v && !was) return; const k = []; geo.clearGroups(); p.info.groups.forEach((q, j) => { const from = k.length; for (let i = q.start; i < q.start + q.count; i += 3) if (!v || !(v[t[i]] && v[t[i + 1]] && v[t[i + 2]])) k.push(t[i], t[i + 1], t[i + 2]); if (p.mats.length > 1 && k.length > from) geo.addGroup(from, k.length - from, j); }); p.hid = v; geo.setIndex(new THREE.BufferAttribute(new t.constructor(k), 1)); }
+   get any() { for (const _ in this.parts) return true; return false; }
+   // everything the physics needs to know about the body right now
+-  pose(dt) { const h = this.h, m = h.motion, o = { dt: Math.min(dt, 1 / 20), bones: h.rig.bones.slice(), rest: this.col.gather('cur', new Float32Array(this.col.n * 4)), ramp: null, path: null, x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw, floor: m.groundY ?? 0, tools: this.toolsNow ? this.toolsNow() : this.tools }; const d = this.settled && this.sent ? this.leap(this.sent.t) : 1e9; if (d > 36) o.ramp = this.ramp(); else if (d > 11) o.path = this.ramp(this.sent.p); this.settled = true; this.sent = { p: h.p.slice(), t: h.rig.t.slice() }; return o; }
++  pose(dt) { const h = this.h, m = h.motion, o = { dt: Math.min(dt, 1 / 20), bones: h.rig.bones.slice(), rest: this.col.gather('cur', new Float32Array(this.col.n * 4)), ramp: null, path: null, x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw, floor: m.groundY ?? 0, tools: this.toolsNow ? this.toolsNow() : this.tools }; { const J = h.rig.J.c_head, y = h.rig.t[J * 3 + 1]; const k = h.rig.t && `${m.legLen}|${h.p[h.rig.P.scale_spine_length]}`; if (this.tall !== undefined && k !== this.tall) this.growing = 24; this.tall = k; if (this.growing > 0 && this.headY !== undefined) { o.lift = y - this.headY; this.growing--; } this.headY = y; } const d = this.settled && this.sent ? this.leap(this.sent.t) : 1e9; if (d > 36) o.ramp = this.ramp(); else if (d > 11) o.path = this.ramp(this.sent.p); this.settled = true; this.sent = { p: h.p.slice(), t: h.rig.t.slice() }; return o; }
+   // how far the joint that moved most has come since it was at t
+   leap(t) { const T = this.h.rig.t; let d = 0; for (let i = 0; i < 381; i += 3) d = Math.max(d, (t[i] - T[i]) ** 2 + (t[i + 1] - T[i + 1]) ** 2 + (t[i + 2] - T[i + 2]) ** 2); return Math.sqrt(d); }
+   // called every frame with the pose that is about to be drawn
+diff --git a/js/cloth/engine.js b/js/cloth/engine.js
+index f96f3f1..1ab9a9e 100644
+--- a/js/cloth/engine.js
++++ b/js/cloth/engine.js
+@@ -152,7 +152,7 @@ export class ClothEngine {
+   }
+   // one frame. o: { dt, bones, rest, x, y, z, yaw, tools }
+   step(o) {
+-    const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
++    this.hair.lift = o.lift || 0; const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
+     if (jump) { x.body_fresh(); if (o.ramp && (W.length || this.hair.n)) { this.settle(o, c, s); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; this.newborn = false; return this.send(o, c, s, t0, this.hair.step(dt, T)); } }
+     if (!jump && o.path && W.length && cfg.on) { T = walk(1); this.along(o, c, s, dt, T); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; const t1 = now(), hair = this.hair.step(dt, T); this.hairMs = now() - t1; return this.send(o, c, s, t0, hair); }
+     this.pose(null, o.bones, c, s, o.x, o.y, o.z); this.time += dt;
+@@ -170,7 +170,7 @@ export class ClothEngine {
+   // a long way in one frame: the poses in between, one after the other
+   along(o, c, s, dt, T) { const x = this.x, n = o.path.length / 1536, e = dt / n; for (let r = 0; r < n; r++) { this.pose(null, o.path.subarray(r * 1536, r * 1536 + 1536), c, s, o.x, o.y, o.z); this.time += e; if (!r) x.body_carry(...T); for (const G of this.worn) { if (!r) x.cloth_carry(G.k, ...T); x.cloth_goal(G.k); x.cloth_begin(G.k); if (!r) this.pull(G.k, o.tools?.[G.spec.slot], dt); this.move(G, { dt: max(e, 1 / 240), steps: 5, slices: 1, damp: 4, floor: (o.floor ?? -900) + .4 }); x.cloth_wear(G.k); } } }
+   // dressing: the body goes from the fitting pose to the current one while the cloth follows, then it comes to rest. What is open in front is led along, or an arm coming down would drag one side of it to the back
+-  settle(o, c, s) { const x = this.x, n = o.ramp.length / 1536, extra = 26; if (this.hair.n) x.hair_fresh(); for (let r = 0; r < n + extra; r++) { const b = o.ramp.subarray(min(r, n - 1) * 1536, (min(r, n - 1) + 1) * 1536); this.pose(null, b, c, s, o.x, o.y, o.z); for (const G of this.worn) { x.cloth_goal(G.k); if (!r) x.cloth_reset(G.k); x.cloth_begin(G.k); this.move(G, { dt: 1 / 60, steps: 12, slices: r < n ? 2 : 1, damp: r < n ? 5 : 3, centre: .2, heal: 8, sleep: 0, hold: G.g.pull ? .03 * clamp((n + 16 - r) / 16, 0, 1) : 0, mu: r < n + 14 ? .1 : G.F.mu, free: 0, wind: [0, 0, 0], floor: (o.floor ?? -900) + .4 }); x.cloth_wear(G.k); } if (this.hair.n) { this.hair.params(1 / 60, { drag: r < n + 14 ? 8 : 4, wind: [0, 0, 0], rub: .2, steps: 8 }); x.hair_step(); } } }
++  settle(o, c, s) { const x = this.x, n = o.ramp.length / 1536, extra = 26; if (this.hair.n) x.hair_fresh(); for (let r = 0; r < n + extra; r++) { const b = o.ramp.subarray(min(r, n - 1) * 1536, (min(r, n - 1) + 1) * 1536); this.pose(null, b, c, s, o.x, o.y, o.z); for (const G of this.worn) { x.cloth_goal(G.k); if (!r) x.cloth_reset(G.k); x.cloth_begin(G.k); this.move(G, { dt: 1 / 60, steps: 12, slices: r < n ? 2 : 1, damp: r < n ? 5 : 3, centre: .2, heal: 8, sleep: 0, hold: G.g.pull ? .03 * clamp((n + 16 - r) / 16, 0, 1) : 0, mu: r < n + 14 ? .1 : G.F.mu, free: 0, wind: [0, 0, 0], floor: r < n ? -900 : (o.floor ?? -900) + .4 }); x.cloth_wear(G.k); } if (this.hair.n) { this.hair.params(1 / 60, { drag: r < n + 14 ? 8 : 4, wind: [0, 0, 0], rub: .2, steps: 8 }); x.hair_step(); } } }
+   send(o, c, s, t0, hair) { const x = this.x, out = this.worn.map(G => { x.cloth_draw(G.k, c, s, o.x, o.y, o.z); return { slot: G.spec.slot, key: G.key, v: this.f32(x.cloth_ptr(G.k, 16), G.d.nr * 7).slice() }; }); this.ms = now() - t0; return { out, hair, made: this.hair.made, ms: this.ms, long: !!(o.ramp || o.path) }; }
+   // hand tools: { grab: [{ i, to: [x, y, z] }], pins: [...] } in world coordinates
+   pull(k, t) { if (!t) return; for (const p of t.pins || []) this.x.cloth_pull(k, p.i, ...p.to, .9); for (const g of t.grab || []) this.x.cloth_pull(k, g.i, ...g.to, g.s ?? .5); }
 diff --git a/js/controls.js b/js/controls.js
 index 83ddb24..69cb05b 100644
 --- a/js/controls.js
@@ -41,9 +83,18 @@ index 83ddb24..69cb05b 100644
      const f = this.d < 200 ? 46 : 112; const p = this.d < 200 ? this.cur : { x: this.h.motion.pos.x, y: 88, z: this.h.motion.pos.z }; this.st.focus(Math.round(p.x), Math.round(p.y), Math.round(p.z), f);
    }
 diff --git a/js/gfx.js b/js/gfx.js
-index 6b6ad49..160f4a8 100644
+index 6b6ad49..92bb9a6 100644
 --- a/js/gfx.js
 +++ b/js/gfx.js
+@@ -68,7 +68,7 @@ const areaShadow = (stage, name, look, soft) => Fn(({ depthTexture, shadowCoord
+   // where the search meets nothing the point can still lie close behind an edge: a small sharp test decides, or single bright grains stay in the shade
+   const some = n.greaterThan(0), pen = some.select(z.sub(sum.div(n.max(1))).mul(area).mul(1.6).clamp(.10, 5), float(.12)).toVar(), near = some.select(float(.08), float(.20)).toVar(), lit = float(0).toVar();
+   for (let k = 0; k < soft; k++) { const t = disc(soft, k); lit.addAssign(T.step(z.sub(near.add(pen.mul(t[2] * .5))), at(t, pen))); }
+-  return lit.div(soft).mul(pow(stage.cloud.through(positionWorld, name), float(1.35)));
++  return lit.div(soft).mul(pow(stage.cloud.through(positionWorld, name), float(.8)));
+ });
+ // ---------------------------------------------------------------- stage
+ // key and rim: position, strength, colour, size of the light; env: the room it stands in; paper: colour of the page
 @@ -77,6 +77,8 @@ export const LIGHTS = {
    window: { key: [[-420, 170, 150], 3.1, '#f6f8ff', .20], rim: [[260, 240, -200], .7, '#ffeedd', .10], env: 'window', envI: .62, paper: '#f3f2ef', shade: .42, exp: 1.02 },
    daylight: { key: [[210, 360, 190], 4.1, '#fff1dc', .03], rim: [[-220, 200, -200], .9, '#c4dbff', .10], env: 'day', envI: .92, paper: '#f1f5f8', shade: .5, exp: .86 },
@@ -61,15 +112,27 @@ index 6b6ad49..160f4a8 100644
    night: { dome: ['#0f1829', '#1f2b40', '#101116'], box: [[10, 14, [-24, 18, 18], '#a9c4ff', 6], [5, 9, [22, 12, -20], '#ff9a50', 14], [3, 3, [12, 8, 26], '#ffc58a', 9]] },
  };
  const domeAt = (d, y, o) => o.copy(d[1]).lerp(y > 0 ? d[0] : d[2], Math.min(1, Math.abs(y) * 2.2));
-@@ -108,7 +111,7 @@ export class Stage {
+@@ -106,9 +109,9 @@ const film = Fn(([c0]) => { const c = c0.max(0).toVar(), l = dot(c, vec3(.2126,
+ export class Stage {
+   constructor(canvas, opt = {}) {
      this.canvas = canvas; this.opt = opt;
-     this.renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
+-    this.renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
++    this.renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
      this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 8, 2500);
 -    this.clay = uniform(0);
 +    this.clay = uniform(0); this.moon = { at: uniform(new THREE.Vector2(.5, .36)), r: uniform(.34), bite: uniform(.42), on: uniform(0), t: uniform(0) };
    }
    async init() {
      const r = this.renderer; await r.init();
+@@ -118,7 +121,7 @@ export class Stage {
+     const key = this.key = new THREE.DirectionalLight(0xffffff, 3), rim = this.rim = new THREE.DirectionalLight(0xffffff, 2);
+     this.uHalf = uniform(110); this.area = { key: uniform(.1), rim: uniform(.1) };
+     for (const l of [key, rim]) { l.castShadow = true; const c = l.shadow.camera; c.left = c.bottom = -110; c.right = c.top = 110; c.near = 50; c.far = 50 + RANGE; l.shadow.bias = 0; l.shadow.normalBias = .10; this.scene.add(l, l.target); }
+-    key.shadow.filterNode = areaShadow(this, 'key', 10, 16); rim.shadow.filterNode = areaShadow(this, 'rim', 6, 9); key.shadow.mapSize.set(2048, 2048); rim.shadow.mapSize.set(1024, 1024);
++    const F = this.opt.fast; key.shadow.filterNode = areaShadow(this, 'key', F ? 5 : 10, F ? 8 : 16); rim.shadow.filterNode = areaShadow(this, 'rim', F ? 3 : 6, F ? 5 : 9); key.shadow.mapSize.setScalar(F ? 1024 : 2048); rim.shadow.mapSize.setScalar(F ? 512 : 1024);
+     // light directions for transmission (unshadowed), in world space
+     this.page = uniform(new THREE.Color()); this.shade = uniform(.5); this.scene.background = null; r.setClearColor(0x000000, 0);
+     this.pmrem = new THREE.PMREMGenerator(r); this.envs = {}; this.sky = T.uniformArray(Array.from({ length: 9 }, () => new THREE.Vector3()), 'vec3'); this.skies = {};
 @@ -133,7 +136,7 @@ export class Stage {
      this.uKeyC.value.copy(this.key.color).multiplyScalar(L.key[1]); this.uRimC.value.copy(this.rim.color).multiplyScalar(L.rim[1]);
      this.envs[L.env] ||= this.pmrem.fromScene(envScene(L.env), .02).texture;
@@ -79,15 +142,60 @@ index 6b6ad49..160f4a8 100644
    }
    // keep the shadow frustum tight around the subject
    focus(x, y, z, half) {
-@@ -184,10 +187,23 @@ export class Stage {
+@@ -141,7 +144,7 @@ export class Stage {
+     for (const l of [this.key, this.rim]) { const d = l === this.key ? this.uKeyD.value : this.uRimD.value; l.target.position.set(x, y, z); l.position.copy(d).multiplyScalar(420).add(l.target.position); const c = l.shadow.camera; if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); } }
+   }
+   post() {
+-    const r = this.renderer, sp = this.pass = pass(this.scene, this.camera, { samples: 4 }), proj = this.uProj = uniform(1), asp = this.uAsp = uniform(1), shift = this.uShift = uniform(new THREE.Vector2());
++    const r = this.renderer, sp = this.pass = pass(this.scene, this.camera, { samples: this.opt.fast ? 0 : 4 }), proj = this.uProj = uniform(1), asp = this.uAsp = uniform(1), shift = this.uShift = uniform(new THREE.Vector2());
+     // Highlights are squeezed before the four samples of a pixel are averaged and opened again afterwards, so that bright edges stay smooth.
+     // skin.a carries the distance of everything opaque; alb.a says how much of the pixel is skin; cover how much is covered at all (the alpha
+     // of hair is spent on its own coverage, and glass and shadows blend without covering)
+@@ -150,7 +153,7 @@ export class Stage {
+     const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
+     const covered = q => max(tO.sample(q).a, tC.sample(q).r);
+     // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
+-    this.jitK = uniform(.9); const K = 9, E = 1.7, X = .62, wd = [.165, .092, .06];
++    this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];
+     const blur = (src, dir, first) => Fn(() => {
+       const c = src.sample(screenUV).toVar(), a = tA.sample(screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
+       const z = (first ? c.a.div(cov(screenUV)) : c.a).toVar(), sum = (first ? c.rgb.div(k) : c.rgb).toVar(), w = vec3(1).toVar();
+@@ -167,7 +170,7 @@ export class Stage {
+     const half = { type: THREE.HalfFloatType }, h = T.rtt(blur(tS, vec2(float(1).div(asp), 0), true), null, null, half), v = T.rtt(blur(h, vec2(0, 1), false), null, null, half);
+     // contact shade: how much of the space right in front of a surface is taken (scalable ambient obscurance), at half the resolution
+     const zAt = q => { const o = covered(q).toVar(); return tS.sample(q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
+-    this.shadeK = uniform(1); const AN = 11;
++    this.shadeK = uniform(1); const AN = fast ? 6 : 11;
+     const ao = Fn(() => {
+       const q = screenUV, z = zAt(q).toVar(), P = eye(q, z).toVar(), px = vec2(1).div(T.screenSize), dx = vec2(px.x, 0), dy = vec2(0, px.y), side = d => { const a = eye(q.add(d), zAt(q.add(d))).sub(P).toVar(), b = P.sub(eye(q.sub(d), zAt(q.sub(d)))).toVar(); return T.select(a.z.abs().lessThan(b.z.abs()), a, b); };
+       const n = normalize(cross(side(dx), side(dy).negate())).toVar(), turn = T.interleavedGradientNoise(T.screenCoordinate.xy).mul(6.2832).toVar(), rad = this.reach.mul(proj).div(z).toVar(), sum = float(0).toVar();
+@@ -177,6 +180,8 @@ export class Stage {
+     const aoT = T.rtt(ao, null, null, half); aoT._resolutionScale = .5;
+     const calm = Fn(() => { const q = screenUV, c = aoT.sample(q).toVar(), px = vec2(1).div(T.screenSize), s = c.x.toVar(), w = float(1).toVar(); for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) { const o = aoT.sample(q.add(vec2(x + .5, y + .5).mul(px))).toVar(), g = exp(abs(o.y.sub(c.y)).mul(-1.1)); s.addAssign(o.x.mul(g)); w.addAssign(g); } return vec4(s.div(w), c.y, 0, 1); })();
+     const aoB = T.rtt(calm, null, null, half); aoB._resolutionScale = .5;
++    // Seventh Moon: the sky is soft, so it is drawn at half the size; a little grain on top keeps it free of bands
++    const skyT = T.rtt(Fn(() => vec4(this.sky2(), 1))(), null, null, half); skyT._resolutionScale = fast ? .5 : 1; const sky = () => skyT.sample(screenUV).rgb.add(T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(260).mul(this.moon.on)).max(0);
+     const out = Fn(() => {
+       const al = tA.sample(screenUV).toVar(), o = tO.sample(screenUV).toVar(), a = covered(screenUV).toVar(), k = a.max(.004), c = open(o.rgb.div(k)).add(v.sample(screenUV).rgb.mul(al.rgb).div(k)).toVar();
+       // where skin shades skin, the shade is warm: light goes round inside before it comes back
+@@ -184,9 +189,30 @@ export class Stage {
        // hair over it. Along the outline of the skin a pixel is only partly skin; what shines through there is the hair behind it, not the page
        const hair = this.hair.node, h = hair.sample(screenUV).toVar(), px = vec2(1.5).div(T.screenSize), u = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => hair.sample(screenUV.add(vec2(x, y).mul(px)))).reduce((p, q) => p.add(q)).toVar(), uk = u.a.mul(.5).min(1).toVar(), under = u.rgb.div(u.a.max(.01)).mul(this.exposure).mul(uk), rest = a.oneMinus();
        const all = h.a.add(h.a.oneMinus().mul(a.add(rest.mul(uk)))).toVar(); c.assign(h.rgb.mul(this.exposure).add(h.a.oneMinus().mul(c.mul(a).add(under.mul(rest)))).div(all.max(.004)));
 -      return vec4(mix(this.page, film(c), all), 1);
-+      return vec4(mix(this.sky2(), film(c), all), 1);
++      return vec4(mix(sky(), film(c), all), 1);
      })();
-     this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = out;
-   }
+-    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = out;
++    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = fast ? this.smooth(out) : out;
++  }
++  // Seventh Moon: edges smoothed in the finished picture (after Lottes' FXAA, short form) in place of four samples a pixel
++  smooth(out) {
++    const t = T.rtt(out, null, null, { type: THREE.HalfFloatType }); return Fn(() => {
++      const q = screenUV, p = vec2(1).div(T.screenSize).toVar(), L = c => dot(c.sqrt(), vec3(.299, .587, .114)), g = (x, y) => t.sample(q.add(vec2(x, y).mul(p))).rgb, m = g(0, 0).toVar(), lm = L(m).toVar(), a = L(g(-.5, -.5)).toVar(), b = L(g(.5, -.5)).toVar(), c = L(g(-.5, .5)).toVar(), d = L(g(.5, .5)).toVar();
++      const lo = T.min(lm, T.min(T.min(a, b), T.min(c, d))).toVar(), hi = max(lm, max(max(a, b), max(c, d))).toVar(), dir = vec2(c.add(d).sub(a.add(b)), a.add(c).sub(b.add(d))).toVar(), k = T.min(abs(dir.x), abs(dir.y)).add(a.add(b).add(c).add(d).mul(.03).max(.008)).reciprocal(); dir.assign(dir.mul(k).clamp(-8, 8).mul(p));
++      const s = f => t.sample(q.add(dir.mul(f))).rgb, A = s(-1 / 6).add(s(1 / 6)).mul(.5).toVar(), B = A.mul(.5).add(s(-.5).add(s(.5)).mul(.25)).toVar(), lB = L(B);
++      return vec4(T.select(hi.sub(lo).lessThan(hi.mul(.10).max(.02)), m, T.select(lB.lessThan(lo).or(lB.greaterThan(hi)), A, B)), 1); })();
++  }
 +  // Seventh Moon: the page behind the person. For every light but ours it is plain paper; ours has the last moon, with the bite already in it, and mist above the water
 +  sky2() {
 +    const M = this.moon, q = screenUV, asp = this.uAsp, tall = T.min(asp, 1.0);
@@ -100,12 +208,58 @@ index 6b6ad49..160f4a8 100644
 +    const mist = fb(vec2(q.x.mul(asp).mul(2.6).add(M.t.mul(.02)), q.y.mul(7).sub(M.t.mul(.006)))).mul(smoothstep(.42, .95, up)).mul(.13), g = T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(200);
 +    const moon = mix(base, mix(face.mul(.74), dark, eaten), disc).add(vec3(.5, .72, .78).mul(mist)).mul(float(1).sub(vec2(q.x.sub(.5), q.y.sub(.5)).length().pow(2).mul(.55))).add(g);
 +    return mix(this.page, moon.max(0).pow(2.05), M.on);
-+  }
+   }
    resize(w, h, dpr) { this.renderer.setPixelRatio(dpr); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); this.uAsp.value = w / h; }
    render() { this.uProj.value = .5 / Math.tan(this.camera.fov * Math.PI / 360); this.uCam.value.copy(this.camera.matrixWorld); this.uShift.value.fromArray(this.camera.projectionMatrix.elements, 8); if (this.cloud.due) { this.cloud.draw(...this.cloud.due); this.cloud.due = null; } this.hair.draw(); this.pipe.render(); }
+diff --git a/js/hair/engine.js b/js/hair/engine.js
+index 364fa65..a9181fb 100644
+--- a/js/hair/engine.js
++++ b/js/hair/engine.js
+@@ -31,7 +31,7 @@ export class HairEngine {
+   params(dt, o = {}) { const c = this.cfg, e = this.E.cfg, w = o.wind || e.wind, P = this.E.f32(this.x.hair_ptr(4), 17), k = o.wind ? 1 : c.wind; P[0] = dt; P[1] = o.steps ?? Math.max(8, Math.round(dt * 600)); P[2] = 980 * c.gravity * (e.gravity ?? 1); P[3] = o.drag ?? c.drag; P[4] = w[0] * k; P[5] = w[1] * k; P[6] = w[2] * k; P[7] = this.E.time; P[8] = c.mu; P[9] = o.rub ?? c.rub; P[10] = c.volume; P[11] = c.stiff; P[12] = .12; P[13] = c.hold; P[14] = o.with ?? c.with[0] + c.with[1] * this.E.stir; P[15] = this.E.stir; P[16] = o.steps ? 0 : this.E.sleep; }
+   // after the clothes have moved. carry: the part of a walk, or all of a jump, that comes for free
+   step(dt, carry) {
+-    const { x } = this; if (!this.n) return null; if (this.first || !this.cfg.on) { x.hair_fresh(); this.first = false; } else if (carry) x.hair_carry(...carry); this.params(dt, this.cfg.on ? {} : { steps: 1 }); if (x.hair_step() < 0) this.blown = (this.blown || 0) + 1;
++    const { x } = this; if (!this.n) return null; if (this.first || !this.cfg.on) { x.hair_fresh(); this.first = false; } else if (carry || this.lift) { const C = carry ? [...carry] : [0, 0, 1, 0, 0, 0, 0]; C[5] += this.lift || 0; x.hair_carry(...C); } this.params(dt, this.cfg.on ? {} : { steps: 1 }); if (x.hair_step() < 0) this.blown = (this.blown || 0) + 1;
+     return this.E.f32(x.hair_ptr(3), this.n * this.k * 4).slice();
+   }
+ }
+diff --git a/js/hair/fibre.js b/js/hair/fibre.js
+index aa7f477..a3b3d28 100644
+--- a/js/hair/fibre.js
++++ b/js/hair/fibre.js
+@@ -15,7 +15,7 @@ const add = m => { m.transparent = true; m.blending = THREE.CustomBlending; m.bl
+ export class HairLayer {
+   constructor(stage) {
+     this.stage = stage; const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true };
+-    this.front = new THREE.RenderTarget(4, 4, o); this.next = new THREE.RenderTarget(4, 4, o); this.sheets = new THREE.RenderTarget(4, 4, { ...o, count: 4 }); this.sheets.textures.forEach((t, i) => t.name = names[i]); this.ref = uniform(100); this.gloss = uniform(2); this.depth = uniform(1.35); this.body = uniform(.8);      // how strong the light on the surface is, how dark it gets between the locks, how much light wanders on from hair to hair
++    this.front = new THREE.RenderTarget(4, 4, o); this.next = new THREE.RenderTarget(4, 4, o); this.sheets = new THREE.RenderTarget(4, 4, { ...o, ...(stage.opt.fast ? { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } : {}), count: 4 }); this.sheets.textures.forEach((t, i) => t.name = names[i]); this.ref = uniform(100); this.gloss = uniform(2); this.depth = uniform(1.35); this.body = uniform(.8);      // how strong the light on the surface is, how dark it gets between the locks, how much light wanders on from hair to hair
+     this.mrt = T.mrt(Object.fromEntries(names.map(n => [n, vec4(0)]))); for (const n of names) this.mrt.setBlendMode(n, one).setClearColor(n, 0, 0);
+     this.solid = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); this.solid.colorWrite = false; this.size = new THREE.Vector2();
+     // the four sheets as one: colour times cover, and cover. In the last one what lies further in counts less, so it needs a second number for its cover; there red
+@@ -25,7 +25,7 @@ export class HairLayer {
+   tint(c) { this.tone.value = Math.min(4, Math.max(.2, (Math.max(c.g, .002) / Math.sqrt(Math.max(c.r, .002) * Math.max(c.b, .002))) ** .85)); }
+   // far: distance to the head. Shadows on hair come from the lamps' maps, which exist once the scene has been drawn
+   draw() {
+-    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const w = this.size.x, h = this.size.y; this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
++    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
+     const mask = c.layers.mask, keep = [r.getRenderTarget(), r.getMRT(), r.autoClear, r.transparent]; r.autoClear = true;
+     c.layers.set(LAYER.front); r.setMRT(null); r.setRenderTarget(this.front); r.render(scene, c); c.layers.set(LAYER.next); r.setRenderTarget(this.next); r.render(scene, c);
+     c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null;
+diff --git a/js/hair/volume.js b/js/hair/volume.js
+index f6d97c1..a1b0868 100644
+--- a/js/hair/volume.js
++++ b/js/hair/volume.js
+@@ -46,6 +46,6 @@ export class HairVolume {
+   // for a point of the world: what the hair lets through (key, rim, room). Points outside the box look at where their way to the lamp enters it. lamp: 'key' or 'rim'
+   through(world, lamp) {
+     const q = this.home.mul(vec4(world, 1)).xyz.sub(this.lo).div(this.size).toVar(); if (!lamp) { const I = q.sub(.5).abs(), inside = T.step(max(I.x, max(I.y, I.z)), .5); return mix(vec4(1, 1, 1, 0), this.look(this.light.texture, q, true), inside.mul(this.on)); }
+-    const d = this[lamp].div(this.size).toVar(), i = vec3(1).div(T.select(d.abs().lessThan(1e-5), vec3(1e-5), d)), a = q.negate().mul(i), b = q.oneMinus().mul(i), lo = min(a, b), hi = max(a, b), t0 = max(max(lo.x, lo.y), max(lo.z, 0)).toVar(), t1 = min(min(hi.x, hi.y), hi.z), v = this.look(this.light.texture, q.add(d.mul(t0)), true); return T.select(t1.greaterThan(t0).and(this.on.greaterThan(.5)), lamp === 'key' ? v.x : v.y, float(1));
++    const d = this[lamp].div(this.size).toVar(), i = vec3(1).div(T.select(d.abs().lessThan(1e-5), vec3(1e-5), d)), a = q.negate().mul(i), b = q.oneMinus().mul(i), lo = min(a, b), hi = max(a, b), t0 = max(max(lo.x, lo.y), max(lo.z, 0)).toVar(), t1 = min(min(hi.x, hi.y), hi.z), v = this.look(this.light.texture, q.add(d.mul(t0)), true); return T.select(t1.greaterThan(t0).and(this.on.greaterThan(.5)), mix(lamp === 'key' ? v.x : v.y, float(1), T.smoothstep(0, 6, t0)), float(1));
+   }
  }
 diff --git a/js/human.js b/js/human.js
-index 54f1b4e..b9220e5 100644
+index 54f1b4e..8a8f3ca 100644
 --- a/js/human.js
 +++ b/js/human.js
 @@ -1,3 +1,4 @@
@@ -141,7 +295,7 @@ index 54f1b4e..b9220e5 100644
      this.build(); this.clothes = new Clothes(this, this.stage, { base: this.base, mode: this.opt.physics, quality: this.opt.clothQuality }); await this.clothes.init(); await this.clothes.set({});
    }
    build() {
-@@ -69,12 +72,12 @@ export class Human {
+@@ -69,14 +72,14 @@ export class Human {
    // neck thickness: a smooth widening around the neck's own axis, shared by skin and collar. The jaw, skull and shoulders keep their shape
    neckAt(x, y, z, o) { const k = this.neck * .15; o[0] = o[1] = o[2] = 0; if (!k || y < 138 || y > 163) return; const S = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }, dz = z - ((y - 147) * .4 - .5), r = Math.hypot(x, dz), w = k * S(138, 148, y) * (1 - S(149.5, 156.5, y)) * (1 - S(7.5, 13, r)); o[0] = x * w; o[2] = dz * w; }
    setIdentity(quick) { this.once = false; this.headAt = (this.headAt || 0) + 1; // quick: while a slider is moving, hair keeps its last shape
@@ -154,14 +308,18 @@ index 54f1b4e..b9220e5 100644
 -    this.arms.identity(this.coef); this.hand.shape(this.arms.base, this.handCfg); this.nails.sink(this.arms.base, this.hand.normals); this.body.identity(this.coef); warp(this.body.base); this.asymWarp(this.body.base); this.feet.identity(this.coef); this.feet.pos.set(this.feet.d.pos); for (const k of ['arms', 'body', 'feet']) this.shaped(k); for (const k in this.garments) this.fitGarment(this.garments[k]);
 +    this.arms.identity(this.coef); this.hand.shape(this.arms.base, this.handCfg); this.nails.sink(this.arms.base, this.hand.normals); this.body.identity(this.coef); warp(this.body.base); this.asymWarp(this.body.base); this.feet.identity(this.coef); this.feet.pos.set(this.feet.d.pos); this.muscles(); for (const k of ['arms', 'body', 'feet']) this.shaped(k); for (const k in this.garments) this.fitGarment(this.garments[k]);
      this.restArms(quick);
-     this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) this.setHair();
+-    this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) this.setHair();
++    this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) { this.stand(); this.setHair(); }
    }
-@@ -86,6 +89,17 @@ export class Human {
+   // Arms hang beside the body, not inside it. How far they are held out follows from hips, waist, shoulders, arms and what is worn: the arm of
+   // the standing body is moved outwards until forearm and hand only just touch. The upper forearm may press in a little, as flesh does
+@@ -86,6 +89,18 @@ export class Human {
      for (let it = 0; it < (quick ? 2 : 5); it++) { r.fk(m.standing(this.p, w)); r.updateBones(); const side = new Map(); for (const i of B) { const [x, y, z] = at(i), k = Math.round(y / 1.6) * 1000 + Math.round(z / 1.6); if (!(side.get(k) >= x)) side.set(k, x); } let gap = 9; for (const i of A) { const [x, y, z] = at(i), a = Math.round(y / 1.6), b = Math.round(z / 1.6); let s = -1; for (let u = a - 1; u <= a + 1; u++) for (let v = b - 1; v <= b + 1; v++) s = Math.max(s, side.get(u * 1000 + v) ?? -1); if (s > 0) gap = Math.min(gap, x - s - room + 1.1 * Math.max(0, 1 - (R[i * 4] - 34) / 15)); } const n = Math.min(.42, Math.max(0, w - gap / 56)); if (Math.abs(n - w) < .003) { w = n; break; } w = n; }
      m.wide = w; r.fk(keep); r.updateBones();
    }
 +  // Seventh Moon: muscles. The broad part moves the mesh along its resting normals, the fine part is relief in the shader (skin.js)
 +  muscles() {
++    { const B = this.body.base, Z = this.softZ ||= new Float32Array(this.body.n); for (let i = 0; i < Z.length; i++) Z[i] = B[i * 3 + 2]; } // the chest as it is without muscle, for flat()
 +    for (const q of ['body', 'arms']) { const m = this[q]; applyFace(m.figT ||= bodyTable(m.d.pos, m.n), this.figure || {}, m.base); }
 +    const M = this.D.muscle, k = this.brawn || 0; this.u.cut.value = (this.cut || 0) * (.35 + .65 * k); this.u.pecs.value = this.pecs ?? 1; if (!M || !k) return;
 +    for (const q of ['body', 'arms']) { const m = this[q], B = m.base, c = m.brawn ||= this.muscleMap(m, M); for (let i = 0; i < m.n; i++) { const a = c.h[i] * k * (1 - c.c[i] * (1 - (this.pecs ?? 1))); B[i * 3] += c.n[i * 3] * a; B[i * 3 + 1] += c.n[i * 3 + 1] * a; B[i * 3 + 2] += c.n[i * 3 + 2] * a; } }
@@ -174,7 +332,32 @@ index 54f1b4e..b9220e5 100644
    // what was shaped by hand lies on top of every measurement
    shaped(k) { const S = this.sculpt[k]; if (!S) return; const m = this[k], B = m.base || m.pos; for (let i = 0; i < B.length; i++) B[i] += S[i]; }
    setSculpt(o) { this.sculpt = {}; for (const k of PARTS) if (o[k]) this.sculpt[k] = unpackShape(o[k], this[k].n); this.sculptAt++; this.setIdentity(); }
-@@ -154,8 +168,10 @@ export class Human {
+@@ -105,8 +120,10 @@ export class Human {
+     add('outer', oI);
+    
+     // the arms make room for the new clothes just before these are put on: moved apart afterwards, the hands would take a coat along
+-    await this.person(); if (this.want !== key) return; if (await this.clothes.wear(list, () => { this.spread = this.room(f); this.restArms(); }) === false || this.want !== key) return; this.dress(c, bareOK); this.tint();
++    await this.person(); if (this.want !== key) return; if (await this.clothes.wear(list, () => { this.spread = this.room(f); this.restArms(); this.stand(); }) === false || this.want !== key) return; this.dress(c, bareOK); this.tint();
+   }
++  // Seventh Moon: a body that has just become taller or shorter needs a moment to find its stance. Clothes are only put on once it has, or they start at the wrong height
++  stand() { const m = this.motion, k = [m.legLen, this.p[this.rig.P.scale_spine_length]].map(v => v.toFixed(2)).join(); if (this.stoodAs === k) return; const first = !this.stoodAs; this.stoodAs = k; if (first || this.held || this.tracker?.on) return; for (let i = 0; i < 45; i++) m.update(1 / 30, this.p, this.face); this.grown = 1; }
+   prepare(file, d) {
+     const S = d.meta.rps, n = d.meta.nv, P = d.pos; d.rp1 = Float32Array.from(d.rp, v => v * S); d.vmap ||= Uint16Array.from({ length: n }, (_, i) => i); d.uv ||= new Uint16Array(n * 2); { const seen = new Map(), I = d.inner = new Uint8Array(n), F = []; for (let i = 0; i < n; i++) { const k = d.rp[i * 3] + '|' + d.rp[i * 3 + 1] + '|' + d.rp[i * 3 + 2]; if (seen.has(k)) { I[i] = 1; F.push(i * 3, seen.get(k) * 3); } else seen.set(k, i); } d.fold = Int32Array.from(F); } // the folded-in side of each hem
+     if (file === 'shoes') { const T = d.posT = new Float32Array(P), S = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }; for (let i = 0; i < n; i++) if (d.da[i * 4] === 210) { d.da[i * 4 + 1] = 240; const w = .75 * S(8.5, 12, d.rp1[i * 3 + 1]) + .30 * S(9.8, 11.8, d.rp1[i * 3 + 1]); for (let q = 0; q < 3; q++) T[i * 3 + q] += d.rn[i * 3 + q] / 127 * w; } } // the sock is full when no trouser leg covers it
+@@ -134,10 +151,10 @@ export class Human {
+   flat() {
+     const B = this.body, P = B.base, D = B.d.pos, S = this.sculpt.body, sides = this.chestMap ||= [1, -1].map(s => [[10.2, 125.2, 1.6], [1.2, 125.2, 1.4], [10, 119, 1.3]].map(([x, y, r]) => { const L = []; for (let i = 0; i < B.n; i++) if (D[i * 3 + 2] > 3 && Math.hypot(D[i * 3] - s * x, D[i * 3 + 1] - y) < r) L.push(i); return L; }));
+     if (S) for (let i = 0; i < B.n; i++) if (S[i * 3 + 2] > 1.2 && D[i * 3 + 2] > 3 && Math.abs(D[i * 3]) < 16 && D[i * 3 + 1] > 118 && D[i * 3 + 1] < 133) return false;
+-    const z = L => L.reduce((q, i) => q + P[i * 3 + 2], 0) / L.length; return sides.every(([top, bone, fold]) => { const q = z(top); return q - z(bone) + .25 * (q - z(fold)) < -.55; });
++    const Z = this.softZ, z = L => L.reduce((q, i) => q + (Z ? Z[i] + (S ? S[i * 3 + 2] : 0) : P[i * 3 + 2]), 0) / L.length; return sides.every(([top, bone, fold]) => { const q = z(top); return q - z(bone) + .25 * (q - z(fold)) < -.55; });
+   }
+   // may this body show a bare chest? Asked at every change, so that it also holds while a slider is moving and while new clothes are being sewn
+-  judge(ok) { const f = this.on; this.bareOK = ok; if (!f || f.top !== 'bare' || f.plain === !ok) return; f.plain = !ok; this.w.chest.value = ok ? 1 : 0; this.clay(); this.placeChest(); }
++  judge(ok) { const f = this.on; this.bareOK = ok; if (!f || f.top !== 'bare' || f.plain === !ok) return; this.w.chest.value = ok ? 1 : 0; if (ok) this.placeChest(); }
+   // Nipples belong where the chest stands out most to the front and a little to the side, not at one spot of the skin: on a slim man that is higher and farther out than on a heavy one.
+   // at: moved by hand, cm outwards and up
+   placeChest(at) {
+@@ -154,8 +171,10 @@ export class Human {
        const l = a.value.r * .3 + a.value.g * .59 + a.value.b * .11; o.cord.value.copy(own.trim?.a ? soft(own.trim.a) : a.value).multiplyScalar(l > .5 ? .86 : 1.25).addScalar(l > .5 ? 0 : .05); o.knob.value.copy(a.value).multiplyScalar(l > .35 ? .42 : .55).addScalar(l > .35 ? .01 : .02); if (p.id === 'blouse') o.knob.value.setRGB(.72, .70, .66); o.metal.value.set(p.id === 'zip' ? METAL.silver : METAL.brass); } }
    // which skin can be seen: everything that does not lie well inside a piece of cloth
    cover() {
@@ -186,7 +369,7 @@ index 54f1b4e..b9220e5 100644
      this.feetPart.mesh.visible = all || !G.feet;
    }
    // one surface where two skin parts meet: same place, same normal
-@@ -181,7 +197,7 @@ export class Human {
+@@ -181,7 +200,7 @@ export class Human {
    // leg length and hip height of the current body, so that the clips fit any stature
    measureLegs() { const r = this.rig, p = new Float32Array(NP); for (let i = 136; i < NP; i++) p[i] = this.p[i]; r.fk(p); const t = r.t, J = r.J, d = (a, b) => Math.hypot(t[J[a] * 3] - t[J[b] * 3], t[J[a] * 3 + 1] - t[J[b] * 3 + 1], t[J[a] * 3 + 2] - t[J[b] * 3 + 2]), m = this.motion; m.legLen = d('l_upleg', 'l_lowleg') + d('l_lowleg', 'l_foot'); m.scale = m.legLen / 84.03; { const a = J.l_foot * 3, b = J.l_ball * 3; m.footLen = Math.hypot(t[a] - t[b], t[a + 2] - t[b + 2]); } m.hipFix = 0; this.shoulderX = t[J.l_uparm * 3]; const j = J.c_head * 4; m.restHead = Array.from(r.q.subarray(j, j + 4)); }
    update(dt) {
@@ -209,7 +392,7 @@ index e4b8045..3fbfcdd 100644
    // goes on from this pose, whatever put the body into it
    resume(p) { this.was = p.slice(0, 136); this.shown = p.slice(0, 136); this.ran = this; }
 diff --git a/js/recipe.js b/js/recipe.js
-index 81efee1..882f16e 100644
+index 81efee1..a5140f4 100644
 --- a/js/recipe.js
 +++ b/js/recipe.js
 @@ -1,3 +1,4 @@
@@ -234,7 +417,7 @@ index 81efee1..882f16e 100644
    const o = structuredClone(DEFAULT), num = (x, a, b, d) => { x = Number(x); return Number.isFinite(x) ? Math.min(b, Math.max(a, x)) : d; }, hex = (x, d) => /^#[0-9a-f]{6}$/i.test(x) ? x.toLowerCase() : d; if (typeof r.name === 'string') o.name = r.name.slice(0, 60);
    if (r.coef) { o.coef = {}; for (const k in r.coef) { const i = +k; if (Number.isInteger(i) && i >= 0 && i < SHAPES) { const v = num(r.coef[k], -3.5, 3.5, 0); if (v) o.coef[i] = Math.round(v * 1e4) / 1e4; } } }
 -  const L = { scale: { height: [145, 205], legs: [-1, 1], arms: [-1, 1], shoulders: [-1, 1], hands: [-1, 1], neck: [-1, 1], fingers: [-1, 1] }, skin: { tone: [.15, 10], redness: [0, 2], freckles: [0, 1.5], moles: [0, 1], stubble: [0, 1.6], oil: [0, 2], relief: [0, 3], veins: [0, 1.5], lips: [0, 1.2], sun: [0, 1], nippleOut: [-4, 4], nippleUp: [-5, 5] }, eyes: { pupil: [.15, .7], ring: [0, 1], red: [0, 1] }, hair: { front: [0, 1], clump: [0, 1.5], frizz: [0, 3], hold: [.1, 4], stiff: [.2, 5], grey: [0, 1], length: [.3, 1.6], volume: [.2, 1.8], density: [.3, 1.3], curl: [0, 1.5], tie: [0, 1], side: [-1, 1], seed: [1, 1e6], brows: [.3, 1.6], lashes: [.4, 1.7], gloss: [0, 2], roots: [0, 1] }, clothes: { wash: [0, 1] }, hand: { thick: [-1, 1], joints: [-1, 1], tendons: [0, 2], knuckles: [0, 2] }, nails: { length: [0, 1] }, teeth: { size: [-1, 1], long: [-1, 1], gap: [0, 1], crooked: [0, 1], white: [0, 1] } };
-+  const L = { scale: { height: [145, 205], legs: [-1, 1], arms: [-1, 1], shoulders: [-1, 1], hands: [-1, 1], neck: [-1, 1], fingers: [-1, 1] }, skin: { tone: [.15, 10], redness: [0, 2], freckles: [0, 1.5], moles: [0, 1], stubble: [0, 1.6], oil: [0, 2], relief: [0, 3], veins: [0, 1.5], lips: [0, 1.2], sun: [0, 1], nippleOut: [-4, 4], nippleUp: [-5, 5] }, eyes: { pupil: [.15, .7], ring: [0, 1], red: [0, 1] }, hair: { front: [0, 1], clump: [0, 1.5], frizz: [0, 3], hold: [.1, 4], stiff: [.2, 5], grey: [0, 1], length: [.3, 1.6], volume: [.2, 1.8], density: [.3, 1.3], curl: [0, 1.5], tie: [0, 1], side: [-1, 1], seed: [1, 1e6], brows: [.3, 1.6], lashes: [.4, 1.7], gloss: [0, 2], roots: [0, 1] }, clothes: { wash: [0, 1] }, hand: { thick: [-1, 1], joints: [-1, 1], tendons: [0, 2], knuckles: [0, 2] }, nails: { length: [0, 1] }, moon: { muscle: [0, 1.3], cut: [0, 1.3], tattoo: [0, 3], ink: [0, 1] }, teeth: { size: [-1, 1], long: [-1, 1], gap: [0, 1], crooked: [0, 1], white: [0, 1] } };
++  const L = { scale: { height: [150, 193], legs: [-1, 1], arms: [-1, 1], shoulders: [-1, 1], hands: [-1, 1], neck: [-1, 1], fingers: [-1, 1] }, skin: { tone: [.15, 10], redness: [0, 2], freckles: [0, 1.5], moles: [0, 1], stubble: [0, 1.6], oil: [0, 2], relief: [0, 3], veins: [0, 1.5], lips: [0, 1.2], sun: [0, 1], nippleOut: [-4, 4], nippleUp: [-5, 5] }, eyes: { pupil: [.15, .7], ring: [0, 1], red: [0, 1] }, hair: { front: [0, 1], clump: [0, 1.5], frizz: [0, 3], hold: [.1, 4], stiff: [.2, 5], grey: [0, 1], length: [.3, 1.6], volume: [.2, 1.8], density: [.3, 1.3], curl: [0, 1.5], tie: [0, 1], side: [-1, 1], seed: [1, 1e6], brows: [.3, 1.6], lashes: [.4, 1.7], gloss: [0, 2], roots: [0, 1] }, clothes: { wash: [0, 1] }, hand: { thick: [-1, 1], joints: [-1, 1], tendons: [0, 2], knuckles: [0, 2] }, nails: { length: [0, 1] }, moon: { muscle: [0, 1.3], cut: [0, 1.3], tattoo: [0, 3], ink: [0, 1] }, teeth: { size: [-1, 1], long: [-1, 1], gap: [0, 1], crooked: [0, 1], white: [0, 1] } };
    for (const g in L) for (const k in L[g]) if (r[g] && k in r[g]) o[g][k] = num(r[g][k], ...L[g][k], o[g][k]); for (const [g, ks] of [['eyes', ['color', 'inner']], ['hair', ['color']], ['clothes', ['tee', 'tee2', 'jeans', 'jeans2', 'coat', 'coat2', 'shoe', 'accent', 'base']]]) for (const k of ks) if (r[g]?.[k]) o[g][k] = hex(r[g][k], o[g][k]); if (r.hair && (r.hair.style in STYLES || r.hair.style === 'bald')) o.hair.style = r.hair.style; o.hair.side = o.hair.side < 0 ? -1 : 1; for (const k in STYLES) { const b = clean(r.hair?.brush?.[k]); if (b) o.hair.brush[k] = b; } o.asym = num(r.asym, 0, 2, 1); o.photo = r.photo === true; if (Object.hasOwn(NAIL, r.nails?.form)) o.nails.form = r.nails.form;
    for (const k in MAKEUP) if (r.makeup && k in r.makeup) o.makeup[k] = typeof MAKEUP[k] === 'string' ? hex(r.makeup[k], MAKEUP[k]) : num(r.makeup[k], 0, 1, MAKEUP[k]); for (const k of ['head', 'body', 'arms', 'feet']) if (typeof r.sculpt?.[k] === 'string' && r.sculpt[k].length < 9e5 && /^[A-Za-z0-9+/]*=*$/.test(r.sculpt[k])) o.sculpt[k] = r.sculpt[k];
 +  for (const k in FIGURE) { const v = num(r.figure?.[k], -1.5, 1.5, 0); if (v) o.figure[k] = Math.round(v * 1e3) / 1e3; }
@@ -338,3 +521,17 @@ index 2b5b3a7..91fc3fc 100644
 +    el('p', { class: 'note' }, 'Drag on the skin to shape it, beside the person to turn the view. Pull a dot for the big shapes. Clothes and hair follow.'),
      ed.when(any, el('button', { class: 'wide', onclick: () => back(area, 'This area is back as measured')() }, 'Take back this area'), el('button', { class: 'wide', onclick: back(null, 'All shaping taken back') }, 'Take back everything'))];
  }
+diff --git a/js/wardrobe.js b/js/wardrobe.js
+index 533df87..62767f6 100644
+--- a/js/wardrobe.js
++++ b/js/wardrobe.js
+@@ -17,7 +17,8 @@ export const UNDER = { briefs: 'Briefs', trunks: 'Trunks' };
+ const COVER = { bare: 'tee', sports: 'tee', swim: 'tee' };
+ export const covers = (slot, k) => slot === 'top' ? !COVER[k] : k !== 'none';
+ export function outfit(c, sex, bare) {
+-  const top = c.photo && COVER[c.top] ? COVER[c.top] : c.top, plain = top === 'bare' && !bare, tI = TOP[top], dress = !!(tI.one && tI.cut), bottom = dress && BOTTOM[c.bottom].cut ? 'none' : c.photo && c.bottom === 'none' && !dress ? 'jeans' : c.bottom, bI = BOTTOM[bottom], under = UNDER[c.under] ? c.under : sex === 'f' ? 'briefs' : 'trunks', swim = top === 'swim', over = !!bI.fit;
++  const top = c.photo && COVER[c.top] ? COVER[c.top] : c.top === 'bare' && !bare ? (sex === 'f' ? 'sports' : 'tank') : c.top, plain = false, // Seventh Moon: never the clay model. Who may not go bare wears something
++    tI = TOP[top], dress = !!(tI.one && tI.cut), bottom = dress && BOTTOM[c.bottom].cut ? 'none' : c.photo && c.bottom === 'none' && !dress ? 'jeans' : c.bottom, bI = BOTTOM[bottom], under = UNDER[c.under] ? c.under : sex === 'f' ? 'briefs' : 'trunks', swim = top === 'swim', over = !!bI.fit;
+   return { top, plain, bottom, outer: OUTER[c.outer] && c.outerOn !== false ? c.outer : 'none', feet: c.feet, under, dress, swim, over, cut: over ? bI.fit : swim ? 'swim' : under, pattern: !!tI.cut, underSeen: !swim && !over && (!!bI.open || bottom === 'none') };
+ }
+ // everything that decides how the clothes are cut and sewn; colours and prints are not among it

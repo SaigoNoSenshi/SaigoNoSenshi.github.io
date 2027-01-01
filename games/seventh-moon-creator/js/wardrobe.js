@@ -17,7 +17,8 @@ export const UNDER = { briefs: 'Briefs', trunks: 'Trunks' };
 const COVER = { bare: 'tee', sports: 'tee', swim: 'tee' };
 export const covers = (slot, k) => slot === 'top' ? !COVER[k] : k !== 'none';
 export function outfit(c, sex, bare) {
-  const top = c.photo && COVER[c.top] ? COVER[c.top] : c.top, plain = top === 'bare' && !bare, tI = TOP[top], dress = !!(tI.one && tI.cut), bottom = dress && BOTTOM[c.bottom].cut ? 'none' : c.photo && c.bottom === 'none' && !dress ? 'jeans' : c.bottom, bI = BOTTOM[bottom], under = UNDER[c.under] ? c.under : sex === 'f' ? 'briefs' : 'trunks', swim = top === 'swim', over = !!bI.fit;
+  const top = c.photo && COVER[c.top] ? COVER[c.top] : c.top === 'bare' && !bare ? (sex === 'f' ? 'sports' : 'tank') : c.top, plain = false, // Seventh Moon: never the clay model. Who may not go bare wears something
+    tI = TOP[top], dress = !!(tI.one && tI.cut), bottom = dress && BOTTOM[c.bottom].cut ? 'none' : c.photo && c.bottom === 'none' && !dress ? 'jeans' : c.bottom, bI = BOTTOM[bottom], under = UNDER[c.under] ? c.under : sex === 'f' ? 'briefs' : 'trunks', swim = top === 'swim', over = !!bI.fit;
   return { top, plain, bottom, outer: OUTER[c.outer] && c.outerOn !== false ? c.outer : 'none', feet: c.feet, under, dress, swim, over, cut: over ? bI.fit : swim ? 'swim' : under, pattern: !!tI.cut, underSeen: !swim && !over && (!!bI.open || bottom === 'none') };
 }
 // everything that decides how the clothes are cut and sewn; colours and prints are not among it

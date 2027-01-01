@@ -31,8 +31,8 @@ export const BODY = {
   bust: (p, k) => { const a = Math.exp(-(((p[0] - 8.0) / 5.0) ** 2 + ((p[1] - 125) / 4.7) ** 2)) * S01(0, 6, p[2]); return [.35 * a * k, -.3 * a * k, 2.5 * a * k]; },
   chest: (p, k) => { const w = k * bell(p[1], 129, 11) * trunk(p[0], p[1]); return [p[0] * .10 * w, 0, p[2] * .07 * w]; },
   legs: (p, k) => { if (p[1] > 86 || p[0] < 1) return [0, 0, 0]; const c = 15.6 - (p[1] - 15) * .075, w = k * S01(86, 70, p[1]) * S01(11, 22, p[1]), z = -4 + (p[1] - 15) * .075; return [(p[0] - c) * .13 * w, 0, (p[2] - z) * .13 * w]; },
-  arms: (p, k) => { const c = [0, 0, 0], t = arm(p, c); if (t < 1 || p[1] < 98) return [0, 0, 0]; const w = k * S01(1, 9, t) * S01(54, 40, t); return [0, 1, 2].map(i => (p[i] - c[i]) * .17 * w); },
-  slope: (p, k) => { const w = k * Math.exp(-(((p[0] - 15) / 7) ** 2)) * S01(132, 146, p[1]); return [0, -1.7 * w, 0]; },
+  arms: (p, k) => { const c = [0, 0, 0], t = arm(p, c), far = Math.hypot(p[0] - c[0], p[1] - c[1], p[2] - c[2]); if (t < 1 || far > 10.5 || p[0] < 16) return [0, 0, 0]; const w = k * S01(1, 9, t) * S01(54, 40, t) * S01(10.5, 8, far) * S01(16, 20, p[0]); return [0, 1, 2].map(i => (p[i] - c[i]) * .17 * w); },
+  slope: (p, k) => { const w = k * S01(12.6, 24, p[0]) * S01(36, 22, p[0]) * S01(128, 142, p[1]); return [0, -1.5 * w, 0]; },
 };
 export const BODY_LABEL = { waist: 'Narrow waist', hips: 'Full hips', bust: 'Bust', chest: 'Deep chest', legs: 'Leg thickness', arms: 'Arm thickness', slope: 'Sloping shoulders' };
 export function bodyTable(P, n) { const T = {}; for (const k in BODY) { const I = [], D = []; for (let i = 0; i < n; i++) { const s = P[i * 3] < 0 ? -1 : 1, d = BODY[k]([Math.abs(P[i * 3]), P[i * 3 + 1], P[i * 3 + 2]], 1); if (Math.abs(d[0]) + Math.abs(d[1]) + Math.abs(d[2]) < .004) continue; I.push(i); D.push(d[0] * s, d[1], d[2]); } T[k] = { i: Uint16Array.from(I), d: Float32Array.from(D) }; } return T; }

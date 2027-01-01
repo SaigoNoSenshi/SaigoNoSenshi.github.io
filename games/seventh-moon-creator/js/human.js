@@ -79,7 +79,7 @@ export class Human {
     const warp = P => { const o = [0, 0, 0]; for (let i = 0; i < P.length; i += 3) { this.neckAt(P[i], P[i + 1], P[i + 2], o); P[i] += o[0]; P[i + 2] += o[2]; } };
     this.arms.identity(this.coef); this.hand.shape(this.arms.base, this.handCfg); this.nails.sink(this.arms.base, this.hand.normals); this.body.identity(this.coef); warp(this.body.base); this.asymWarp(this.body.base); this.feet.identity(this.coef); this.feet.pos.set(this.feet.d.pos); this.muscles(); for (const k of ['arms', 'body', 'feet']) this.shaped(k); for (const k in this.garments) this.fitGarment(this.garments[k]);
     this.restArms(quick);
-    this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) this.setHair();
+    this.mouth.fit(); this.head.update(null, null); this.head.normals(); this.placeChest(); if (!quick) { this.stand(); this.setHair(); }
   }
   // Arms hang beside the body, not inside it. How far they are held out follows from hips, waist, shoulders, arms and what is worn: the arm of
   // the standing body is moved outwards until forearm and hand only just touch. The upper forearm may press in a little, as flesh does
@@ -91,6 +91,7 @@ export class Human {
   }
   // Seventh Moon: muscles. The broad part moves the mesh along its resting normals, the fine part is relief in the shader (skin.js)
   muscles() {
+    { const B = this.body.base, Z = this.softZ ||= new Float32Array(this.body.n); for (let i = 0; i < Z.length; i++) Z[i] = B[i * 3 + 2]; } // the chest as it is without muscle, for flat()
     for (const q of ['body', 'arms']) { const m = this[q]; applyFace(m.figT ||= bodyTable(m.d.pos, m.n), this.figure || {}, m.base); }
     const M = this.D.muscle, k = this.brawn || 0; this.u.cut.value = (this.cut || 0) * (.35 + .65 * k); this.u.pecs.value = this.pecs ?? 1; if (!M || !k) return;
     for (const q of ['body', 'arms']) { const m = this[q], B = m.base, c = m.brawn ||= this.muscleMap(m, M); for (let i = 0; i < m.n; i++) { const a = c.h[i] * k * (1 - c.c[i] * (1 - (this.pecs ?? 1))); B[i * 3] += c.n[i * 3] * a; B[i * 3 + 1] += c.n[i * 3 + 1] * a; B[i * 3 + 2] += c.n[i * 3 + 2] * a; } }
@@ -119,8 +120,10 @@ export class Human {
     add('outer', oI);
    
     // the arms make room for the new clothes just before these are put on: moved apart afterwards, the hands would take a coat along
-    await this.person(); if (this.want !== key) return; if (await this.clothes.wear(list, () => { this.spread = this.room(f); this.restArms(); }) === false || this.want !== key) return; this.dress(c, bareOK); this.tint();
+    await this.person(); if (this.want !== key) return; if (await this.clothes.wear(list, () => { this.spread = this.room(f); this.restArms(); this.stand(); }) === false || this.want !== key) return; this.dress(c, bareOK); this.tint();
   }
+  // Seventh Moon: a body that has just become taller or shorter needs a moment to find its stance. Clothes are only put on once it has, or they start at the wrong height
+  stand() { const m = this.motion, k = [m.legLen, this.p[this.rig.P.scale_spine_length]].map(v => v.toFixed(2)).join(); if (this.stoodAs === k) return; const first = !this.stoodAs; this.stoodAs = k; if (first || this.held || this.tracker?.on) return; for (let i = 0; i < 45; i++) m.update(1 / 30, this.p, this.face); this.grown = 1; }
   prepare(file, d) {
     const S = d.meta.rps, n = d.meta.nv, P = d.pos; d.rp1 = Float32Array.from(d.rp, v => v * S); d.vmap ||= Uint16Array.from({ length: n }, (_, i) => i); d.uv ||= new Uint16Array(n * 2); { const seen = new Map(), I = d.inner = new Uint8Array(n), F = []; for (let i = 0; i < n; i++) { const k = d.rp[i * 3] + '|' + d.rp[i * 3 + 1] + '|' + d.rp[i * 3 + 2]; if (seen.has(k)) { I[i] = 1; F.push(i * 3, seen.get(k) * 3); } else seen.set(k, i); } d.fold = Int32Array.from(F); } // the folded-in side of each hem
     if (file === 'shoes') { const T = d.posT = new Float32Array(P), S = (a, b, v) => { v = Math.min(1, Math.max(0, (v - a) / (b - a))); return v * v * (3 - 2 * v); }; for (let i = 0; i < n; i++) if (d.da[i * 4] === 210) { d.da[i * 4 + 1] = 240; const w = .75 * S(8.5, 12, d.rp1[i * 3 + 1]) + .30 * S(9.8, 11.8, d.rp1[i * 3 + 1]); for (let q = 0; q < 3; q++) T[i * 3 + q] += d.rn[i * 3 + q] / 127 * w; } } // the sock is full when no trouser leg covers it
@@ -148,10 +151,10 @@ export class Human {
   flat() {
     const B = this.body, P = B.base, D = B.d.pos, S = this.sculpt.body, sides = this.chestMap ||= [1, -1].map(s => [[10.2, 125.2, 1.6], [1.2, 125.2, 1.4], [10, 119, 1.3]].map(([x, y, r]) => { const L = []; for (let i = 0; i < B.n; i++) if (D[i * 3 + 2] > 3 && Math.hypot(D[i * 3] - s * x, D[i * 3 + 1] - y) < r) L.push(i); return L; }));
     if (S) for (let i = 0; i < B.n; i++) if (S[i * 3 + 2] > 1.2 && D[i * 3 + 2] > 3 && Math.abs(D[i * 3]) < 16 && D[i * 3 + 1] > 118 && D[i * 3 + 1] < 133) return false;
-    const z = L => L.reduce((q, i) => q + P[i * 3 + 2], 0) / L.length; return sides.every(([top, bone, fold]) => { const q = z(top); return q - z(bone) + .25 * (q - z(fold)) < -.55; });
+    const Z = this.softZ, z = L => L.reduce((q, i) => q + (Z ? Z[i] + (S ? S[i * 3 + 2] : 0) : P[i * 3 + 2]), 0) / L.length; return sides.every(([top, bone, fold]) => { const q = z(top); return q - z(bone) + .25 * (q - z(fold)) < -.55; });
   }
   // may this body show a bare chest? Asked at every change, so that it also holds while a slider is moving and while new clothes are being sewn
-  judge(ok) { const f = this.on; this.bareOK = ok; if (!f || f.top !== 'bare' || f.plain === !ok) return; f.plain = !ok; this.w.chest.value = ok ? 1 : 0; this.clay(); this.placeChest(); }
+  judge(ok) { const f = this.on; this.bareOK = ok; if (!f || f.top !== 'bare' || f.plain === !ok) return; this.w.chest.value = ok ? 1 : 0; if (ok) this.placeChest(); }
   // Nipples belong where the chest stands out most to the front and a little to the side, not at one spot of the skin: on a slim man that is higher and farther out than on a heavy one.
   // at: moved by hand, cm outwards and up
   placeChest(at) {

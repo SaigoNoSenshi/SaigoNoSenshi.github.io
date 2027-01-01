@@ -68,7 +68,7 @@ const areaShadow = (stage, name, look, soft) => Fn(({ depthTexture, shadowCoord 
   // where the search meets nothing the point can still lie close behind an edge: a small sharp test decides, or single bright grains stay in the shade
   const some = n.greaterThan(0), pen = some.select(z.sub(sum.div(n.max(1))).mul(area).mul(1.6).clamp(.10, 5), float(.12)).toVar(), near = some.select(float(.08), float(.20)).toVar(), lit = float(0).toVar();
   for (let k = 0; k < soft; k++) { const t = disc(soft, k); lit.addAssign(T.step(z.sub(near.add(pen.mul(t[2] * .5))), at(t, pen))); }
-  return lit.div(soft).mul(pow(stage.cloud.through(positionWorld, name), float(1.35)));
+  return lit.div(soft).mul(pow(stage.cloud.through(positionWorld, name), float(.8)));
 });
 // ---------------------------------------------------------------- stage
 // key and rim: position, strength, colour, size of the light; env: the room it stands in; paper: colour of the page
@@ -109,7 +109,7 @@ const film = Fn(([c0]) => { const c = c0.max(0).toVar(), l = dot(c, vec3(.2126, 
 export class Stage {
   constructor(canvas, opt = {}) {
     this.canvas = canvas; this.opt = opt;
-    this.renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
+    this.renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
     this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 8, 2500);
     this.clay = uniform(0); this.moon = { at: uniform(new THREE.Vector2(.5, .36)), r: uniform(.34), bite: uniform(.42), on: uniform(0), t: uniform(0) };
   }
@@ -121,7 +121,7 @@ export class Stage {
     const key = this.key = new THREE.DirectionalLight(0xffffff, 3), rim = this.rim = new THREE.DirectionalLight(0xffffff, 2);
     this.uHalf = uniform(110); this.area = { key: uniform(.1), rim: uniform(.1) };
     for (const l of [key, rim]) { l.castShadow = true; const c = l.shadow.camera; c.left = c.bottom = -110; c.right = c.top = 110; c.near = 50; c.far = 50 + RANGE; l.shadow.bias = 0; l.shadow.normalBias = .10; this.scene.add(l, l.target); }
-    key.shadow.filterNode = areaShadow(this, 'key', 10, 16); rim.shadow.filterNode = areaShadow(this, 'rim', 6, 9); key.shadow.mapSize.set(2048, 2048); rim.shadow.mapSize.set(1024, 1024);
+    const F = this.opt.fast; key.shadow.filterNode = areaShadow(this, 'key', F ? 5 : 10, F ? 8 : 16); rim.shadow.filterNode = areaShadow(this, 'rim', F ? 3 : 6, F ? 5 : 9); key.shadow.mapSize.setScalar(F ? 1024 : 2048); rim.shadow.mapSize.setScalar(F ? 512 : 1024);
     // light directions for transmission (unshadowed), in world space
     this.page = uniform(new THREE.Color()); this.shade = uniform(.5); this.scene.background = null; r.setClearColor(0x000000, 0);
     this.pmrem = new THREE.PMREMGenerator(r); this.envs = {}; this.sky = T.uniformArray(Array.from({ length: 9 }, () => new THREE.Vector3()), 'vec3'); this.skies = {};
@@ -144,7 +144,7 @@ export class Stage {
     for (const l of [this.key, this.rim]) { const d = l === this.key ? this.uKeyD.value : this.uRimD.value; l.target.position.set(x, y, z); l.position.copy(d).multiplyScalar(420).add(l.target.position); const c = l.shadow.camera; if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); } }
   }
   post() {
-    const r = this.renderer, sp = this.pass = pass(this.scene, this.camera, { samples: 4 }), proj = this.uProj = uniform(1), asp = this.uAsp = uniform(1), shift = this.uShift = uniform(new THREE.Vector2());
+    const r = this.renderer, sp = this.pass = pass(this.scene, this.camera, { samples: this.opt.fast ? 0 : 4 }), proj = this.uProj = uniform(1), asp = this.uAsp = uniform(1), shift = this.uShift = uniform(new THREE.Vector2());
     // Highlights are squeezed before the four samples of a pixel are averaged and opened again afterwards, so that bright edges stay smooth.
     // skin.a carries the distance of everything opaque; alb.a says how much of the pixel is skin; cover how much is covered at all (the alpha
     // of hair is spent on its own coverage, and glass and shadows blend without covering)
@@ -153,7 +153,7 @@ export class Stage {
     const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
     const covered = q => max(tO.sample(q).a, tC.sample(q).r);
     // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
-    this.jitK = uniform(.9); const K = 9, E = 1.7, X = .62, wd = [.165, .092, .06];
+    this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];
     const blur = (src, dir, first) => Fn(() => {
       const c = src.sample(screenUV).toVar(), a = tA.sample(screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
       const z = (first ? c.a.div(cov(screenUV)) : c.a).toVar(), sum = (first ? c.rgb.div(k) : c.rgb).toVar(), w = vec3(1).toVar();
@@ -170,7 +170,7 @@ export class Stage {
     const half = { type: THREE.HalfFloatType }, h = T.rtt(blur(tS, vec2(float(1).div(asp), 0), true), null, null, half), v = T.rtt(blur(h, vec2(0, 1), false), null, null, half);
     // contact shade: how much of the space right in front of a surface is taken (scalable ambient obscurance), at half the resolution
     const zAt = q => { const o = covered(q).toVar(); return tS.sample(q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
-    this.shadeK = uniform(1); const AN = 11;
+    this.shadeK = uniform(1); const AN = fast ? 6 : 11;
     const ao = Fn(() => {
       const q = screenUV, z = zAt(q).toVar(), P = eye(q, z).toVar(), px = vec2(1).div(T.screenSize), dx = vec2(px.x, 0), dy = vec2(0, px.y), side = d => { const a = eye(q.add(d), zAt(q.add(d))).sub(P).toVar(), b = P.sub(eye(q.sub(d), zAt(q.sub(d)))).toVar(); return T.select(a.z.abs().lessThan(b.z.abs()), a, b); };
       const n = normalize(cross(side(dx), side(dy).negate())).toVar(), turn = T.interleavedGradientNoise(T.screenCoordinate.xy).mul(6.2832).toVar(), rad = this.reach.mul(proj).div(z).toVar(), sum = float(0).toVar();
@@ -180,6 +180,8 @@ export class Stage {
     const aoT = T.rtt(ao, null, null, half); aoT._resolutionScale = .5;
     const calm = Fn(() => { const q = screenUV, c = aoT.sample(q).toVar(), px = vec2(1).div(T.screenSize), s = c.x.toVar(), w = float(1).toVar(); for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) { const o = aoT.sample(q.add(vec2(x + .5, y + .5).mul(px))).toVar(), g = exp(abs(o.y.sub(c.y)).mul(-1.1)); s.addAssign(o.x.mul(g)); w.addAssign(g); } return vec4(s.div(w), c.y, 0, 1); })();
     const aoB = T.rtt(calm, null, null, half); aoB._resolutionScale = .5;
+    // Seventh Moon: the sky is soft, so it is drawn at half the size; a little grain on top keeps it free of bands
+    const skyT = T.rtt(Fn(() => vec4(this.sky2(), 1))(), null, null, half); skyT._resolutionScale = fast ? .5 : 1; const sky = () => skyT.sample(screenUV).rgb.add(T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(260).mul(this.moon.on)).max(0);
     const out = Fn(() => {
       const al = tA.sample(screenUV).toVar(), o = tO.sample(screenUV).toVar(), a = covered(screenUV).toVar(), k = a.max(.004), c = open(o.rgb.div(k)).add(v.sample(screenUV).rgb.mul(al.rgb).div(k)).toVar();
       // where skin shades skin, the shade is warm: light goes round inside before it comes back
@@ -187,9 +189,17 @@ export class Stage {
       // hair over it. Along the outline of the skin a pixel is only partly skin; what shines through there is the hair behind it, not the page
       const hair = this.hair.node, h = hair.sample(screenUV).toVar(), px = vec2(1.5).div(T.screenSize), u = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => hair.sample(screenUV.add(vec2(x, y).mul(px)))).reduce((p, q) => p.add(q)).toVar(), uk = u.a.mul(.5).min(1).toVar(), under = u.rgb.div(u.a.max(.01)).mul(this.exposure).mul(uk), rest = a.oneMinus();
       const all = h.a.add(h.a.oneMinus().mul(a.add(rest.mul(uk)))).toVar(); c.assign(h.rgb.mul(this.exposure).add(h.a.oneMinus().mul(c.mul(a).add(under.mul(rest)))).div(all.max(.004)));
-      return vec4(mix(this.sky2(), film(c), all), 1);
+      return vec4(mix(sky(), film(c), all), 1);
     })();
-    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = out;
+    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = fast ? this.smooth(out) : out;
+  }
+  // Seventh Moon: edges smoothed in the finished picture (after Lottes' FXAA, short form) in place of four samples a pixel
+  smooth(out) {
+    const t = T.rtt(out, null, null, { type: THREE.HalfFloatType }); return Fn(() => {
+      const q = screenUV, p = vec2(1).div(T.screenSize).toVar(), L = c => dot(c.sqrt(), vec3(.299, .587, .114)), g = (x, y) => t.sample(q.add(vec2(x, y).mul(p))).rgb, m = g(0, 0).toVar(), lm = L(m).toVar(), a = L(g(-.5, -.5)).toVar(), b = L(g(.5, -.5)).toVar(), c = L(g(-.5, .5)).toVar(), d = L(g(.5, .5)).toVar();
+      const lo = T.min(lm, T.min(T.min(a, b), T.min(c, d))).toVar(), hi = max(lm, max(max(a, b), max(c, d))).toVar(), dir = vec2(c.add(d).sub(a.add(b)), a.add(c).sub(b.add(d))).toVar(), k = T.min(abs(dir.x), abs(dir.y)).add(a.add(b).add(c).add(d).mul(.03).max(.008)).reciprocal(); dir.assign(dir.mul(k).clamp(-8, 8).mul(p));
+      const s = f => t.sample(q.add(dir.mul(f))).rgb, A = s(-1 / 6).add(s(1 / 6)).mul(.5).toVar(), B = A.mul(.5).add(s(-.5).add(s(.5)).mul(.25)).toVar(), lB = L(B);
+      return vec4(T.select(hi.sub(lo).lessThan(hi.mul(.10).max(.02)), m, T.select(lB.lessThan(lo).or(lB.greaterThan(hi)), A, B)), 1); })();
   }
   // Seventh Moon: the page behind the person. For every light but ours it is plain paper; ours has the last moon, with the bite already in it, and mist above the water
   sky2() {

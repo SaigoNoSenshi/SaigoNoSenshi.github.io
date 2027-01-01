@@ -15,7 +15,7 @@ const add = m => { m.transparent = true; m.blending = THREE.CustomBlending; m.bl
 export class HairLayer {
   constructor(stage) {
     this.stage = stage; const o = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false, depthBuffer: true };
-    this.front = new THREE.RenderTarget(4, 4, o); this.next = new THREE.RenderTarget(4, 4, o); this.sheets = new THREE.RenderTarget(4, 4, { ...o, count: 4 }); this.sheets.textures.forEach((t, i) => t.name = names[i]); this.ref = uniform(100); this.gloss = uniform(2); this.depth = uniform(1.35); this.body = uniform(.8);      // how strong the light on the surface is, how dark it gets between the locks, how much light wanders on from hair to hair
+    this.front = new THREE.RenderTarget(4, 4, o); this.next = new THREE.RenderTarget(4, 4, o); this.sheets = new THREE.RenderTarget(4, 4, { ...o, ...(stage.opt.fast ? { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter } : {}), count: 4 }); this.sheets.textures.forEach((t, i) => t.name = names[i]); this.ref = uniform(100); this.gloss = uniform(2); this.depth = uniform(1.35); this.body = uniform(.8);      // how strong the light on the surface is, how dark it gets between the locks, how much light wanders on from hair to hair
     this.mrt = T.mrt(Object.fromEntries(names.map(n => [n, vec4(0)]))); for (const n of names) this.mrt.setBlendMode(n, one).setClearColor(n, 0, 0);
     this.solid = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); this.solid.colorWrite = false; this.size = new THREE.Vector2();
     // the four sheets as one: colour times cover, and cover. In the last one what lies further in counts less, so it needs a second number for its cover; there red
@@ -25,7 +25,7 @@ export class HairLayer {
   tint(c) { this.tone.value = Math.min(4, Math.max(.2, (Math.max(c.g, .002) / Math.sqrt(Math.max(c.r, .002) * Math.max(c.b, .002))) ** .85)); }
   // far: distance to the head. Shadows on hair come from the lamps' maps, which exist once the scene has been drawn
   draw() {
-    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const w = this.size.x, h = this.size.y; this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
+    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
     const mask = c.layers.mask, keep = [r.getRenderTarget(), r.getMRT(), r.autoClear, r.transparent]; r.autoClear = true;
     c.layers.set(LAYER.front); r.setMRT(null); r.setRenderTarget(this.front); r.render(scene, c); c.layers.set(LAYER.next); r.setRenderTarget(this.next); r.render(scene, c);
     c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null;

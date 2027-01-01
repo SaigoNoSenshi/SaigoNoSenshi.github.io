@@ -46,6 +46,6 @@ export class HairVolume {
   // for a point of the world: what the hair lets through (key, rim, room). Points outside the box look at where their way to the lamp enters it. lamp: 'key' or 'rim'
   through(world, lamp) {
     const q = this.home.mul(vec4(world, 1)).xyz.sub(this.lo).div(this.size).toVar(); if (!lamp) { const I = q.sub(.5).abs(), inside = T.step(max(I.x, max(I.y, I.z)), .5); return mix(vec4(1, 1, 1, 0), this.look(this.light.texture, q, true), inside.mul(this.on)); }
-    const d = this[lamp].div(this.size).toVar(), i = vec3(1).div(T.select(d.abs().lessThan(1e-5), vec3(1e-5), d)), a = q.negate().mul(i), b = q.oneMinus().mul(i), lo = min(a, b), hi = max(a, b), t0 = max(max(lo.x, lo.y), max(lo.z, 0)).toVar(), t1 = min(min(hi.x, hi.y), hi.z), v = this.look(this.light.texture, q.add(d.mul(t0)), true); return T.select(t1.greaterThan(t0).and(this.on.greaterThan(.5)), lamp === 'key' ? v.x : v.y, float(1));
+    const d = this[lamp].div(this.size).toVar(), i = vec3(1).div(T.select(d.abs().lessThan(1e-5), vec3(1e-5), d)), a = q.negate().mul(i), b = q.oneMinus().mul(i), lo = min(a, b), hi = max(a, b), t0 = max(max(lo.x, lo.y), max(lo.z, 0)).toVar(), t1 = min(min(hi.x, hi.y), hi.z), v = this.look(this.light.texture, q.add(d.mul(t0)), true); return T.select(t1.greaterThan(t0).and(this.on.greaterThan(.5)), mix(lamp === 'key' ? v.x : v.y, float(1), T.smoothstep(0, 6, t0)), float(1));
   }
 }
