@@ -181,7 +181,7 @@ export class Stage {
     const calm = Fn(() => { const q = screenUV, c = aoT.sample(q).toVar(), px = vec2(1).div(T.screenSize), s = c.x.toVar(), w = float(1).toVar(); for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) { const o = aoT.sample(q.add(vec2(x + .5, y + .5).mul(px))).toVar(), g = exp(abs(o.y.sub(c.y)).mul(-1.1)); s.addAssign(o.x.mul(g)); w.addAssign(g); } return vec4(s.div(w), c.y, 0, 1); })();
     const aoB = T.rtt(calm, null, null, half); aoB._resolutionScale = .5;
     // Seventh Moon: the sky is soft, so it is drawn at half the size; a little grain on top keeps it free of bands
-    const skyT = T.rtt(Fn(() => vec4(this.sky2(), 1))(), null, null, half); skyT._resolutionScale = fast ? .5 : 1; const sky = () => skyT.sample(screenUV).rgb.add(T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(260).mul(this.moon.on)).max(0);
+    const skyT = T.rtt(Fn(() => vec4(this.sky2(), 1))(), null, null, half); skyT._resolutionScale = fast ? .5 : 1; const sky = () => { const c = skyT.sample(screenUV).rgb.toVar(); return c.add(c.max(0).sqrt().mul(.007).add(.0001).mul(T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5)).mul(this.moon.on)).max(0); };
     const out = Fn(() => {
       const al = tA.sample(screenUV).toVar(), o = tO.sample(screenUV).toVar(), a = covered(screenUV).toVar(), k = a.max(.004), c = open(o.rgb.div(k)).add(v.sample(screenUV).rgb.mul(al.rgb).div(k)).toVar();
       // where skin shades skin, the shade is warm: light goes round inside before it comes back
@@ -210,7 +210,7 @@ export class Stage {
     const mare = fb(d.div(R).mul(2.3).add(4.2)), face = mix(vec3(.47, .50, .50), vec3(.86, .84, .76), smoothstep(.34, .62, mare)).mul(float(1).sub(r.div(R).clamp(0, 1).pow(6).mul(.35)));
     const rimlit = smoothstep(R.mul(.085), 0, abs(b.sub(R.mul(.955)))).pow(1.6).mul(.9), dark = mix(vec3(.035, .07, .10), vec3(.55, .20, .09), rimlit);
     const halo = exp(r.sub(R).max(0).mul(-5.5)).mul(.30), up = q.y, base = mix(vec3(.030, .060, .088), vec3(.050, .105, .125), smoothstep(.1, .95, up)).add(vec3(.42, .52, .54).mul(halo).mul(.42));
-    const mist = fb(vec2(q.x.mul(asp).mul(2.6).add(M.t.mul(.02)), q.y.mul(7).sub(M.t.mul(.006)))).mul(smoothstep(.42, .95, up)).mul(.13), g = T.interleavedGradientNoise(T.screenCoordinate.xy).sub(.5).div(200);
+    const mist = fb(vec2(q.x.mul(asp).mul(2.6).add(M.t.mul(.02)), q.y.mul(7).sub(M.t.mul(.006)))).mul(smoothstep(.42, .95, up)).mul(.13), g = float(0);
     const moon = mix(base, mix(face.mul(.74), dark, eaten), disc).add(vec3(.5, .72, .78).mul(mist)).mul(float(1).sub(vec2(q.x.sub(.5), q.y.sub(.5)).length().pow(2).mul(.55))).add(g);
     return mix(this.page, moon.max(0).pow(2.05), M.on);
   }

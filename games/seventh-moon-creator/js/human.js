@@ -35,6 +35,8 @@ function elastic(stage, bones, { T: O, N, ax, ay, bun }, joint) {
   for (let i = 0; i < n; i++) { p.setXYZ(i, ...V.add(at, e([p.getX(i), p.getY(i), p.getZ(i)]))); q.setXYZ(i, ...e([q.getX(i), q.getY(i), q.getZ(i)])); si[i * 4] = joint; sw[i * 4] = 65535; } g.setAttribute('si', new THREE.BufferAttribute(si, 4)); g.setAttribute('sw', new THREE.BufferAttribute(sw, 4, true)); const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; return o;
 }
 const SHUT = ['eyesClosed_L', 'eyesClosed_R'].map(n => EXPR.indexOf(n));
+// Seventh Moon: what a fast leg shows under a skirt or short trousers: close shorts of the same cloth
+const UNDER = { skirt: [1, 100, 62, 0], gathered: [1, 100, 65, 0], shorts: [1, 100, 61, 0], denim: [1, 100, 72, 0] };
 const LEGS = { wide: [20, 95], jeans: [16, 95], chinos: [16, 95], shorts: [60, 95], denim: [72, 95] };
 export class Human {
   constructor(stage, base = './data/', opt = {}) { this.stage = stage; this.base = base; this.opt = opt; this.group = new THREE.Group(); stage.scene.add(this.group); this.p = new Float32Array(NP); this.expr = new Float32Array(72); this.coef = new Float32Array(SHAPES); this.gaze = { yaw: 0, pitch: 0 }; this.asym = 1; this.neck = 0; this.spread = 0; this.useCorrectives = true; }
@@ -146,9 +148,9 @@ export class Human {
     if (fI.file) G.feet = this.piece('feet', c.feet, fI); for (const k in this.closet) this.closet[k].mesh.visible = Object.values(G).includes(this.closet[k]); if (G.feet) G.feet.item = { tuck: !(bI.cut && bI.long) };
     // fitted wear; underwear is always there
     const fitT = tI.fit || (tI.cut || f.top !== 'bare' ? 'sports' : null), under = tI.cut;
-    if (fitT && !under) { w.top.value.set(...TOPS[fitT][0]); w.top2.value.set(...TOPS[fitT][1]); } else w.top.value.set(0, 0, 0, 0); w.bot.value.set(...BOTTOMS[f.cut]); w.sock.value = fI.sock || -9;
+    if (fitT && !under) { w.top.value.set(...TOPS[fitT][0]); w.top2.value.set(...TOPS[fitT][1]); } else w.top.value.set(0, 0, 0, 0); const close = UNDER[f.bottom]; w.bot.value.set(...(close || BOTTOMS[f.cut])); w.sock.value = fI.sock || -9;
     if (f.swim && f.over) { w.top.value.y = BOTTOMS[f.cut][1] - .8; w.top2.value.w = 0; } // leggings go over the swimsuit
-    const dye = (u, v) => { const q = u.value.set(v), g = q.r * .3 + q.g * .59 + q.b * .11; q.setRGB(q.r + (g - q.r) * .16, q.g + (g - q.g) * .16, q.b + (g - q.b) * .16); }; this.paintFit = c => { dye(w.cTop, tI.fit ? c.tee : c.base); dye(w.cBot, f.cut === 'swim' ? c.tee : f.over ? c.jeans : c.base); }; this.paintFit(c); w.chest.value = f.top === 'bare' && !f.plain ? 1 : 0; this.clay(); this.placeChest(); w.bodyHair.value = fem ? 0 : .42;
+    const dye = (u, v) => { const q = u.value.set(v), g = q.r * .3 + q.g * .59 + q.b * .11; q.setRGB(q.r + (g - q.r) * .16, q.g + (g - q.g) * .16, q.b + (g - q.b) * .16); }; this.paintFit = c => { dye(w.cTop, tI.fit ? c.tee : c.base); dye(w.cBot, f.cut === 'swim' ? c.tee : f.over || close ? c.jeans : c.base); }; this.paintFit(c); w.chest.value = f.top === 'bare' && !f.plain ? 1 : 0; this.clay(); this.placeChest(); w.bodyHair.value = fem ? 0 : .42;
     this.garments = G; this.spread = this.room(f); const thick = fI.sole || 0; if (this.motion.thick !== thick) { this.motion.thick = thick; this.motion.soleL = null; }
     this.cover(); this.setIdentity(true); this.clothes.col.shod(G.feet?.m); if (this.bare) { if (this.photo) this.strip(false); else { this.bare = false; this.strip(true); } }
   }
@@ -183,6 +185,7 @@ export class Human {
     for (const k of ['body', 'arms', 'head']) this[k].tuck = all || !keep ? null : keep[k + 'Tuck'];
     // Seventh Moon: fast moves outrun the cloth. Legs inside trousers are not drawn at all, and the skin under the waistband lies a little deeper
     if (!all && keep && LEGS[this.on?.bottom]) { const P = this.D.body.pos, n = this.body.n, t = Float32Array.from(this.body.tuck || new Float32Array(n * 3)), [, b] = LEGS[this.on.bottom]; for (let i = 0; i < n; i++) { const y = P[i * 3 + 1], w = (1 - Math.min(1, Math.max(0, (y - b - 6) / 6))) ** 2 * (y > b - 9 ? 2.4 : 0), x = P[i * 3], z = P[i * 3 + 2], l = Math.hypot(x, z) || 1; if (w) { t[i * 3] -= x / l * w; t[i * 3 + 2] -= z / l * w; } } this.body.tuck = t; }
+    if (!all && keep && /skirt|gathered|shorts/.test(this.on?.bottom)) { const P = this.D.body.pos, n = this.body.n, t = Float32Array.from(this.body.tuck || new Float32Array(n * 3)), at = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); }; for (let i = 0; i < n; i++) { const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], w = 1.9 * at(56, 66, y) * at(104, 98, y); if (w < .01) continue; const hip = at(80, 92, y), cx = Math.sign(x) * (8.2 + (90.6 - y) * .12) * (1 - hip), dx = x - cx, dz = z + .5, l = Math.hypot(dx, dz) || 1; t[i * 3] -= dx / l * w; t[i * 3 + 2] -= dz / l * w; } this.body.tuck = t; }
     this.feetPart.mesh.visible = all || !G.feet;
   }
   // one surface where two skin parts meet: same place, same normal
