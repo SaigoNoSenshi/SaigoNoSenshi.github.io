@@ -1,66 +1,3674 @@
 {
- "mode": "design",
- "need": 30000,
+ "mode": "cast",
+ "model": "eleven_v4",
+ "maxChars": 22000,
+ "settings": {
+  "stability": 0.42,
+  "similarity_boost": 0.8,
+  "style": 0.35
+ },
  "who": [
   {
    "id": "lapu",
    "look": "A Filipino man in his late thirties with a light Visayan accent. Deep, warm, resonant baritone. A chieftain who has held a beach against an army: calm, grounded, slow, quietly commanding, with gravel underneath. Cinematic fantasy hero, perfect audio quality.",
-   "text": "[low, steady, dangerous calm] They came with iron and fire, and they told us to kneel. [pause] I am still standing. [quiet, heavy] I have buried enough friends. [firm] Tonight I bury something else. [low, resolved] You took our dead. I have come to take them back."
+   "g": "q4dqclQw7CkZuBaBhlpt"
   },
   {
    "id": "bayani",
    "look": "A Filipino man in his early twenties with a light Manila accent. Bright, quick, agile tenor with a smile in it, intimate and breathy when quiet, reckless and thrilled when loud. A charming street thief turned assassin. Cinematic fantasy rogue, perfect audio quality.",
-   "text": "[whispering, close, amused] You didn't hear me come in, did you? [soft laugh] Nobody does. [playful, then cold] I was the fastest thief on nine islands. [quiet] Then the dead started stealing from us. [whistles softly] Big. Ugly. Slow. [grinning] Oh, I'm going to enjoy this."
+   "g": "Rfj08VeGpnaGvQ4vQxXq"
   },
   {
    "id": "agila",
    "look": "A huge Filipino man in his forties with a Mindanao accent. Extremely deep, rough, rumbling bass, chest voice like distant thunder, slow and heavy, barely contained rage, every word forced out. Cinematic fantasy barbarian, perfect audio quality.",
-   "text": "[deep rumble, slow] They asked me to be gentle, once. [pause] Look at my hands. [low growl, building] There is something in my chest that does not sleep. [snarling] Let it out. [low, hungry growl] Finally. Something I cannot break with one hand."
+   "g": "KyIF3ezqEZSl0ytr2w6v"
   },
   {
    "id": "sulayman",
    "look": "A Filipino nobleman in his mid thirties, educated, with a refined Malay-Filipino accent. Rich, velvety, theatrical baritone, elegant and precise, arrogant and amused, savouring every word like wine. Cinematic fantasy sorcerer king, perfect audio quality.",
-   "text": "[velvet, measured] The sky keeps its promises to no one. [amused] So I stopped asking. I learned its language instead. [cool, regal] Kings fall. Cities burn. [intimate] But knowledge, my friend... knowledge waits. [faintly disgusted] So this is what crawls under my city. How disappointing."
+   "g": "WYQFqkrL0YMBaH998OPv"
   },
   {
    "id": "balatik",
    "look": "A Filipino man in his early thirties, a hunter from the mountains, with a soft Visayan accent. Low, dry, quiet, close to the microphone, unhurried, almost a murmur, laconic, with patient menace. Cinematic fantasy ranger, perfect audio quality.",
-   "text": "[murmuring, still] Breathe in. The world goes quiet. [pause] Breathe out. [flat] It's already dead. [low, dry] I followed it for eleven nights. [pause] It should have run further. [under his breath] There you are."
+   "g": "qfcot09ZyAOal4eKzKeb"
   },
   {
    "id": "datu",
    "look": "An elderly Filipino man in his late sixties, a tribal elder and old war chief, with a Visayan accent. Weathered, deep, gravelly, cracked voice, slow and ceremonial, full of grief and iron authority. Cinematic fantasy elder, perfect audio quality.",
-   "text": "[weathered, slow] Every name I ever lost... I kept. [low] When I raise this lantern, they remember how to fight. [gravelly, grave] I have outlived my sons. [iron] I will not outlive their honour. [old, cold fury] You dug up my wife. [pause] Dig your own grave now."
+   "g": "LrN0ZBcos1R4CMwJAnE2"
   },
   {
    "id": "dayang",
    "look": "A Filipino noblewoman in her late twenties with an elegant light Tagalog accent. Silky, low for a woman, poised, perfectly polite and chilling, smiling while she threatens, intimate and slow. Cinematic fantasy villainess turned heroine, perfect audio quality.",
-   "text": "[silky, smiling] They call it a curse. [softly] I call it good manners. I only ever give back what I was given. [sweet, chilling] He broke my heart, once. [pause] So I kept a piece of his. [politely] Good evening. I made this doll for you. [whisper] It took me all night."
+   "g": "Atsa3fk8ESRuVspWYVTP"
   },
   {
    "id": "hiraya",
    "look": "A Filipino woman in her early twenties with a soft Visayan accent. Warm, luminous, airy, tender voice with a brave heart, sincere and close, rising into a clear strong call. A young healer. Cinematic fantasy heroine, perfect audio quality.",
-   "text": "[warm, hushed] Close your eyes. Hear that? [smiling] The river is saying your name. [gentle, then strong] I am afraid too. [breath] Hold my hand. We go together. [trembling, then firm] You're hurting. I can hear it. [steady] But I won't let you hurt them."
+   "g": "yMpDWp5lic4iRIATgSDW"
   },
   {
    "id": "urduja",
    "look": "A Filipino warrior princess in her mid thirties with a strong Pangasinan-Filipino accent. Powerful, resonant alto, proud, commanding, crisp, used to shouting over battle, with dry humour. Cinematic fantasy general, perfect audio quality.",
-   "text": "[proud, resonant] Forty kings asked for my hand. [dry] I asked for their swords. [pause] I have forty swords. [commanding] I do not pray for victory. [low] I train for it. [ringing challenge] You! Look at me when I am about to kill you!"
+   "g": "Z7G1C02VDCnwI09RCbyK"
   },
   {
    "id": "alunsina",
    "look": "An ageless goddess with a faint, unplaceable Filipino accent. Ethereal, cool, slow and crystalline mature female voice, vast and distant like wind over water, ancient sadness, sudden terrible power. Cinematic fantasy deity, perfect audio quality.",
-   "text": "[distant, crystalline] I was here before the islands. [sorrowful] I wept... and it became your sea. [soft, vast] He asked me to be less. [cold] So I left him the earth, and took the sky. [ancient, pitying] Little grave thing. I watched them bury your name."
+   "g": "gn3lAN78bNcPeBvoq3Xn"
   },
   {
    "id": "tala",
    "look": "A Filipino woman in her mid twenties with a light Manila accent. Clear, bright, quick, courageous voice with a spark of laughter, confident and hopeful, sharp when focused. Cinematic fantasy archer heroine, perfect audio quality.",
-   "text": "[bright, quiet wonder] Look up. Every star is somewhere that somebody refused to give up. [smiling] I keep count. [confident, warm] It's darkest right before me. [laughs softly] That's sort of my job. [bold, breath quickening] Hey! Graveyard's closed!"
+   "g": "t5SNWSjof1rWTdMCeWoa"
   },
   {
    "id": "mayari",
    "look": "A Filipino woman in her thirties with a light accent. Low, smoky, dark contralto, slow burning and dangerous, intimate near-whisper, feline confidence, sudden ferocity. A moon goddess who fights like a panther. Cinematic fantasy antiheroine, perfect audio quality.",
-   "text": "[smoky, low] My brother wanted the whole sky. He took my eye for it. [dark smile] I kept the night. [near whisper] You are afraid of the dark? [pause] Good. That is where I live. [low purr] You crawl out at night. [cold] My night."
+   "g": "uvSUMiEO7gp1OygEHSO9"
+  }
+ ],
+ "lines": [
+  {
+   "f": "lapu-pick0",
+   "w": "lapu",
+   "t": "[low, steady, dangerous calm] They came with iron and fire, and they told us to kneel. [pause] I am still standing.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-pick1",
+   "w": "lapu",
+   "t": "[quiet, heavy] I have buried enough friends. [firm] Tonight I bury something else.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-low0",
+   "w": "lapu",
+   "t": "[through gritted teeth] Not... yet.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-low1",
+   "w": "lapu",
+   "t": "[strained, furious] I have bled on better ground than this!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-win0",
+   "w": "lapu",
+   "t": "[exhaling, solemn] Rest now. All of you. It is over.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-win1",
+   "w": "lapu",
+   "t": "[quiet, proud] The shore holds.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-idle0",
+   "w": "lapu",
+   "t": "[softly] The tide is turning. Do you feel it?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-idle1",
+   "w": "lapu",
+   "t": "[low, thoughtful] My father said fear is only the drum before the dance.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-boss0",
+   "w": "lapu",
+   "t": "[low, resolved] You took our dead. I have come to take them back.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-warrior",
+   "w": "lapu",
+   "t": "[commanding] My kampilan. My people. Nothing gets past either.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-berserker",
+   "w": "lapu",
+   "t": "[growling] You want to see what I hold back? Very well.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-assassin",
+   "w": "lapu",
+   "t": "[low] A chief also learns to walk without a sound.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-marksman",
+   "w": "lapu",
+   "t": "[calm] I waited on that beach until I could see their eyes. I can wait for you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-wizard",
+   "w": "lapu",
+   "t": "[grave] The moon taught my grandmother. She taught me.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-shaman",
+   "w": "lapu",
+   "t": "[gentle, deep] A leader mends what he can, before he breaks what he must.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-spiritbinder",
+   "w": "lapu",
+   "t": "[solemn] They died beside me once. They asked to come again.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-job-hexer",
+   "w": "lapu",
+   "t": "[dark] I do not like this craft. I like losing my people less.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "lapu-ult-warrior",
+   "w": "lapu",
+   "t": "[roaring] Seven moons! FALL!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-berserker",
+   "w": "lapu",
+   "t": "[bellowing with rage] No one leaves this shore!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-assassin",
+   "w": "lapu",
+   "t": "[cold whisper, then sharp] Too late.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-marksman",
+   "w": "lapu",
+   "t": "[steady, then shouting] One breath... NOW!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-wizard",
+   "w": "lapu",
+   "t": "[thundering] Come down from your sky!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-shaman",
+   "w": "lapu",
+   "t": "[calling out, powerful] Sea! Remember your children!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-spiritbinder",
+   "w": "lapu",
+   "t": "[roaring] Warriors of Mactan! WITH ME!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-ult-hexer",
+   "w": "lapu",
+   "t": "[dark, rising] Everything you did to us. ALL of it.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-cry0",
+   "w": "lapu",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-cry1",
+   "w": "lapu",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-cry2",
+   "w": "lapu",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-cry3",
+   "w": "lapu",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "lapu-cry4",
+   "w": "lapu",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-pick0",
+   "w": "bayani",
+   "t": "[whispering, close, amused] You didn't hear me come in, did you? [soft laugh] Nobody does.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-pick1",
+   "w": "bayani",
+   "t": "[playful, then cold] I was the fastest thief on nine islands. [quiet] Then the dead started stealing from us.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-low0",
+   "w": "bayani",
+   "t": "[gasping, half laughing] Okay. Okay! That one counted.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-low1",
+   "w": "bayani",
+   "t": "[breathless, scared, hiding it] I'm fine. I'm fine. Keep moving.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-win0",
+   "w": "bayani",
+   "t": "[out of breath, delighted] Did you see that? Tell me somebody saw that!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-win1",
+   "w": "bayani",
+   "t": "[quiet, sincere] That was for my brother.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-idle0",
+   "w": "bayani",
+   "t": "[whispering] Don't turn around. I'm kidding. [chuckles]",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-idle1",
+   "w": "bayani",
+   "t": "[bored, tossing a knife] Somebody should pay me for how good I look waiting.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-boss0",
+   "w": "bayani",
+   "t": "[whistles softly] Big. Ugly. Slow. [grinning] Oh, I'm going to enjoy this.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-warrior",
+   "w": "bayani",
+   "t": "[grunting, amused] This thing is heavy. I kind of love it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-berserker",
+   "w": "bayani",
+   "t": "[excited] You're giving me an axe? You're actually giving me an axe?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-assassin",
+   "w": "bayani",
+   "t": "[low, smooth] Two knives. One heartbeat. Yours.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-marksman",
+   "w": "bayani",
+   "t": "[cocky] From all the way back here? That's almost cheating.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-wizard",
+   "w": "bayani",
+   "t": "[mischievous] So I just... point? [delighted] Oh, that's not safe at all.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-shaman",
+   "w": "bayani",
+   "t": "[surprised, soft] They talk to me. They actually talk to me.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-spiritbinder",
+   "w": "bayani",
+   "t": "[quiet, uneasy] Kuya? [swallows] Is that you in there?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-job-hexer",
+   "w": "bayani",
+   "t": "[sly] One little pin. You will not feel a thing. Well. You will.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "bayani-ult-warrior",
+   "w": "bayani",
+   "t": "[yelling, thrilled] Heads up! All SEVEN of them!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-berserker",
+   "w": "bayani",
+   "t": "[wild laughing shout] Who wants some? EVERYBODY!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-assassin",
+   "w": "bayani",
+   "t": "[whispering] Hold your breath.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-marksman",
+   "w": "bayani",
+   "t": "[sharp exhale] Say goodnight!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-wizard",
+   "w": "bayani",
+   "t": "[shouting, gleeful] Oh, this is going to be BIG!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-shaman",
+   "w": "bayani",
+   "t": "[calling, amazed] Come on, big sister! Now!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-spiritbinder",
+   "w": "bayani",
+   "t": "[shouting, voice cracking] Brothers! Let us GO!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-ult-hexer",
+   "w": "bayani",
+   "t": "[taunting] Hungry, my little friends? EAT!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-cry0",
+   "w": "bayani",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-cry1",
+   "w": "bayani",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-cry2",
+   "w": "bayani",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-cry3",
+   "w": "bayani",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "bayani-cry4",
+   "w": "bayani",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-pick0",
+   "w": "agila",
+   "t": "[deep rumble, slow] They asked me to be gentle, once. [pause] Look at my hands.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-pick1",
+   "w": "agila",
+   "t": "[low growl, building] There is something in my chest that does not sleep. [snarling] Let it out.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-low0",
+   "w": "agila",
+   "t": "[roaring in pain] Good! GOOD! Again!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-low1",
+   "w": "agila",
+   "t": "[heavy breathing, snarling] You made it angry.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-win0",
+   "w": "agila",
+   "t": "[panting, slowly calming] It is quiet. [exhales] It is never quiet.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-win1",
+   "w": "agila",
+   "t": "[deep, grim] Small bones. For such a big mouth.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-idle0",
+   "w": "agila",
+   "t": "[low rumble] Standing still makes it louder.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-idle1",
+   "w": "agila",
+   "t": "[slow, almost tender] A bird sat on my axe this morning. I did not move for an hour.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-boss0",
+   "w": "agila",
+   "t": "[low, hungry growl] Finally. Something I cannot break with one hand.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-warrior",
+   "w": "agila",
+   "t": "[grudging rumble] A shield arm. Hm. My mother would be proud.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-berserker",
+   "w": "agila",
+   "t": "[savage growl] One axe. No mercy. No walls.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-assassin",
+   "w": "agila",
+   "t": "[deadpan, deep] You want me... to hide.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-marksman",
+   "w": "agila",
+   "t": "[grunting] This string is too weak. I will pull it anyway.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-wizard",
+   "w": "agila",
+   "t": "[awed, low] The sky is angry too. We understand each other.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-shaman",
+   "w": "agila",
+   "t": "[soft, rough] These hands can close a wound. [quieter] I forgot that.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-spiritbinder",
+   "w": "agila",
+   "t": "[heavy] I killed them. Now they follow me. That is fair.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-job-hexer",
+   "w": "agila",
+   "t": "[uneasy rumble] Little doll. Little pins. I do not like how much I like this.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "agila-ult-warrior",
+   "w": "agila",
+   "t": "[thunderous roar] MOON! CRUSH HIM!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-berserker",
+   "w": "agila",
+   "t": "[full rage, screaming roar] RAAAAH! NOBODY LEAVES!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-assassin",
+   "w": "agila",
+   "t": "[snarling] You blinked!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-marksman",
+   "w": "agila",
+   "t": "[straining, then roaring] BREAK!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-wizard",
+   "w": "agila",
+   "t": "[bellowing] FALL! FALL! FALL!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-shaman",
+   "w": "agila",
+   "t": "[deep chant, shouting] Water! Carry HIM away!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-spiritbinder",
+   "w": "agila",
+   "t": "[roaring] GET UP! FIGHT!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-ult-hexer",
+   "w": "agila",
+   "t": "[growling shout] Feel MY pain!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-cry0",
+   "w": "agila",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-cry1",
+   "w": "agila",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-cry2",
+   "w": "agila",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-cry3",
+   "w": "agila",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "agila-cry4",
+   "w": "agila",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-pick0",
+   "w": "sulayman",
+   "t": "[velvet, measured] The sky keeps its promises to no one. [amused] So I stopped asking. I learned its language instead.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-pick1",
+   "w": "sulayman",
+   "t": "[cool, regal] Kings fall. Cities burn. [intimate] But knowledge, my friend... knowledge waits.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-low0",
+   "w": "sulayman",
+   "t": "[shocked, offended] You dare... to make me bleed?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-low1",
+   "w": "sulayman",
+   "t": "[strained, losing composure] Impossible. I calculated this!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-win0",
+   "w": "sulayman",
+   "t": "[smooth, satisfied] As it was written. By me.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-win1",
+   "w": "sulayman",
+   "t": "[quietly shaken] Remind me never to be that close again.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-idle0",
+   "w": "sulayman",
+   "t": "[musing] Did you know the stars are mostly dead? They simply have excellent manners.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-idle1",
+   "w": "sulayman",
+   "t": "[bored sigh] I do not wait. I allow time to catch up.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-boss0",
+   "w": "sulayman",
+   "t": "[faintly disgusted] So this is what crawls under my city. How disappointing.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-warrior",
+   "w": "sulayman",
+   "t": "[wry] My fencing master wept when I chose books. He may smile now.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-berserker",
+   "w": "sulayman",
+   "t": "[appalled] You cannot be serious. [beat, dark] ...Hand it to me.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-assassin",
+   "w": "sulayman",
+   "t": "[silken] A rajah survives his own court. Knives are an old language.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-marksman",
+   "w": "sulayman",
+   "t": "[precise] Wind, distance, heart. It is only mathematics.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-wizard",
+   "w": "sulayman",
+   "t": "[grand, rising] Fire. Frost. Storm. Choose how you would like to be remembered.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-shaman",
+   "w": "sulayman",
+   "t": "[softening] My physicians failed my daughter. I have studied since.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-spiritbinder",
+   "w": "sulayman",
+   "t": "[low, reverent] My ancestors built an empire. They are restless to see it again.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-job-hexer",
+   "w": "sulayman",
+   "t": "[delicately cruel] Everyone has a thread. One merely has to pull.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "sulayman-ult-warrior",
+   "w": "sulayman",
+   "t": "[commanding, soaring] By right of blood, the moons are MINE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-berserker",
+   "w": "sulayman",
+   "t": "[losing all control, screaming] ENOUGH!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-assassin",
+   "w": "sulayman",
+   "t": "[soft, deadly] Checkmate.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-marksman",
+   "w": "sulayman",
+   "t": "[crisp] Solved.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-wizard",
+   "w": "sulayman",
+   "t": "[grand, thundering] Look up! And despair!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-shaman",
+   "w": "sulayman",
+   "t": "[pleading command] Rise, ocean! Your king is asking!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-spiritbinder",
+   "w": "sulayman",
+   "t": "[regal shout] My fathers! Take back what is ours!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-ult-hexer",
+   "w": "sulayman",
+   "t": "[cold, rising] I know your true name. And now so do THEY!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-cry0",
+   "w": "sulayman",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-cry1",
+   "w": "sulayman",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-cry2",
+   "w": "sulayman",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-cry3",
+   "w": "sulayman",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "sulayman-cry4",
+   "w": "sulayman",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-pick0",
+   "w": "balatik",
+   "t": "[murmuring, still] Breathe in. The world goes quiet. [pause] Breathe out. [flat] It's already dead.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-pick1",
+   "w": "balatik",
+   "t": "[low, dry] I followed it for eleven nights. [pause] It should have run further.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-low0",
+   "w": "balatik",
+   "t": "[tight, controlled] Too close. My mistake.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-low1",
+   "w": "balatik",
+   "t": "[pained hiss] That will cost you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-win0",
+   "w": "balatik",
+   "t": "[quiet] Clean. [beat] Clean enough.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-win1",
+   "w": "balatik",
+   "t": "[soft, to the fallen] Go easy. The hunt is done.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-idle0",
+   "w": "balatik",
+   "t": "[whispering] Wind changed.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-idle1",
+   "w": "balatik",
+   "t": "[very low] You talk a lot when you're nervous. I know. You haven't said a word.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-boss0",
+   "w": "balatik",
+   "t": "[under his breath] There you are.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-warrior",
+   "w": "balatik",
+   "t": "[dry] Close enough to smell it. Not my favourite.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-berserker",
+   "w": "balatik",
+   "t": "[flat] Loud. [pause] Effective.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-assassin",
+   "w": "balatik",
+   "t": "[murmuring] Same hunt. Shorter arrow.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-marksman",
+   "w": "balatik",
+   "t": "[calm, certain] One arrow. I never learned to need two.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-wizard",
+   "w": "balatik",
+   "t": "[quiet wonder] The constellation has my name. Might as well use it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-shaman",
+   "w": "balatik",
+   "t": "[gentle, low] I never took more than the forest gave. It remembers.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-spiritbinder",
+   "w": "balatik",
+   "t": "[hushed] Every trail ends. Some of them turn around.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-job-hexer",
+   "w": "balatik",
+   "t": "[dry, dark] Every trap needs bait.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "balatik-ult-warrior",
+   "w": "balatik",
+   "t": "[sharp, rising] Now they ALL come down!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-berserker",
+   "w": "balatik",
+   "t": "[guttural yell, rare and frightening] RAAAH!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-assassin",
+   "w": "balatik",
+   "t": "[barely a whisper] Gone.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-marksman",
+   "w": "balatik",
+   "t": "[steady exhale, then release] Moonfall.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-wizard",
+   "w": "balatik",
+   "t": "[calling low to loud] Stars... DOWN!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-shaman",
+   "w": "balatik",
+   "t": "[urgent call] Forest! Hold him!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-spiritbinder",
+   "w": "balatik",
+   "t": "[whistles sharply] Hunt!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-ult-hexer",
+   "w": "balatik",
+   "t": "[quiet, final] Snare is shut.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-cry0",
+   "w": "balatik",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-cry1",
+   "w": "balatik",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-cry2",
+   "w": "balatik",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-cry3",
+   "w": "balatik",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "balatik-cry4",
+   "w": "balatik",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-pick0",
+   "w": "datu",
+   "t": "[weathered, slow] Every name I ever lost... I kept. [low] When I raise this lantern, they remember how to fight.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-pick1",
+   "w": "datu",
+   "t": "[gravelly, grave] I have outlived my sons. [iron] I will not outlive their honour.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-low0",
+   "w": "datu",
+   "t": "[coughing, defiant] These old bones... have been broken before.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-low1",
+   "w": "datu",
+   "t": "[wheezing, stern] Not before the young ones are home.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-win0",
+   "w": "datu",
+   "t": "[heavy, tender] Sleep, children. Your chief will keep watch.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-win1",
+   "w": "datu",
+   "t": "[tired, satisfied] An old man still knows a few things.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-idle0",
+   "w": "datu",
+   "t": "[murmuring names] Amihan. Lakan. Isko. [pause] I say them so they do not forget.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-idle1",
+   "w": "datu",
+   "t": "[dry chuckle, cracked] Sit. Your knees will thank you when you are my age.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-boss0",
+   "w": "datu",
+   "t": "[old, cold fury] You dug up my wife. [pause] Dig your own grave now.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-warrior",
+   "w": "datu",
+   "t": "[gruff pride] I carried this blade before your father was born.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-berserker",
+   "w": "datu",
+   "t": "[growling] They think I am old. [dark] Let them.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-assassin",
+   "w": "datu",
+   "t": "[sly, raspy] Nobody looks at an old man. That is their last mistake.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-marksman",
+   "w": "datu",
+   "t": "[dry] My eyes are poor. My patience is not.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-wizard",
+   "w": "datu",
+   "t": "[solemn] I have seen sixty harvest moons. They owe me a favour.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-shaman",
+   "w": "datu",
+   "t": "[warm, cracked] Come here, child. Let me see where it hurts.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-spiritbinder",
+   "w": "datu",
+   "t": "[ceremonial, deep] Rise. Your chief has one more road to walk.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-job-hexer",
+   "w": "datu",
+   "t": "[bitter whisper] My grandmother told me never to use these words.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "datu-ult-warrior",
+   "w": "datu",
+   "t": "[old war cry, cracking with power] Ancestors! LIGHT MY BLADE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-berserker",
+   "w": "datu",
+   "t": "[raw, furious roar] I am NOT finished!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-assassin",
+   "w": "datu",
+   "t": "[raspy whisper] Sleep.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-marksman",
+   "w": "datu",
+   "t": "[grunting, commanding] Fly true!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-wizard",
+   "w": "datu",
+   "t": "[booming, ancient] Moon! Pay your DEBT!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-shaman",
+   "w": "datu",
+   "t": "[chanting, powerful] Mother sea! Take him!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-spiritbinder",
+   "w": "datu",
+   "t": "[thundering command] ALL of you! ONE LAST TIME!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-ult-hexer",
+   "w": "datu",
+   "t": "[terrible, low to roaring] I curse you with everything I have LOST!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-cry0",
+   "w": "datu",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-cry1",
+   "w": "datu",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-cry2",
+   "w": "datu",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-cry3",
+   "w": "datu",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "datu-cry4",
+   "w": "datu",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-pick0",
+   "w": "dayang",
+   "t": "[silky, smiling] They call it a curse. [softly] I call it good manners. I only ever give back what I was given.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-pick1",
+   "w": "dayang",
+   "t": "[sweet, chilling] He broke my heart, once. [pause] So I kept a piece of his.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-low0",
+   "w": "dayang",
+   "t": "[gasp, then icy] You have torn my sleeve.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-low1",
+   "w": "dayang",
+   "t": "[shaking, venomous] I will remember this. Ask anyone what that means.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-win0",
+   "w": "dayang",
+   "t": "[sighing prettily] And I had so many pins left.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-win1",
+   "w": "dayang",
+   "t": "[cold, soft] Say thank you to the worms.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-idle0",
+   "w": "dayang",
+   "t": "[humming, then] Every thread is tied to someone.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-idle1",
+   "w": "dayang",
+   "t": "[airy] I smile because it frightens them more.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-boss0",
+   "w": "dayang",
+   "t": "[politely] Good evening. I made this doll for you. [whisper] It took me all night.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-warrior",
+   "w": "dayang",
+   "t": "[cool] A lady should know how to open a door. Or a chest.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-berserker",
+   "w": "dayang",
+   "t": "[delicate, then dark] How unladylike. [low] How wonderful.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-assassin",
+   "w": "dayang",
+   "t": "[whispering] Closer. I have a secret for you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-marksman",
+   "w": "dayang",
+   "t": "[poised] One does not need to touch a thing to end it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-wizard",
+   "w": "dayang",
+   "t": "[languid] Stars are only pins, in a very large doll.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-shaman",
+   "w": "dayang",
+   "t": "[unexpectedly tender] I know every poison. So I know every cure.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-spiritbinder",
+   "w": "dayang",
+   "t": "[softly amused] The dead are excellent company. They never interrupt.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-job-hexer",
+   "w": "dayang",
+   "t": "[sweet venom] A needle, a thread, and your name. That is all I need.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "dayang-ult-warrior",
+   "w": "dayang",
+   "t": "[sharp, imperious] Kneel! To ALL seven!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-berserker",
+   "w": "dayang",
+   "t": "[elegance shattering into a scream] How DARE you!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-assassin",
+   "w": "dayang",
+   "t": "[breathy whisper] Hush now.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-marksman",
+   "w": "dayang",
+   "t": "[icy] Farewell.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-wizard",
+   "w": "dayang",
+   "t": "[soaring, cruel] Let the whole sky HATE you!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-shaman",
+   "w": "dayang",
+   "t": "[urgent, commanding] Rise, tide! Wash him CLEAN!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-spiritbinder",
+   "w": "dayang",
+   "t": "[calling sweetly, then sharp] Darlings! DINNER!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-ult-hexer",
+   "w": "dayang",
+   "t": "[rising from whisper to shriek] Rot. Rot. ROT!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-cry0",
+   "w": "dayang",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-cry1",
+   "w": "dayang",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-cry2",
+   "w": "dayang",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-cry3",
+   "w": "dayang",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "dayang-cry4",
+   "w": "dayang",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-pick0",
+   "w": "hiraya",
+   "t": "[warm, hushed] Close your eyes. Hear that? [smiling] The river is saying your name.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-pick1",
+   "w": "hiraya",
+   "t": "[gentle, then strong] I am afraid too. [breath] Hold my hand. We go together.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-low0",
+   "w": "hiraya",
+   "t": "[pained gasp] I can still... heal this.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-low1",
+   "w": "hiraya",
+   "t": "[frightened, pushing on] Please. A little longer. Please.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-win0",
+   "w": "hiraya",
+   "t": "[crying softly, relieved] It is over. Everyone can go home.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-win1",
+   "w": "hiraya",
+   "t": "[tender] I hope, wherever you are, it is quiet.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-idle0",
+   "w": "hiraya",
+   "t": "[singing softly to herself] Mm, hmm-hmm. [speaks] My mother sang that.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-idle1",
+   "w": "hiraya",
+   "t": "[wondering] The moon looks lonely tonight. Hello, you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-boss0",
+   "w": "hiraya",
+   "t": "[trembling, then firm] You're hurting. I can hear it. [steady] But I won't let you hurt them.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-warrior",
+   "w": "hiraya",
+   "t": "[nervous, brave] It is heavier than it looks. So am I.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-berserker",
+   "w": "hiraya",
+   "t": "[shaky breath, then fierce] I do not want to be gentle today.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-assassin",
+   "w": "hiraya",
+   "t": "[whispering] I am so sorry. Truly.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-marksman",
+   "w": "hiraya",
+   "t": "[focused] Steady. The wind is a friend.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-wizard",
+   "w": "hiraya",
+   "t": "[amazed, breathless] It is beautiful. Look. It is so beautiful!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-shaman",
+   "w": "hiraya",
+   "t": "[glowing warmth] As long as the river sings, no one falls.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-spiritbinder",
+   "w": "hiraya",
+   "t": "[tender] You do not have to be alone in there. Come walk with me.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-job-hexer",
+   "w": "hiraya",
+   "t": "[uneasy] Lola kept this under her bed. Now I know why.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "hiraya-ult-warrior",
+   "w": "hiraya",
+   "t": "[high clear war cry] Moons! Shine for US!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-berserker",
+   "w": "hiraya",
+   "t": "[screaming, all fear gone] LEAVE THEM ALONE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-assassin",
+   "w": "hiraya",
+   "t": "[soft, sad] Goodbye.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-marksman",
+   "w": "hiraya",
+   "t": "[breath, then calling out] Fly!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-wizard",
+   "w": "hiraya",
+   "t": "[awed, rising to a shout] Fall, star! FALL!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-shaman",
+   "w": "hiraya",
+   "t": "[singing call, powerful] Mother ocean! COME!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-spiritbinder",
+   "w": "hiraya",
+   "t": "[calling lovingly, loud] Everyone! I need you NOW!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-ult-hexer",
+   "w": "hiraya",
+   "t": "[voice breaking, furious] You did this. YOU did this!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-cry0",
+   "w": "hiraya",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-cry1",
+   "w": "hiraya",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-cry2",
+   "w": "hiraya",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-cry3",
+   "w": "hiraya",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "hiraya-cry4",
+   "w": "hiraya",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-pick0",
+   "w": "urduja",
+   "t": "[proud, resonant] Forty kings asked for my hand. [dry] I asked for their swords. [pause] I have forty swords.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-pick1",
+   "w": "urduja",
+   "t": "[commanding] I do not pray for victory. [low] I train for it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-low0",
+   "w": "urduja",
+   "t": "[spitting blood, contemptuous] Is that all?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-low1",
+   "w": "urduja",
+   "t": "[furious grunt] I have had worse from my own sisters!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-win0",
+   "w": "urduja",
+   "t": "[victorious, breathing hard] Forty-one.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-win1",
+   "w": "urduja",
+   "t": "[stern, then soft] Count our people. Every one. Then we celebrate.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-idle0",
+   "w": "urduja",
+   "t": "[brisk] Feet wider. Shoulders down. You were slouching.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-idle1",
+   "w": "urduja",
+   "t": "[dry] Peace. [beat] I give it an hour.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-boss0",
+   "w": "urduja",
+   "t": "[ringing challenge] You! Look at me when I am about to kill you!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-warrior",
+   "w": "urduja",
+   "t": "[ringing, proud] My blade has never been lowered. Ask the men it met.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-berserker",
+   "w": "urduja",
+   "t": "[exhilarated] Ha! No form. No rules. I should have tried this years ago.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-assassin",
+   "w": "urduja",
+   "t": "[disdainful whisper] I prefer them to see me. But very well.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-marksman",
+   "w": "urduja",
+   "t": "[sharp orders] Hold. Hold. [pleased] Good.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-wizard",
+   "w": "urduja",
+   "t": "[commanding] Even the sky can learn to follow orders.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-shaman",
+   "w": "urduja",
+   "t": "[firm kindness] Sit. Drink. That is an order, not a request.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-spiritbinder",
+   "w": "urduja",
+   "t": "[solemn pride] My fallen sisters. Form ranks.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-job-hexer",
+   "w": "urduja",
+   "t": "[reluctant] A dishonest weapon. [hard] For a dishonest enemy.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "urduja-ult-warrior",
+   "w": "urduja",
+   "t": "[full battle cry] SEVEN MOONS! ONE BLADE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-berserker",
+   "w": "urduja",
+   "t": "[savage joyous scream] Come ON, then!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-assassin",
+   "w": "urduja",
+   "t": "[cold, clipped] Done.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-marksman",
+   "w": "urduja",
+   "t": "[shouted order] LOOSE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-wizard",
+   "w": "urduja",
+   "t": "[imperious shout] Sky! ATTACK!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-shaman",
+   "w": "urduja",
+   "t": "[ringing command] Tide! CHARGE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-spiritbinder",
+   "w": "urduja",
+   "t": "[leading the charge] Sisters! FORWARD!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-ult-hexer",
+   "w": "urduja",
+   "t": "[grim, powerful] By every life you took. SUFFER!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-cry0",
+   "w": "urduja",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-cry1",
+   "w": "urduja",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-cry2",
+   "w": "urduja",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-cry3",
+   "w": "urduja",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "urduja-cry4",
+   "w": "urduja",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-pick0",
+   "w": "alunsina",
+   "t": "[distant, crystalline] I was here before the islands. [sorrowful] I wept... and it became your sea.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-pick1",
+   "w": "alunsina",
+   "t": "[soft, vast] He asked me to be less. [cold] So I left him the earth, and took the sky.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-low0",
+   "w": "alunsina",
+   "t": "[astonished whisper] I can... bleed?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-low1",
+   "w": "alunsina",
+   "t": "[cold, storm rising] You have touched what is not yours to touch.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-win0",
+   "w": "alunsina",
+   "t": "[fading, serene] Be still. The water forgives everyone. In time.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-win1",
+   "w": "alunsina",
+   "t": "[distant] A moment. It was only ever a moment.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-idle0",
+   "w": "alunsina",
+   "t": "[dreamily] You blink so often. How do you ever see anything?",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-idle1",
+   "w": "alunsina",
+   "t": "[wistful] I made the rain for someone, once.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-boss0",
+   "w": "alunsina",
+   "t": "[ancient, pitying] Little grave thing. I watched them bury your name.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-warrior",
+   "w": "alunsina",
+   "t": "[curious, cool] So this is how mortals argue.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-berserker",
+   "w": "alunsina",
+   "t": "[icy calm cracking] You have never seen a goddess lose her temper.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-assassin",
+   "w": "alunsina",
+   "t": "[whisper like wind] I am already everywhere. Turn around.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-marksman",
+   "w": "alunsina",
+   "t": "[serene] I drew the horizon. I do not miss it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-wizard",
+   "w": "alunsina",
+   "t": "[vast, rising] Fire, frost, storm. I named them. They still come when I call.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-shaman",
+   "w": "alunsina",
+   "t": "[infinitely gentle] Come here, small one. The sea remembers how to hold you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-spiritbinder",
+   "w": "alunsina",
+   "t": "[sorrowing] So many little lights. Come. I will carry you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-job-hexer",
+   "w": "alunsina",
+   "t": "[glacial] I once cursed a god. You will be very easy.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "alunsina-ult-warrior",
+   "w": "alunsina",
+   "t": "[terrible, ringing] Seven moons I made. SEVEN I SPEND!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-berserker",
+   "w": "alunsina",
+   "t": "[a goddess screaming like a storm] ENOUGH!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-assassin",
+   "w": "alunsina",
+   "t": "[breath of wind] Vanish.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-marksman",
+   "w": "alunsina",
+   "t": "[clear, cold] From the sky.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-wizard",
+   "w": "alunsina",
+   "t": "[immense, echoing] BOW! To the falling SKY!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-shaman",
+   "w": "alunsina",
+   "t": "[vast, calling] My sea. My own. RISE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-spiritbinder",
+   "w": "alunsina",
+   "t": "[commanding the dead, sorrowful power] Souls of my shore! AWAKE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-ult-hexer",
+   "w": "alunsina",
+   "t": "[slow, terrifying] I take back your name.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-cry0",
+   "w": "alunsina",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-cry1",
+   "w": "alunsina",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-cry2",
+   "w": "alunsina",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-cry3",
+   "w": "alunsina",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "alunsina-cry4",
+   "w": "alunsina",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-pick0",
+   "w": "tala",
+   "t": "[bright, quiet wonder] Look up. Every star is somewhere that somebody refused to give up. [smiling] I keep count.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-pick1",
+   "w": "tala",
+   "t": "[confident, warm] It's darkest right before me. [laughs softly] That's sort of my job.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-low0",
+   "w": "tala",
+   "t": "[yelps, then laughing at the pain] Ow! Okay. Okay, rude!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-low1",
+   "w": "tala",
+   "t": "[gasping, stubborn] Still shining. I'm still shining.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-win0",
+   "w": "tala",
+   "t": "[breathless, joyful] We did it! [softer] We really did it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-win1",
+   "w": "tala",
+   "t": "[looking up, gentle] One more light for tonight.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-idle0",
+   "w": "tala",
+   "t": "[counting under her breath] Six hundred and four, six hundred and five. Oh! Sorry. Stars.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-idle1",
+   "w": "tala",
+   "t": "[teasing] You can relax your shoulders, you know. I've got you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-boss0",
+   "w": "tala",
+   "t": "[bold, breath quickening] Hey! Graveyard's closed!",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-warrior",
+   "w": "tala",
+   "t": "[determined] Up close, then. Fine. I don't scare easy.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-berserker",
+   "w": "tala",
+   "t": "[giddy] This is the worst idea. I love it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-assassin",
+   "w": "tala",
+   "t": "[whispering, playful] Lights out.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-marksman",
+   "w": "tala",
+   "t": "[focused, bright] Draw. Aim at the dark. Make a hole in it.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-wizard",
+   "w": "tala",
+   "t": "[delighted] They're not that far away, really. You just have to ask nicely.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-shaman",
+   "w": "tala",
+   "t": "[kind, sure] Hey. Look at me. You are going to be fine.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-spiritbinder",
+   "w": "tala",
+   "t": "[soft, moved] They came. They all came.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-job-hexer",
+   "w": "tala",
+   "t": "[wincing] I feel bad. [beat] I don't feel that bad.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "tala-ult-warrior",
+   "w": "tala",
+   "t": "[bright battle cry] All seven! Right NOW!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-berserker",
+   "w": "tala",
+   "t": "[wild happy scream] YEAAAH! Come HERE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-assassin",
+   "w": "tala",
+   "t": "[whispering quickly] Blink and you miss me.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-marksman",
+   "w": "tala",
+   "t": "[deep breath, then triumphant] Good MORNING!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-wizard",
+   "w": "tala",
+   "t": "[joyful shout] Make a WISH!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-shaman",
+   "w": "tala",
+   "t": "[calling out, strong] Big wave! Hold on, everyone!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-spiritbinder",
+   "w": "tala",
+   "t": "[shouting with hope] Everybody! Light him UP!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-ult-hexer",
+   "w": "tala",
+   "t": "[teeth clenched, shouting] You started it!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-cry0",
+   "w": "tala",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-cry1",
+   "w": "tala",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-cry2",
+   "w": "tala",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-cry3",
+   "w": "tala",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "tala-cry4",
+   "w": "tala",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-pick0",
+   "w": "mayari",
+   "t": "[smoky, low] My brother wanted the whole sky. He took my eye for it. [dark smile] I kept the night.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-pick1",
+   "w": "mayari",
+   "t": "[near whisper] You are afraid of the dark? [pause] Good. That is where I live.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-low0",
+   "w": "mayari",
+   "t": "[hissing] You will need both of mine.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-low1",
+   "w": "mayari",
+   "t": "[low, savage] I have lost more than blood.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-win0",
+   "w": "mayari",
+   "t": "[exhaling smoke] The dark is mine again.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-win1",
+   "w": "mayari",
+   "t": "[quiet, bitter] Brother would have let it live.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-idle0",
+   "w": "mayari",
+   "t": "[murmuring] The moon and I have an understanding.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-idle1",
+   "w": "mayari",
+   "t": "[low, amused] Stop staring. I can see you with the other one.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-boss0",
+   "w": "mayari",
+   "t": "[low purr] You crawl out at night. [cold] My night.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-warrior",
+   "w": "mayari",
+   "t": "[low, steady] I fought the sun with a bamboo stick. Give me the blade.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-berserker",
+   "w": "mayari",
+   "t": "[growl rising] You think the night is quiet? [fierce] Listen.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-assassin",
+   "w": "mayari",
+   "t": "[velvet whisper] Between one heartbeat and the next. That is where I work.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-marksman",
+   "w": "mayari",
+   "t": "[dry, dark] One eye. [pause] I only ever needed one.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-wizard",
+   "w": "mayari",
+   "t": "[dangerous calm] The moon is not light. It is a wound. Let me show you.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-shaman",
+   "w": "mayari",
+   "t": "[rough tenderness] Hold still. I know what it is to be half mended.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-spiritbinder",
+   "w": "mayari",
+   "t": "[low, calling] Night has many children. Come out.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-job-hexer",
+   "w": "mayari",
+   "t": "[slow, cruel] An eye for an eye. I am owed so many.",
+   "s": {
+    "stability": 0.42,
+    "similarity_boost": 0.8,
+    "style": 0.35
+   }
+  },
+  {
+   "f": "mayari-ult-warrior",
+   "w": "mayari",
+   "t": "[fierce, ringing] MY moons! MY night!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-berserker",
+   "w": "mayari",
+   "t": "[panther scream] AAAGH! Come and take it!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-assassin",
+   "w": "mayari",
+   "t": "[whispering] A hundred moons. Not one sound.",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-marksman",
+   "w": "mayari",
+   "t": "[cold, then sharp] See THIS!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-wizard",
+   "w": "mayari",
+   "t": "[dark, soaring] Let there be NIGHT!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-shaman",
+   "w": "mayari",
+   "t": "[pulling, powerful] Moon calls. Sea ANSWERS!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-spiritbinder",
+   "w": "mayari",
+   "t": "[fierce command] Children of the dark! FEED!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-ult-hexer",
+   "w": "mayari",
+   "t": "[low to roaring] Eye for EYE!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-cry0",
+   "w": "mayari",
+   "t": "[sharp effort, sword swing] Hah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-cry1",
+   "w": "mayari",
+   "t": "[strong attack grunt] Hyah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-cry2",
+   "w": "mayari",
+   "t": "[huge effort, heavy strike] Hrraaah!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-cry3",
+   "w": "mayari",
+   "t": "[hit, short pained grunt] Ugh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  {
+   "f": "mayari-cry4",
+   "w": "mayari",
+   "t": "[hurt badly, pained cry] Aargh!",
+   "s": {
+    "stability": 0.25,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
   }
  ]
 }

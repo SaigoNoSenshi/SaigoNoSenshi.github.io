@@ -18,7 +18,7 @@ if(R.mode=='probe'){
   rep.design[w.id]=a.err||a.previews.map((p,i)=>{fs.writeFileSync(`${O}design/${w.id}_${i}.mp3`,Buffer.from(p.audio_base_64,'base64'));return p.generated_voice_id})}};await Promise.all([0,1].map(work))
 }else if(R.mode=='keep'){// the chosen auditions become voices of the account
  rep.voices={};for(const w of R.who){const a=await api('/v1/text-to-voice',{voice_name:'Seventh Moon '+w.id,voice_description:w.look.slice(0,900),generated_voice_id:w.g});rep.voices[w.id]=a.err||a.voice_id}
-}else{let n=0,bad=0;rep.lines=[];const Q=[];for(const l of R.lines){if((n+=l.t.length)>R.maxChars){rep.stopped='character limit for this run';break}Q.push(l)}
+}else{if(R.mode=='cast'){rep.voices={};for(const w of R.who){const a=await api('/v1/text-to-voice',{voice_name:'Seventh Moon '+w.id,voice_description:w.look.slice(0,900),generated_voice_id:w.g});rep.voices[w.id]=a.err||a.voice_id;if(!a.err)for(const l of R.lines)if(l.w===w.id)l.v=a.voice_id}R.lines=R.lines.filter(l=>l.v)}let n=0,bad=0;rep.lines=[];const Q=[];for(const l of R.lines){if((n+=l.t.length)>R.maxChars){rep.stopped='character limit for this run';break}Q.push(l)}
  const work=async()=>{while(Q.length&&bad<8){const l=Q.shift();let a;for(let i=0;i<5;i++){a=await api(`/v1/text-to-speech/${l.v}?output_format=mp3_44100_128`,{text:l.t,model_id:R.model,seed:l.seed??7,voice_settings:l.s||R.settings});if(!a.err||!/^(409|429|5)/.test(a.err))break;await new Promise(r=>setTimeout(r,4000*(i+1)))}
   if(a.audio)fs.writeFileSync(O+l.f+'.mp3',a.audio);else bad++;rep.lines.push([l.f,a.err||a.audio.length])}};
  await Promise.all([0,1,2,3].map(work));if(bad>=8)rep.stopped='too many errors';rep.chars=n}
