@@ -17,12 +17,13 @@ export const PIECES = {
   greave: { name: 'Shins', part: 'lowleg', two: true, axis: [J.knee.clone().lerp(J.ankle, -.2), J.ankle], place: limb(J.knee, J.ankle, -.17, .9, V(.06, 0, 1), 17, 17), gap: 1.1, pull: 4, joints: () => [['lowleg', 1]] },
 };
 const SWORD = new THREE.Matrix4().makeBasis(V(0, -55, 0), V(-34, 0, 0), V(0, 0, -34)).setPosition(0, 55 * .56, 0);
+import { inflate } from '../js/data.js';
 // which skin belongs to an axis
 const OWN = { trunk: /root|spine|neck|upleg|clavicle/, uparm: /uparm|clavicle/, lowarm: /lowarm|wrist/, lowleg: /lowleg/ };
 export class Armor {
   constructor(lab, base, fight) { this.fight = fight; this.lab = lab; this.h = lab.human; this.base = base; this.on = false; this.hat = true; this.M = {}; this.parts = []; this.key = ''; }
   load() { return this.loading ||= (async () => {
-    const g = f => fetch(this.base + f).then(r => { if (!r.ok) throw Error('armor ' + r.status); return r; }), b = await (await g('lapu.bin')).arrayBuffer(), n = new DataView(b).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at = (A, [o, l]) => new A(b.slice(4 + n + o, 4 + n + o + l * A.BYTES_PER_ELEMENT));
+    const g = f => fetch(this.base + f).then(r => { if (!r.ok) throw Error('armor ' + r.status); return r; }), b = await inflate(await (await g('lapu.bin')).arrayBuffer()), n = new DataView(b).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), at = (A, [o, l]) => new A(b.slice(4 + n + o, 4 + n + o + l * A.BYTES_PER_ELEMENT));
     const tex = async (f, srgb) => { const t = new THREE.Texture(await createImageBitmap(await (await g(f)).blob(), { colorSpaceConversion: 'none' })); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t; };
     const h = this.h; await Promise.all(head.map(async q => {
       const [c, nm, mr] = await Promise.all([tex(q.id + '-c.webp', true), tex(q.id + '-n.webp'), tex(q.id + '-m.webp')]), raw = at(Int16Array, q.pos), nr = at(Int8Array, q.nrm), uv = at(Uint16Array, q.uv), ix = at(Uint16Array, q.idx);

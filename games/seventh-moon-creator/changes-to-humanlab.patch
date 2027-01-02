@@ -1,5 +1,5 @@
 diff --git a/js/api.js b/js/api.js
-index e73ec89..280c70b 100644
+index e73ec89..fbc43c2 100644
 --- a/js/api.js
 +++ b/js/api.js
 @@ -21,13 +21,13 @@ import { fingered } from './hands.js';
@@ -7,7 +7,7 @@ index e73ec89..280c70b 100644
  export { ACTIONS };
  export class HumanLab {
 -  static async create(o) { const l = new HumanLab(); l.base = o.base || './data/'; l.stage = new Stage(o.canvas, { webgl: o.webgl }); await l.stage.init(); const h = l.human = new Human(l.stage, o.base || './data/', { physics: o.physics, clothQuality: o.clothQuality }); await h.loadAssets(o.onProgress); l.measures = new Measures(await (await fetch((o.base || './data/') + 'measures.json')).json()); l.world = new World(l.stage, h.X); if (o.world === false) l.world.root.visible = false; h.actions = new Actions(h, l.world); h.motion.ground = (x, z) => l.world.ground(x, z); h.motion.bounds = p => l.world.bounds(p); l.hairQ = o.hairQuality || 1; l.load(DEFAULT); h.update(1 / 60); await Promise.all([l.ready, h.combing]); return l; }
-+  static async create(o) { const l = new HumanLab(); l.base = o.base || './data/'; l.stage = new Stage(o.canvas, { webgl: o.webgl, fast: o.fast }); await l.stage.init(); const h = l.human = new Human(l.stage, o.base || './data/', { physics: o.physics, clothQuality: o.clothQuality }); await h.loadAssets(o.onProgress); l.measures = new Measures(await (await fetch((o.base || './data/') + 'measures.json')).json()); l.world = new World(l.stage, h.X); if (o.world === false) l.world.root.visible = false; h.actions = new Actions(h, l.world); h.motion.ground = (x, z) => l.world.ground(x, z); h.motion.bounds = p => l.world.bounds(p); l.hairQ = o.hairQuality || 1; l.load(DEFAULT); h.update(1 / 60); await Promise.all([l.ready, h.combing]); return l; }
++  static async create(o) { const l = new HumanLab(); l.base = o.base || './data/'; l.stage = new Stage(o.canvas, { webgl: o.webgl, fast: o.fast }); await l.stage.init(); const h = l.human = new Human(l.stage, o.base || './data/', { physics: o.physics, clothQuality: o.clothQuality }); await h.loadAssets(o.onProgress); l.measures = new Measures(await (await fetch((o.base || './data/') + 'measures.json')).json()); l.world = new World(l.stage, h.X); if (o.world === false) l.world.root.visible = false; h.actions = new Actions(h, l.world); h.motion.ground = (x, z) => l.world.ground(x, z); h.motion.bounds = p => l.world.bounds(p); l.hairQ = o.hairQuality || 1; l.load(o.recipe ? o.recipe(l) : DEFAULT); h.update(1 / 60); await Promise.all([l.ready, h.combing]); return l; }
    recipe() { return structuredClone(this.r); }
    load(recipe) { const r = normalise(recipe), old = this.r; this.r = r; this.apply(old); return this.recipe(); }
    // push the recipe into the character; only what changed is rebuilt
@@ -263,6 +263,20 @@ index 83ddb24..69cb05b 100644
      c.fov = 2 * Math.atan(t0 / tele) * 180 / Math.PI; c.near = tele > 1.02 ? Math.max(8, d - 900) : 8; c.far = Math.max(2500, d + 2200); c.position.set(this.cur.x + Math.sin(this.yaw) * Math.cos(this.pitch) * d, Math.max(4, this.cur.y + Math.sin(this.pitch) * d), this.cur.z + Math.cos(this.yaw) * Math.cos(this.pitch) * d); c.lookAt(this.cur); c.setViewOffset(W, Hh, (this.inset.r - this.inset.l) / 2, (this.inset.b - this.inset.t) / 2, W, Hh); c.updateProjectionMatrix(); c.updateMatrixWorld();
      const f = this.d < 200 ? 46 : 112; const p = this.d < 200 ? this.cur : { x: this.h.motion.pos.x, y: 88, z: this.h.motion.pos.z }; this.st.focus(Math.round(p.x), Math.round(p.y), Math.round(p.z), f);
    }
+diff --git a/js/data.js b/js/data.js
+index 1476147..5d200d8 100644
+--- a/js/data.js
++++ b/js/data.js
+@@ -5,7 +5,7 @@ export async function inflate(buf) { const b = new Uint8Array(buf, 0, 2); return
+ export function unpack(buf) {
+   const n = new DataView(buf).getUint32(0, true);
+   const h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+-  const o = { meta: h.meta, shape: {} };
+-  for (const [k, [t, off, size, shape]] of Object.entries(h.arrays)) { o[k] = new T[t](buf, 4 + n + off, size); o.shape[k] = shape; }
++  const o = { meta: h.meta, shape: {} }, sorted = new Set(h.sorted);       // sorted: all low bytes first, then all high ones. They pack much smaller that way
++  for (const [k, [t, off, size, shape]] of Object.entries(h.arrays)) { const A = T[t], w = A.BYTES_PER_ELEMENT; if (sorted.has(k)) { const s = new Uint8Array(buf, 4 + n + off, size * w), d = new Uint8Array(size * w); for (let b = 0; b < w; b++) for (let i = 0, j = b, q = b * size; i < size; i++, j += w) d[j] = s[q + i]; o[k] = new A(d.buffer); } else o[k] = new A(buf, 4 + n + off, size); o.shape[k] = shape; }
+   return o;
+ }
 diff --git a/js/editor.js b/js/editor.js
 index 7f30206..ce06c38 100644
 --- a/js/editor.js

@@ -5,7 +5,7 @@ export async function inflate(buf) { const b = new Uint8Array(buf, 0, 2); return
 export function unpack(buf) {
   const n = new DataView(buf).getUint32(0, true);
   const h = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
-  const o = { meta: h.meta, shape: {} };
-  for (const [k, [t, off, size, shape]] of Object.entries(h.arrays)) { o[k] = new T[t](buf, 4 + n + off, size); o.shape[k] = shape; }
+  const o = { meta: h.meta, shape: {} }, sorted = new Set(h.sorted);       // sorted: all low bytes first, then all high ones. They pack much smaller that way
+  for (const [k, [t, off, size, shape]] of Object.entries(h.arrays)) { const A = T[t], w = A.BYTES_PER_ELEMENT; if (sorted.has(k)) { const s = new Uint8Array(buf, 4 + n + off, size * w), d = new Uint8Array(size * w); for (let b = 0; b < w; b++) for (let i = 0, j = b, q = b * size; i < size; i++, j += w) d[j] = s[q + i]; o[k] = new A(d.buffer); } else o[k] = new A(buf, 4 + n + off, size); o.shape[k] = shape; }
   return o;
 }
