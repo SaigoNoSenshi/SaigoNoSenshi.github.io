@@ -39,6 +39,24 @@
    "prompt": "A single sword and nothing else: a Philippine kampilan, a long straight single-edged steel blade that is narrow at the hilt and widens toward a squared, slightly forked tip.",
    "style": "The entire weapon is visible from pommel to tip, lying perfectly horizontal in exact flat side view, filling the width of the picture, on a plain light grey background with even soft light and no cast shadow. Dark hardwood hilt with a pommel carved like an open crocodile jaw, a forked brass crossguard, a grip wrapped in dark red abaca cord and a short dark red tassel. Fine wave lines are engraved along the spine of the blade near the hilt. Realistic aged steel, brass and wood, high detail. This is a weapon, not armor: no armor, no plates, no person, no hands, no text.",
    "wide": true
+  },
+  {
+   "id": "busaw-a",
+   "faces": 20000,
+   "prompt": "A busaw, a grave-robbing ogre of Philippine folklore: a tall, lean, long-armed man-shaped giant with ash-grey weathered skin, hunched heavy shoulders, large hands with thick black claws, a heavy brow, small pale eyes, a wide mouth with short lower tusks, and lank black hair. It wears a ragged loincloth of woven abaca and a collar of old burial jar shards and tarnished gold.",
+   "style": "Full body from head to toe, one single character alone, standing upright in a neutral A-pose, facing the viewer, arms held away from the body with empty open hands, legs slightly apart, both feet flat and visible, centered on a plain light grey background, even soft light, no cast shadow. Original creature design for a dark Philippine myth, a realistic high-detail game boss with believable anatomy, worn natural materials and a strong readable silhouette. No weapon, no blood, no text, no logo."
+  },
+  {
+   "id": "busaw-b",
+   "faces": 20000,
+   "prompt": "A busaw, a grave-robbing ogre of Philippine folklore: a massive, broad, thick-necked brute with dark brown skin like balete tree bark, aerial roots growing along its shoulders and forearms like armor, a heavy jaw with upward tusks, deep-set amber eyes. It wears a torn burial shroud around the waist tied with thick rope and broken brass gongs hanging as a belt.",
+   "style": "Full body from head to toe, one single character alone, standing upright in a neutral A-pose, facing the viewer, arms held away from the body with empty open hands, legs slightly apart, both feet flat and visible, centered on a plain light grey background, even soft light, no cast shadow. Original creature design for a dark Philippine myth, a realistic high-detail game boss with believable anatomy, worn natural materials and a strong readable silhouette. No weapon, no blood, no text, no logo."
+  },
+  {
+   "id": "busaw-c",
+   "faces": 20000,
+   "prompt": "A busaw, a grave-robbing ogre of Philippine folklore, as a fallen chieftain: a tall, muscular, gaunt giant with blue-grey skin, faded ritual tattoos of waves across chest and arms, pointed ears, sharp teeth and pale glowing eyes. It wears a cracked carved wooden death mask pushed up over its brow, one shoulder guard made of a broken coffin lid carved as a boat, and a dark red torn waist cloth.",
+   "style": "Full body from head to toe, one single character alone, standing upright in a neutral A-pose, facing the viewer, arms held away from the body with empty open hands, legs slightly apart, both feet flat and visible, centered on a plain light grey background, even soft light, no cast shadow. Original creature design for a dark Philippine myth, a realistic high-detail game boss with believable anatomy, worn natural materials and a strong readable silhouette. No weapon, no blood, no text, no logo."
   }
  ]
 }
