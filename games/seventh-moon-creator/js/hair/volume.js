@@ -28,15 +28,15 @@ export class HairVolume {
   }
   // strands: what is poured in. Every sample point of a strand becomes two little squares, one in each of the slices it lies between
   fill(strands) {
-    if (this.pour) { this.scene.remove(this.pour); this.pour.geometry.dispose(); this.pour.material.dispose(); this.pour = null; } this.on.value = strands ? 1 : 0; if (!strands) return; const g = strands.g, K1 = g.seg + 1, P = [], ix = [];
+    if (this.pour) { this.scene.remove(this.pour); this.pour.geometry.dispose(); this.pour = null; } this.on.value = strands ? 1 : 0; if (!strands) return; const g = strands.g, K1 = g.seg + 1, P = [], ix = [];
     for (let k = 0; k < K1; k++) for (let s = 0; s < 2; s++) { const a = P.length / 3; for (let c = 0; c < 4; c++) P.push(c, k, s); ix.push(a, a + 1, a + 2, a + 2, a + 1, a + 3); }
     const G = new THREE.InstancedBufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); G.setIndex(ix); for (const k of ['ga', 'gb', 'gc']) G.setAttribute(k, strands.geo.attributes[k]); const m = G.instanceCount = Math.min(g.n, Math.ceil(110000 / K1));
-    const M = new THREE.NodeMaterial(), d = T.varyingProperty('vec3', 'hlPour'), cn = attribute('position', 'vec3'); M.transparent = true; M.blending = THREE.CustomBlending; M.blendSrc = M.blendDst = THREE.OneFactor; M.depthTest = M.depthWrite = false; M.side = THREE.DoubleSide;
+    const kit = strands.kit; (kit.share ||= T.uniform(1)).value = g.n / m; const M = kit.mats.pour || new THREE.NodeMaterial(); if (!kit.mats.pour) { kit.mats.pour = M; const d = T.varyingProperty('vec3', 'hlPour'), cn = attribute('position', 'vec3'); M.transparent = true; M.blending = THREE.CustomBlending; M.blendSrc = M.blendDst = THREE.OneFactor; M.depthTest = M.depthWrite = false; M.side = THREE.DoubleSide;
     M.vertexNode = Fn(() => {
       const v = strands.vertex('grain'), at = v.p.sub(this.lo).div(this.size).mul(n3).toVar(), c = vec2(cn.x.mod(2), floor(cn.x.div(2))), xy = floor(at.xy.sub(.5)).add(c.mul(2)).toVar(), s = floor(at.z.sub(.5)).add(cn.z).toVar(), cell = this.size.x.mul(this.size.y).mul(this.size.z).div(N[0] * N[1] * N[2]);
-      d.assign(vec3(xy.sub(at.xy), float(1).sub(abs(s.add(.5).sub(at.z))).max(0).mul(v.area).mul(g.n / m).div(cell))); const ok = at.x.greaterThan(1.6).and(at.x.lessThan(N[0] - 1.6)).and(at.y.greaterThan(1.6)).and(at.y.lessThan(N[1] - 1.6)).and(s.greaterThanEqual(0)).and(s.lessThan(N[2])), px = vec2(s.mod(TX), floor(s.div(TX))).mul(vec2(N[0], N[1])).add(xy).div(vec2(W, H));
+      d.assign(vec3(xy.sub(at.xy), float(1).sub(abs(s.add(.5).sub(at.z))).max(0).mul(v.area).mul(kit.share).div(cell))); const ok = at.x.greaterThan(1.6).and(at.x.lessThan(N[0] - 1.6)).and(at.y.greaterThan(1.6)).and(at.y.lessThan(N[1] - 1.6)).and(s.greaterThanEqual(0)).and(s.lessThan(N[2])), px = vec2(s.mod(TX), floor(s.div(TX))).mul(vec2(N[0], N[1])).add(xy).div(vec2(W, H));
       return ok.select(vec4(px.x.mul(2).sub(1), px.y.mul(2).oneMinus(), .5, 1), vec4(4, 4, .5, 1)); })();
-    M.fragmentNode = Fn(() => vec4(float(1).sub(abs(d.x)).max(0).mul(float(1).sub(abs(d.y)).max(0)).mul(d.z), 0, 0, 1))(); this.pour = new THREE.Mesh(G, M); this.pour.frustumCulled = false; this.scene.add(this.pour);
+    M.fragmentNode = Fn(() => vec4(float(1).sub(abs(d.x)).max(0).mul(float(1).sub(abs(d.y)).max(0)).mul(d.z), 0, 0, 1))(); } this.pour = new THREE.Mesh(G, M); this.pour.frustumCulled = false; this.scene.add(this.pour);
   }
   // headM: the head's joint in the body's frame; group: the body in the world; box: [lo, hi] of the hair in the head's space
   draw(headM, group, box) {

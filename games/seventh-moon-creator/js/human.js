@@ -31,7 +31,7 @@ import { Ways, SHAPES } from './ways.js';
 
 // the band that holds a tail or a bun
 function elastic(stage, bones, { T: O, N, ax, ay, bun }, joint) {
-  const m = new THREE.MeshPhysicalNodeMaterial(), at = V.add(O, N, .15), g = new THREE.TorusGeometry(bun ? 1.25 : 1.12, .30, 10, 28), p = g.attributes.position, q = g.attributes.normal, n = p.count, si = new Uint16Array(n * 4), sw = new Uint16Array(n * 4), e = v => V.add(V.add(V.mul(ax, v[0]), ay, v[1]), N, v[2]); m.positionNode = skinNode(bones); m.colorNode = T.mix(T.vec3(.018, .017, .02), T.vec3(.5), stage.clay); m.roughnessNode = T.float(.8);
+  const old = stage.tieMat, m = stage.tieMat ||= new THREE.MeshPhysicalNodeMaterial(), at = V.add(O, N, .15), g = new THREE.TorusGeometry(bun ? 1.25 : 1.12, .30, 10, 28), p = g.attributes.position, q = g.attributes.normal, n = p.count, si = new Uint16Array(n * 4), sw = new Uint16Array(n * 4), e = v => V.add(V.add(V.mul(ax, v[0]), ay, v[1]), N, v[2]); if (!old) { m.positionNode = skinNode(bones); m.colorNode = T.mix(T.vec3(.018, .017, .02), T.vec3(.5), stage.clay); m.roughnessNode = T.float(.8); }
   for (let i = 0; i < n; i++) { p.setXYZ(i, ...V.add(at, e([p.getX(i), p.getY(i), p.getZ(i)]))); q.setXYZ(i, ...e([q.getX(i), q.getY(i), q.getZ(i)])); si[i * 4] = joint; sw[i * 4] = 65535; } g.setAttribute('si', new THREE.BufferAttribute(si, 4)); g.setAttribute('sw', new THREE.BufferAttribute(sw, 4, true)); const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.castShadow = o.receiveShadow = true; return o;
 }
 const SHUT = ['eyesClosed_L', 'eyesClosed_R'].map(n => EXPR.indexOf(n));
@@ -131,6 +131,8 @@ export class Human {
       const want = { body: this.shape + '|' + this.sculptAt, skull: this.skull(), hair: this.skull() + JSON.stringify(cfg), list: o.list, cfg, fit: o.fit }, late = () => at !== this.wish;
       if (await this.clothes.dress(want, late) && o === this.outfit) { this.dress(o.c, o.bareOK); this.tint(); this.dressed = true; setTimeout(() => { if (!late()) this.idle = this.clothes.mirror(want, late).catch(() => {}); }, 500); } } while (at !== this.wish); } finally { this.combing = null; } })();
   }
+  // a hair tie inside the head, where nobody sees it, so that its program is there when one is needed
+  warmTie(on) { if (on) this.group.add(this.tieWarm = elastic(this.stage, this.bones, { T: [0, 161, 1], N: [0, 1, 0], ax: [1, 0, 0], ay: [0, 0, 1] }, this.rig.J.c_head)); else if (this.tieWarm) { this.group.remove(this.tieWarm); this.tieWarm.geometry.dispose(); this.tieWarm = null; } }
   skull() { return JSON.stringify([this.headShape, this.sculpt.head ? this.sculptAt : 0, this.rooted || 0]); }
   // Seventh Moon: a body that has just become taller or shorter needs a moment to find its stance. Clothes are only put on once it has, or they start at the wrong height
   stand() { const m = this.motion, k = [m.legLen, this.p[this.rig.P.scale_spine_length]].map(v => v.toFixed(2)).join(); if (this.stoodAs === k) return; const first = !this.stoodAs; this.stoodAs = k; if (first || this.held || this.tracker?.on) return; for (let i = 0; i < 45; i++) m.update(1 / 30, this.p, this.face); this.grown = 1; }

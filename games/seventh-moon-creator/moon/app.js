@@ -94,7 +94,10 @@ async function main() {
   // how many frames the graphics chip still has in front of it. Without a limit a phone queues them up, and every tap is seen late
   const dev = st.renderer.backend.device, gl = st.renderer.backend.gl, Q = { n: 0, fences: [] }, sent = () => { if (dev) { Q.n++; const d = () => Q.n--; dev.queue.onSubmittedWorkDone().then(d, d); } else if (gl?.fenceSync) { const f = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); if (f) { Q.fences.push(f); gl.flush(); } } }, full = () => { while (Q.fences.length) { const s = gl.clientWaitSync(Q.fences[0], 0, 0); if (s === gl.TIMEOUT_EXPIRED && !gl.isContextLost()) break; gl.deleteSync(Q.fences.shift()); } return Q.n + Q.fences.length > 1; };
   const draw = dt => { rig.update(dt); ed.frame(); st.render(); sent(); };
-  rig.shot('bust', true); ed.press('bust'); move(1 / 60); await lab.ready; move(1 / 60); draw(1 / 60); $('.moon').style.setProperty('--k', 1); $('#msg').textContent = ''; setTimeout(() => $('#load').classList.add('gone'), 260);
+  rig.shot('full', true); move(1 / 60); await lab.ready; h.warmTie(true);
+  // a hero in armor wears no loose cloth. Trousers are made and drawn once behind the loading screen all the same: the first change to another hero would stop the page otherwise
+  if (lab.r.moon.armor > .5) try { const mine = lab.recipe(), r = structuredClone(mine); r.moon.armor = 0; r.clothes.bottom = 'wide'; r.clothes.bottomFabric = 'linen'; await armor.load(); armor.tick(); move(1 / 60); draw(1 / 60); lab.load(r); await lab.ready; move(1 / 60); draw(1 / 60); lab.load(mine); await lab.ready; } catch (e) { console.warn(e); }
+  move(1 / 60); draw(1 / 60); h.warmTie(false); rig.shot('bust', true); ed.press('bust'); move(1 / 60); draw(1 / 60); $('.moon').style.setProperty('--k', 1); $('#msg').textContent = ''; setTimeout(() => $('#load').classList.add('gone'), 260);
   // Fine is chosen by hand, and many devices are too weak for it: back to Smooth once, with a word about it. Whoever then picks Fine again keeps it
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); return v; } catch { return null; } }; let weak = 0;
   const tooMuch = () => { weak = -1e9; if (store('seventh-moon-fine-slow') || !store('seventh-moon-fine-slow', 'new')) return; store('seventh-moon-picture', 'smooth'); const u = new URL(location.href); u.searchParams.delete('q'); location.replace(u.href); };
@@ -103,6 +106,6 @@ async function main() {
   if (!store('seventh-moon-armor')) { store('seventh-moon-armor', 'seen'); if (first && !(lab.r.moon.armor > .5)) { ed.plates(1); ed.say('New: armor of horn and brass. Your hero wears it now. Change it under Armor.'); } }
   // somebody who opens the page from the browser's memory gets the newest one
   const V = window.BUILD; if (V) fetch('./build.json?' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(b => { if (b.v !== V && q.get('r') !== String(b.v)) { const u = new URL(location.href); u.searchParams.set('r', b.v); location.replace(u.href); } }, () => {});
-  st.renderer.setAnimationLoop(loop); window.creator = { armor, lab, h, rig, ed, st, pace, fight, move, draw, layout, loop };
+  setTimeout(() => armor.load().catch(() => {}), 2500); st.renderer.setAnimationLoop(loop); window.creator = { armor, lab, h, rig, ed, st, pace, fight, move, draw, layout, loop };
 }
 main().catch(e => { console.error(e); fail('Something went wrong while starting: ' + e.message); });

@@ -30,7 +30,7 @@ export class Armor {
       if (q.id === 'kampilan') { const geo = this.geometry(raw, nr, uv, ix, SWORD, false), m = new THREE.Mesh(geo, mat(false)); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.sword = m; this.fight?.arm(m); return; }
       const D = PIECES[q.id], X = new THREE.Matrix4().makeBasis(D.place[0], D.place[1], D.place[2]).setPosition(D.place[3]), m = mat(true);
       for (const side of D.two ? [1, -1] : [1]) { const geo = this.geometry(raw, nr, uv, ix, X, side < 0), P = geo.attributes.position.array, mesh = new THREE.Mesh(geo, m); this.skin(geo, D, side); mesh.frustumCulled = false; mesh.castShadow = mesh.receiveShadow = true; mesh.visible = false; h.group.add(mesh); this.parts.push({ id: q.id, D, side, mesh, rest: P.slice(), ring: D.axis ? this.ring(D, side, P) : null }); }
-    })); this.ready = true; this.fit(); return this;
+    })); this.ready = true; this.warm = 3; this.fit(); return this;
   })(); }
   geometry(raw, nr, uv, ix, X, flip) {
     const n = raw.length / 3, P = new Float32Array(n * 3), Q = new Float32Array(n * 3), v = V(), N = new THREE.Matrix3().getNormalMatrix(X), s = flip ? -1 : 1, I = ix.slice(); for (let i = 0; i < n; i++) { v.set(raw[i * 3], raw[i * 3 + 1], raw[i * 3 + 2]).divideScalar(32000).applyMatrix4(X); P[i * 3] = v.x * s; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; v.set(nr[i * 3], nr[i * 3 + 1], nr[i * 3 + 2]).applyMatrix3(N).normalize(); Q[i * 3] = v.x * s; Q[i * 3 + 1] = v.y; Q[i * 3 + 2] = v.z; }
@@ -60,5 +60,6 @@ export class Armor {
     const h = this.h, m = this.lab.r.moon, want = m.armor > .5; if ((want || this.fight?.on) && !this.loading) this.load().catch(e => { console.warn(e); this.failed = true; }); if (!this.ready) return;
     if (want && this.formed !== h.formed && !(this.lab.dragging && (this.skip = (this.skip || 0) + 1) % 3)) { this.formed = h.formed; this.fit(); } this.hat = m.hat > .5; this.show(want && !/wide|gathered|skirt/.test(h.on?.bottom || ''));
   }
-  show(on = this.on) { this.on = on; for (const o of this.parts) o.mesh.visible = on && !this.h.bare && (o.id !== 'helm' || this.hat); }
+  // just loaded and not worn: one speck of every plate is drawn for a few frames, so that the graphics card is ready for them
+  show(on = this.on) { this.on = on; const warm = !on && this.warm > 0; if (this.warm > 0) this.warm--; for (const o of this.parts) { const v = on && !this.h.bare && (o.id !== 'helm' || this.hat); o.mesh.visible = v || warm; o.mesh.geometry.setDrawRange(0, v ? Infinity : 3); } }
 }
