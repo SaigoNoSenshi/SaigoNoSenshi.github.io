@@ -218,6 +218,8 @@ export class Human {
     r.fk(this.p); this.bones.set(r.updateBones()); const act = this.useCorrectives ? r.activations() : null;
     // far from the camera the face and shoes refresh less often; nobody can see the difference
     this.tick = (this.tick || 0) + 1; const cp = this.stage.camera.position, gp = this.group.position, lens = this.stage.lens || 1, far = this.live && Math.hypot(cp.x - gp.x, cp.y - 90, cp.z - gp.z) / lens > 300, skipHead = far && this.tick % 2 === 1 && this.once, skipShoes = this.live && this.tick % 4 !== 0 && this.once; this.once = true;
+    // Seventh Moon: in a fight the muscles under the skin are worked out anew eight times less often. That was most of the work of a frame, and four megabytes for the graphics card
+    if (!(this.distant && this.tick % 8 && this.tick > 2)) {
     if (!skipHead) H.update(E, act);
     if (!skipHead) for (let s = 0; s < 2; s++) { const e = this.eyes[s], c = e.c, re = this.D.head.re, P = H.cur, gy = this.gaze.yaw - (this.gaze.verge || 0) * e.side, gp = this.gaze.pitch, gx = Math.sin(gy) * Math.cos(gp), gu = Math.sin(gp), gz = Math.cos(gy) * Math.cos(gp), near = Math.cos(DOME); for (const i of this.lidV[s]) { const x = P[i * 3] - c.x, y = P[i * 3 + 1] - c.y, z = P[i * 3 + 2] - c.z, l = Math.hypot(x, y, z), q = (x * gx + y * gu + z * gz) / l, m = (q > near ? e.R * prof(Math.acos(Math.min(1, q))) + .012 : e.R) + .02 + .05 * Math.min(1, re[i] / 7); if (l < m) { const k = m / l; P[i * 3] = c.x + x * k; P[i * 3 + 1] = c.y + y * k; P[i * 3 + 2] = c.z + z * k; } } }
     if (!skipHead) H.normals();
@@ -228,6 +230,7 @@ export class Human {
     for (const j of joins) j(); if (!skipHead || B.shown) this.headPart.upload(); if (A.shown !== 0) this.armPart.upload(); if (B.shown !== 0) this.bodyPart.upload(); if (foot) this.feetPart.upload();
     for (const k in G) if (!skip(k)) G[k].m.update(act);
     if (G.feet && !skip('feet')) { G.feet.m.normals(); G.feet.upload(); }
+    }
     this.clothes?.step(this.dt || 0);
     const w = (a, b) => Math.max(E[a], E[b]); this.u.wrinkle.value.set(w(66, 67) * .8 + w(22, 23) * .7, w(0, 1) + w(60, 61) * .6, w(4, 5) * .9 + w(12, 13) * .15 + w(28, 29) * .3, w(32, 33) * .75 + w(58, 59) * .8 + w(70, 71) * .4 + E[8] * .4);
     this.dt = 0;
@@ -236,7 +239,7 @@ export class Human {
     this.eyes[0].lids(this.pts(D.rimR, H.cur)); this.eyes[1].lids(this.pts(D.rimL, H.cur)); this.group.updateMatrixWorld();
     for (const w of this.wet) w.update(hm); this.mouth.update(E, hm); { const near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12], hm.elements[13] + 160 * hm.elements[5], hm.elements[14]]))) / lens; this.fh = (this.fh || 0) + 1; if (near < 220 || this.fh % 3 === 1 || !this.live) this.faceHair.update(); this.faceHair.frame(hm); this.stage.hair.ref.value = near; } this.hu.px.value = 2 * Math.tan(this.stage.camera.fov * Math.PI / 360) / this.stage.renderer.domElement.height;
     this.hair?.frame(hm, (this.near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12] + hm.elements[4] * 165, hm.elements[13] + hm.elements[5] * 165, hm.elements[14] + hm.elements[6] * 165])))) / lens);
-    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; if (this.hair) this.hair.least = this.distant ? .10 : undefined; if (!(on && this.distant && this.tick % 4)) C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
+    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; if (this.hair) this.hair.least = this.distant ? .10 : undefined; if (!(on && this.distant && this.tick % 2)) C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
     for (const e of this.eyes) e.pose(hm, this.gaze.yaw + (this.gaze.verge || 0) * -e.side, this.gaze.pitch, cam);
   }
 }

@@ -111,7 +111,7 @@ export class Stage {
     this.canvas = canvas; this.opt = opt;
     this.renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL: !!opt.webgl, powerPreference: 'high-performance' });
     this.scene = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(26, 1, 8, 2500);
-    this.clay = uniform(0); this.moon = { at: uniform(new THREE.Vector2(.5, .36)), r: uniform(.34), bite: uniform(.42), on: uniform(0), t: uniform(0) };
+    this.clay = uniform(0); this.moon = { at: uniform(new THREE.Vector2(.5, .36)), r: uniform(.34), bite: uniform(.42), on: uniform(0), t: uniform(0), blood: uniform(0) };
   }
   async init() {
     const r = this.renderer; await r.init();
@@ -209,9 +209,9 @@ export class Stage {
     const d = vec2(q.x.sub(M.at.x).mul(asp), q.y.sub(M.at.y)).toVar(), r = d.length().toVar(), R = M.r, px = float(1.5).div(T.screenSize.y), disc = smoothstep(R.add(px), R.sub(px), r);
     const b = vec2(d.x.sub(R.mul(M.bite).mul(1.25)), d.y.add(R.mul(M.bite).mul(.62))).length(), eaten = smoothstep(R.mul(.97).add(px.mul(6)), R.mul(.97).sub(px.mul(6)), b);
     const n = p => { const i = T.floor(p), f = T.fract(p), u = f.mul(f).mul(f.mul(-2).add(3)), h = v => T.fract(sin(dot(v, vec2(127.1, 311.7))).mul(43758.5)); return mix(mix(h(i), h(i.add(vec2(1, 0))), u.x), mix(h(i.add(vec2(0, 1))), h(i.add(vec2(1, 1))), u.x), u.y); }, fb = p => n(p).mul(.5).add(n(p.mul(2.1).add(7)).mul(.28)).add(n(p.mul(4.3).add(3)).mul(.15)).add(n(p.mul(9.1)).mul(.07));
-    const mare = fb(d.div(R).mul(2.3).add(4.2)), face = mix(vec3(.47, .50, .50), vec3(.86, .84, .76), smoothstep(.34, .62, mare)).mul(float(1).sub(r.div(R).clamp(0, 1).pow(6).mul(.35)));
+    const mare = fb(d.div(R).mul(2.3).add(4.2)), face = mix(vec3(.47, .50, .50), vec3(.86, .84, .76), smoothstep(.34, .62, mare)).mul(float(1).sub(r.div(R).clamp(0, 1).pow(6).mul(.35))).mul(mix(vec3(1), vec3(1.5, .25, .12), M.blood));
     const rimlit = smoothstep(R.mul(.085), 0, abs(b.sub(R.mul(.955)))).pow(1.6).mul(.9), dark = mix(vec3(.035, .07, .10), vec3(.55, .20, .09), rimlit);
-    const halo = exp(r.sub(R).max(0).mul(-5.5)).mul(.30), up = q.y, base = mix(vec3(.030, .060, .088), vec3(.050, .105, .125), smoothstep(.1, .95, up)).add(vec3(.42, .52, .54).mul(halo).mul(.42));
+    const halo = exp(r.sub(R).max(0).mul(-5.5)).mul(.30), up = q.y, base = mix(vec3(.030, .060, .088), vec3(.050, .105, .125), smoothstep(.1, .95, up)).mul(mix(vec3(1), vec3(1.5, .62, .55), M.blood)).add(mix(vec3(.42, .52, .54), vec3(1.1, .16, .06), M.blood).mul(halo).mul(M.blood.mul(.5).add(.42)));
     const mist = fb(vec2(q.x.mul(asp).mul(2.6).add(M.t.mul(.02)), q.y.mul(7).sub(M.t.mul(.006)))).mul(smoothstep(.42, .95, up)).mul(.13), g = float(0);
     const moon = mix(base, mix(face.mul(.74), dark, eaten), disc).add(vec3(.5, .72, .78).mul(mist)).mul(float(1).sub(vec2(q.x.sub(.5), q.y.sub(.5)).length().pow(2).mul(.55))).add(g);
     return mix(this.page, moon.max(0).pow(2.05), M.on);

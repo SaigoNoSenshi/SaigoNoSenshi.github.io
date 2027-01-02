@@ -8,7 +8,7 @@ export function hairUniforms() { return { col: uniform(new THREE.Color(.05, .028
 // hairs that are one bend each: where they start and how long they are, the direction they leave in and how thick they are, the direction they end in and a number of their own
 export class Arcs {
   constructor(stage, u, count, seg, o) {
-    this.count = count; const g = this.geo = strip(new THREE.InstancedBufferGeometry(), seg); g.instanceCount = count; this.d = ['aa', 'ab', 'ac'].map(k => { const b = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4); b.setUsage(THREE.DynamicDrawUsage); g.setAttribute(k, b); return b; }); this.head = uniform(new THREE.Matrix4());
+    this.count = count; const g = this.geo = strip(new THREE.InstancedBufferGeometry(), seg); g.instanceCount = count; this.d = ['aa', 'ab', 'ac'].map(k => { const b = new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4); g.setAttribute(k, b); return b; }); this.head = uniform(new THREE.Matrix4());
     const vertex = () => { const a = attribute('aa', 'vec4'), b = attribute('ab', 'vec4'), c = attribute('ac', 'vec4'), cn = attribute('position', 'vec3'), t = cn.y.div(seg).toVar(), H = this.head, bend = c.xyz.sub(b.xyz); return { p: H.mul(vec4(a.xyz.add(b.xyz.mul(t).add(bend.mul(t.mul(t).mul(.5))).mul(a.w)), 1)).xyz.toVar(), tg: normalize(H.mul(vec4(b.xyz.add(bend.mul(t)), 0)).xyz).toVar(), x: cn.x, t, w: float(0), rnd: c.w, only: 1, len: a.w, open: vec4(0, 0, 0, o.open), r: b.w.mul(o.thick || 1) }; };
     this.mesh = new THREE.Mesh(g, fibreMaterial(stage, u, { ...o, vertex, hairs: 1, clear: .25, many: .12 })); this.mesh.frustumCulled = false; this.mesh.layers.set(LAYER.hair);
   }

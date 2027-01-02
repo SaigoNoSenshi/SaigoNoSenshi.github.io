@@ -5,7 +5,7 @@ export class Part {
     this.m = morph; const d = morph.d, r = morph.r, g = this.geo = new THREE.BufferGeometry();
     const si = new Uint16Array(r * 4), sw = new Uint16Array(r * 4), uv = new Float32Array(r * 2);
     for (let i = 0; i < r; i++) { const v = d.vmap[i] * 4; for (let k = 0; k < 4; k++) { si[i * 4 + k] = d.si[v + k]; sw[i * 4 + k] = d.sw[v + k]; } uv[i * 2] = d.uv[i * 2] / 65535; uv[i * 2 + 1] = d.uv[i * 2 + 1] / 65535; }
-    g.setAttribute('position', this.aP = new THREE.BufferAttribute(morph.outP, 3).setUsage(THREE.DynamicDrawUsage)); g.setAttribute('normal', this.aN = new THREE.BufferAttribute(morph.outN, 3).setUsage(THREE.DynamicDrawUsage));
+    g.setAttribute('position', this.aP = new THREE.BufferAttribute(morph.outP, 3)); g.setAttribute('normal', this.aN = new THREE.BufferAttribute(morph.outN, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('si', new THREE.BufferAttribute(si, 4)); g.setAttribute('sw', new THREE.BufferAttribute(sw, 4, true));
 // a graphics card takes eight vertex buffers at most: everything stored as floats shares one
     const each = Object.entries(attrs), fl = each.filter(([, [a]]) => a instanceof Float32Array), one = fl.length > 1 ? fl : [];

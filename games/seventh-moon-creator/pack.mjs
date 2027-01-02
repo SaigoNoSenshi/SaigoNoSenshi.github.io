@@ -1,4 +1,4 @@
-import fs from'fs';import sharp from'sharp';import{execSync}from'child_process';import esbuild from'esbuild';const O=process.argv[2],V=10;fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+'/data',{recursive:true});
+import fs from'fs';import sharp from'sharp';import{execSync}from'child_process';import esbuild from'esbuild';const O=process.argv[2],V=11;fs.rmSync(O,{recursive:true,force:true});fs.mkdirSync(O+'/data',{recursive:true});
 for(const f of fs.readdirSync('data')){const s='data/'+f;if(fs.statSync(s).isDirectory()){fs.cpSync(s,O+'/'+s,{recursive:true});continue}if(f.endsWith('.jpg')){const n=/_n\.|noise/.test(f);await sharp(s).webp({quality:n?88:84,smartSubsample:true}).toFile(O+'/data/'+f.replace('.jpg','.webp'))}else fs.copyFileSync(s,O+'/'+s)}
 fs.rmSync(O+'/data/track/model.bin');fs.cpSync('moon/heroes',O+'/moon/heroes',{recursive:true});fs.cpSync('moon/armor',O+'/moon/armor',{recursive:true});for(const d of['moves','busaw','arena','snd'])fs.cpSync('moon/'+d,O+'/moon/'+d,{recursive:true});fs.cpSync('moon/fonts',O+'/moon/fonts',{recursive:true});fs.rmSync(O+'/moon/fonts/baybayin.woff2');fs.mkdirSync(O+'/js');fs.copyFileSync('js/heroes.json',O+'/js/heroes.json');fs.copyFileSync('style.css',O+'/style.css');
 const names=new RegExp('((?:head|body|arm)_[ancw]|sclera|jersey|noise|denim)\\.jpg','g');
@@ -10,7 +10,7 @@ fs.writeFileSync(O+'/CREDITS.txt',`Seventh Moon character creator (test)
 Armor and kampilan: made for this project with Meshy, fitted and recoloured here.
 The Busaw (model, bones and his movements): made for this project with Meshy.
 Sounds and music of the fight: made for this project with ElevenLabs, cut and mixed here.
-Sand, rock and bark: ambientCG, CC0.
+Sand, rock and bark: ambientCG, CC0.\nmeshoptimizer (simplifier): MIT, Arseny Kapoulkine.
 
 Built on Human Lab by Andres Villa Torres, Apache License 2.0, MODIFIED: https://github.com/ndr3svt/humanLab
 Our own additions: muscles, figure and face shapes, tattoos, the eclipse light and backdrop, the interface, the kampilan and its trail.
