@@ -1,0 +1,62 @@
+{
+ "pieces": {
+  "cuirass": {
+   "concept": "01a2d300-5fa9-7561-bc8f-765721aff6e4",
+   "mesh": "01a2d313-3e1e-7646-88f6-875cf1388ccc"
+  },
+  "helm": {
+   "concept": "01a2d312-774a-75d8-ad1f-c26d544bc840",
+   "mesh": "01a2d313-3e2d-7770-ad0c-91af5c4a4073"
+  },
+  "pauldron": {
+   "concept": "01a2d2fe-0da5-733d-b685-c251b3accf11",
+   "mesh": "01a2d313-3e34-7160-8a73-ca94a3c056e4"
+  },
+  "bracer": {
+   "concept": "01a2d2fe-5806-708f-86d9-2f1d6765211c",
+   "mesh": "01a2d313-3e32-7782-ba4e-0a0091fba11a"
+  },
+  "belt": {
+   "concept": "01a2d2fe-a2a2-77c2-9b60-b354c8ef0af1",
+   "mesh": "01a2d313-3e32-7377-bbdb-5a6809583d63"
+  },
+  "greave": {
+   "concept": "01a2d2fe-ed78-72df-a79a-4f3b9b3ccdf3",
+   "mesh": "01a2d313-3e37-73a2-881d-d758abe6e4e4"
+  },
+  "kampilan": {
+   "concept": "01a2d300-f4d1-7495-b632-467b4c1ce623",
+   "mesh": "01a2d313-3e2f-7001-8769-16910871aff2"
+  },
+  "busaw-a": {
+   "concept": "01a2d428-05ff-7207-b488-8383d5a81530"
+  },
+  "busaw-b": {
+   "concept": "01a2d428-05f3-70f0-88b2-9282142235a7",
+   "mesh": "01a2d472-7c62-7686-9366-5502077a0926",
+   "rig": "01a2d474-5d7e-736c-ac12-f4b28fdd010c",
+   "moves": {
+    "task": "01a2d474-a0b8-722c-8f56-35b1400d6bc5",
+    "actions": [
+     89,
+     119,
+     99,
+     128,
+     127,
+     88,
+     178,
+     189
+    ]
+   }
+  },
+  "busaw-c": {
+   "concept": "01a2d428-05f8-7456-b8fb-e538476fc2cc"
+  }
+ },
+ "stage": "rig",
+ "at": "2027-01-02T03:32:05.421Z",
+ "key": true,
+ "error": null,
+ "works": true,
+ "enough": true
+}
