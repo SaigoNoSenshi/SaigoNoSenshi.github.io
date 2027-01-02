@@ -2,7 +2,7 @@ Seventh Moon character creator (test)
 
 Armor and kampilan: made for this project with Meshy, fitted and recoloured here.
 The Busaw (model, bones and his movements): made for this project with Meshy.
-Sounds and music of the fight: made for this project with ElevenLabs, cut and mixed here.
+Sounds, music and the sixteen voices of the jobs: made for this project with ElevenLabs, cut and mixed here.
 Sand, rock and bark: ambientCG, CC0.
 meshoptimizer (simplifier): MIT, Arseny Kapoulkine.
 

@@ -40,12 +40,13 @@ export class HairVolume {
   }
   // headM: the head's joint in the body's frame; group: the body in the world; box: [lo, hi] of the hair in the head's space
   draw(headM, group, box) {
-    if (!this.pour) return; { const few = this.stage.behind?.visible ? .05 : 1; this.pour.geometry.instanceCount = Math.ceil(this.all * few); this.shareU.value = this.each * this.all / this.pour.geometry.instanceCount; } // Seventh Moon: in a fight every twentieth strand tells enough
+    if (!this.pour) return; { this.lift ||= T.uniform(0); this.lift.value = this.stage.behind?.visible ? .42 : 0; const few = this.stage.behind?.visible ? .10 : 1; this.pour.geometry.instanceCount = Math.ceil(this.all * few); this.shareU.value = this.each * this.all / this.pour.geometry.instanceCount; } // Seventh Moon: in a fight every twentieth strand tells enough
     const r = this.stage.renderer, s = this.stage, k = [r.getRenderTarget(), r.getMRT(), r.autoClear]; this.lo.value.set(...box[0]); this.size.value.set(box[1][0] - box[0][0], box[1][1] - box[0][1], box[1][2] - box[0][2]); this.home.value.multiplyMatrices(group, headM).invert(); for (const [u, d] of [[this.key, s.uKeyD], [this.rim, s.uRimD]]) u.value.copy(d.value).transformDirection(this.home.value);
     r.setMRT(null); r.autoClear = true; r.setRenderTarget(this.dense); r.render(this.scene, this.cam); r.setRenderTarget(this.light); this.quad.render(r); r.setRenderTarget(k[0]); r.setMRT(k[1]); r.autoClear = k[2];
   }
   // for a point of the world: what the hair lets through (key, rim, room). Points outside the box look at where their way to the lamp enters it. lamp: 'key' or 'rim'
-  through(world, lamp) {
+  through(world, lamp) { const L = this.lift ||= T.uniform(0), v = this.pass(world, lamp); return lamp ? max(v, L) : vec4(max(v.xyz, vec3(L)), v.w); } // Seventh Moon: lift lets more light through in a fight, where nobody stands close enough to see it
+  pass(world, lamp) {
     const q = this.home.mul(vec4(world, 1)).xyz.sub(this.lo).div(this.size).toVar(); if (!lamp) { const I = q.sub(.5).abs(), inside = T.step(max(I.x, max(I.y, I.z)), .5); return mix(vec4(1, 1, 1, 0), this.look(this.light.texture, q, true), inside.mul(this.on)); }
     const d = this[lamp].div(this.size).toVar(), i = vec3(1).div(T.select(d.abs().lessThan(1e-5), vec3(1e-5), d)), a = q.negate().mul(i), b = q.oneMinus().mul(i), lo = min(a, b), hi = max(a, b), t0 = max(max(lo.x, lo.y), max(lo.z, 0)).toVar(), t1 = min(min(hi.x, hi.y), hi.z), v = this.look(this.light.texture, q.add(d.mul(t0)), true); return T.select(t1.greaterThan(t0).and(this.on.greaterThan(.5)), mix(lamp === 'key' ? v.x : v.y, float(1), T.smoothstep(0, 6, t0)), float(1));
   }
