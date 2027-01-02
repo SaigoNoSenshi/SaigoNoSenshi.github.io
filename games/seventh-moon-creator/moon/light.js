@@ -11,7 +11,7 @@ export class Light {
   }
   async on(foe) {
     await M.ready; const h = this.h, set = (o, k, v) => { this.was.push([o, k, o[k]]); o[k] = v; }, thin = (mesh, share, error = .02) => { if (!mesh?.geometry?.index || Array.isArray(mesh.material) || mesh.geometry.index.count < 3000) return; const g = mesh.geometry, full = g.index; try { const ix = this.few(g, share, error); this.was.push([g, 'index', full]); g.setIndex(ix); } catch (e) { console.warn(e); } };
-    thin(h.headPart.mesh, .14); thin(h.feetPart.mesh, .14); thin(h.armPart.mesh, .4); thin(h.bodyPart.mesh, .5); for (const k in h.garments) thin(h.garments[k]?.mesh, .3); for (const p of this.armor.parts) thin(p.mesh, .32, .03); if (this.fight.sword) this.fight.sword.traverse(o => o.isMesh && thin(o, .3, .03)); if (foe) { thin(foe.shell, .6, .02); thin(foe.mesh, .6, .02); }
+    thin(h.headPart.mesh, .14); thin(h.feetPart.mesh, .14); thin(h.armPart.mesh, .4); thin(h.bodyPart.mesh, .5); for (const k in h.garments) thin(h.garments[k]?.mesh, .3); for (const p of this.armor.parts) thin(p.mesh, .32, .03); if (this.fight.sword) this.fight.sword.traverse(o => o.isMesh && thin(o, .3, .03)); if (foe) { thin(foe.shell, .4, .02); thin(foe.mesh, .6, .02); }
     set(h.nails.mesh, 'castShadow', false); const gone = [h.faceHair.la?.mesh, ...h.wet.flatMap(w => [w.mesh, w.car]), ...[h.mouth.group].flat().flatMap(o => o?.isMesh ? [o] : o?.children || [])].filter(Boolean); for (const o of gone) set(o, 'visible', false);
   }
   off() { for (const [o, k, v] of this.was.reverse()) if (k === 'index') o.setIndex(v); else o[k] = v; this.was = []; }
