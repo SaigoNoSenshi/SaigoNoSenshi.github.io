@@ -251,7 +251,7 @@ index 83ddb24..69cb05b 100644
      const f = this.d < 200 ? 46 : 112; const p = this.d < 200 ? this.cur : { x: this.h.motion.pos.x, y: 88, z: this.h.motion.pos.z }; this.st.focus(Math.round(p.x), Math.round(p.y), Math.round(p.z), f);
    }
 diff --git a/js/gfx.js b/js/gfx.js
-index 6b6ad49..d12d23d 100644
+index 6b6ad49..dc7521a 100644
 --- a/js/gfx.js
 +++ b/js/gfx.js
 @@ -68,7 +68,7 @@ const areaShadow = (stage, name, look, soft) => Fn(({ depthTexture, shadowCoord
@@ -310,7 +310,7 @@ index 6b6ad49..d12d23d 100644
    }
    // keep the shadow frustum tight around the subject
    focus(x, y, z, half) {
-@@ -141,7 +144,7 @@ export class Stage {
+@@ -141,16 +144,16 @@ export class Stage {
      for (const l of [this.key, this.rim]) { const d = l === this.key ? this.uKeyD.value : this.uRimD.value; l.target.position.set(x, y, z); l.position.copy(d).multiplyScalar(420).add(l.target.position); const c = l.shadow.camera; if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); } }
    }
    post() {
@@ -319,9 +319,12 @@ index 6b6ad49..d12d23d 100644
      // Highlights are squeezed before the four samples of a pixel are averaged and opened again afterwards, so that bright edges stay smooth.
      // skin.a carries the distance of everything opaque; alb.a says how much of the pixel is skin; cover how much is covered at all (the alpha
      // of hair is spent on its own coverage, and glass and shadows blend without covering)
-@@ -150,7 +153,7 @@ export class Stage {
+     const squeeze = c => c.div(max(c.r, max(c.g, c.b)).add(1)), open = c => c.div(max(c.r, max(c.g, c.b)).oneMinus().max(.02));
+-    sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) }));
++    sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) })); { const M = sp.getMRT(); for (const k of ['skin', 'alb']) M.setBlendMode(k, new THREE.BlendMode(THREE.MaterialBlending)); } // Seventh Moon: what one can see through adds to these layers in place of wiping them out. Not to cover: it has no alpha, and WebGPU refuses that
      const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
-     const covered = q => max(tO.sample(q).a, tC.sample(q).r);
+-    const covered = q => max(tO.sample(q).a, tC.sample(q).r);
++    const covered = q => max(tO.sample(q).a, tC.sample(q).r).min(1); // light that is added on top adds to the alpha as well
      // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
 -    this.jitK = uniform(.9); const K = 9, E = 1.7, X = .62, wd = [.165, .092, .06];
 +    this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];

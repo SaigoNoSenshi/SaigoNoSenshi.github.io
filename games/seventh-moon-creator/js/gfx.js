@@ -149,9 +149,9 @@ export class Stage {
     // skin.a carries the distance of everything opaque; alb.a says how much of the pixel is skin; cover how much is covered at all (the alpha
     // of hair is spent on its own coverage, and glass and shadows blend without covering)
     const squeeze = c => c.div(max(c.r, max(c.g, c.b)).add(1)), open = c => c.div(max(c.r, max(c.g, c.b)).oneMinus().max(.02));
-    sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) }));
+    sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) })); { const M = sp.getMRT(); for (const k of ['skin', 'alb']) M.setBlendMode(k, new THREE.BlendMode(THREE.MaterialBlending)); } // Seventh Moon: what one can see through adds to these layers in place of wiping them out. Not to cover: it has no alpha, and WebGPU refuses that
     const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
-    const covered = q => max(tO.sample(q).a, tC.sample(q).r);
+    const covered = q => max(tO.sample(q).a, tC.sample(q).r).min(1); // light that is added on top adds to the alpha as well
     // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
     this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];
     const blur = (src, dir, first) => Fn(() => {

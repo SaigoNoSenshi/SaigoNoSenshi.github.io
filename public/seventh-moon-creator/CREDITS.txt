@@ -1,6 +1,9 @@
 Seventh Moon character creator (test)
 
 Armor and kampilan: made for this project with Meshy, fitted and recoloured here.
+The Busaw (model, bones and his movements): made for this project with Meshy.
+Sounds and music of the fight: made for this project with ElevenLabs, cut and mixed here.
+Sand, rock and bark: ambientCG, CC0.
 
 Built on Human Lab by Andres Villa Torres, Apache License 2.0, MODIFIED: https://github.com/ndr3svt/humanLab
 Our own additions: muscles, figure and face shapes, tattoos, the eclipse light and backdrop, the interface, the kampilan and its trail.
