@@ -17,7 +17,11 @@ async function keep(url, file) { const r = await fetch(url); if (!r.ok) throw Er
 try {
   if (!KEY) throw Error('no MESHY_API_KEY secret');
   const b = await call('balance'); R.works = true; R.enough = b.balance >= 300; save(); // the amount itself is not written down: this repository is public
-  if (rq.stage !== 'check') {
+  if (rq.stage === 'rig') { // bones (5 credits) and ready-made movements (3 each) for one human-shaped model
+    const q = R.pieces[rq.id], need = (q.rig ? 0 : 5) + 3 * rq.actions.length; if (!q?.mesh) throw Error('no model yet'); if (need > (rq.limit ?? 0)) throw Error(`this needs ${need} credits, over the limit of ${rq.limit ?? 0}`);
+    if (!q.rig) { const { result } = await call('rigging', { input_task_id: q.mesh, height_meters: rq.height || 2.6 }), t = await done('rigging', result); await keep(t.result.rigged_character_glb_url, rq.id + '-rig.glb'); q.rig = result; save(); }
+    const { result } = await call('animations', { rig_task_id: q.rig, action_ids: rq.actions }), t = await done('animations', result); await keep(t.result.animation_glb_url, rq.id + '-moves.glb'); q.moves = { task: result, actions: rq.actions }; save();
+  } else if (rq.stage !== 'check') {
     const mesh = rq.stage === 'mesh', cost = mesh ? 30 : 9, todo = set.pieces.filter(p => (!rq.only || rq.only.includes(p.id)) && (rq.redo?.includes(p.id) || !R.pieces[p.id]?.[rq.stage]) && (!mesh || R.pieces[p.id]?.concept));
     if (todo.length * cost > (rq.limit ?? 0)) throw Error(`this needs ${todo.length * cost} credits, over the limit of ${rq.limit ?? 0}`);
     if (b.balance < todo.length * cost) throw Error('not enough credits');
