@@ -20,7 +20,7 @@ export class Strands {
     // seen from close up every strand gets more corners, along a smooth curve through the same points
     this.fine = share(strip(new THREE.InstancedBufferGeometry(), seg * 2, 2)); this.fine.instanceCount = n; const V = k => ({ vertex: () => this.vertex(k), hairs: g.hairs, color: hairColor(u, 1, true), root: .22 }), make = (G, m, layer) => { const o = new THREE.Mesh(G, m); o.frustumCulled = false; o.castShadow = false; o.layers.set(layer); return o; };
     this.hairs = make(geo, kit.mats.hair ||= fibreMaterial(stage, u, V('hair')), LAYER.hair);
-    const few = share(strip(new THREE.InstancedBufferGeometry(), seg)); few.instanceCount = Math.ceil(n * .4); this.edge = make(few, kit.mats.front ||= frontMaterial(stage, u, V('front')), LAYER.front); this.next = make(few, kit.mats.next ||= frontMaterial(stage, u, V('front'), true), LAYER.next);
+    const few = share(strip(new THREE.InstancedBufferGeometry(), seg)); few.instanceCount = this.most = Math.ceil(n * .4); this.few = few; this.edge = make(few, kit.mats.front ||= frontMaterial(stage, u, V('front')), LAYER.front); this.next = make(few, kit.mats.next ||= frontMaterial(stage, u, V('front'), true), LAYER.next);
     this.mesh = new THREE.Group(); this.mesh.add(this.hairs, this.edge, this.next);
     // a few points all over the hair tell how much room it takes, from the roots on: tied up, a hair leaves the nape and ends at the crown
     this.probe = []; for (let i = 0; i < 260; i++) { const s = Math.floor((i + .5) / 260 * n); for (const f of [0, .35, .7, 1]) this.probe.push([s, Math.round(f * seg)]); }
@@ -52,6 +52,6 @@ export class Strands {
     for (let c = 0; c < 3; c++) { lo[c] -= 2.4; hi[c] += 2.4; if (room) { room[0][c] = lo[c] < room[0][c] ? lo[c] : room[0][c] + (lo[c] - room[0][c]) * .02; room[1][c] = hi[c] > room[1][c] ? hi[c] : room[1][c] + (hi[c] - room[1][c]) * .02; } } return this.room ||= [lo, hi];
   }
   // headM: head joint in the body's frame; far: distance to the camera. Fewer, wider strands when the person is small in the picture
-  frame(headM, far) { this.head.value.copy(headM); this.hairs.geometry = far < 130 ? this.fine : this.geo; const f = Math.min(1, Math.max(.22, 150 / Math.max(1, far))); this.geo.instanceCount = this.fine.instanceCount = Math.max(1, Math.round(this.n * f)); this.fat.value = 1 / Math.sqrt(f); this.thick.value = 1 / f; }
+  frame(headM, far) { this.head.value.copy(headM); this.hairs.geometry = far < 130 ? this.fine : this.geo; const f = Math.min(1, Math.max(this.least ?? .22, (this.least ? 90 : 150) / Math.max(1, far))); this.geo.instanceCount = this.fine.instanceCount = Math.max(1, Math.round(this.n * f)); this.few.instanceCount = Math.max(1, Math.round(this.most * (far < 200 ? 1 : Math.min(1, f * 1.5)))); this.fat.value = 1 / Math.sqrt(f); this.thick.value = 1 / f; }
   dispose() { for (const m of this.mesh.children) m.geometry.dispose(); this.geo.dispose(); this.fine.dispose(); this.pos.dispose(); this.open.dispose(); this.guides.dispose(); this.dye.dispose(); }
 }

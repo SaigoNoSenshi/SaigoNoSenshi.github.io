@@ -236,7 +236,7 @@ export class Human {
     this.eyes[0].lids(this.pts(D.rimR, H.cur)); this.eyes[1].lids(this.pts(D.rimL, H.cur)); this.group.updateMatrixWorld();
     for (const w of this.wet) w.update(hm); this.mouth.update(E, hm); { const near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12], hm.elements[13] + 160 * hm.elements[5], hm.elements[14]]))) / lens; this.fh = (this.fh || 0) + 1; if (near < 220 || this.fh % 3 === 1 || !this.live) this.faceHair.update(); this.faceHair.frame(hm); this.stage.hair.ref.value = near; } this.hu.px.value = 2 * Math.tan(this.stage.camera.fov * Math.PI / 360) / this.stage.renderer.domElement.height;
     this.hair?.frame(hm, (this.near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12] + hm.elements[4] * 165, hm.elements[13] + hm.elements[5] * 165, hm.elements[14] + hm.elements[6] * 165])))) / lens);
-    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
+    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; if (this.hair) this.hair.least = this.distant ? .10 : undefined; if (!(on && this.distant && this.tick % 4)) C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
     for (const e of this.eyes) e.pose(hm, this.gaze.yaw + (this.gaze.verge || 0) * -e.side, this.gaze.pitch, cam);
   }
 }

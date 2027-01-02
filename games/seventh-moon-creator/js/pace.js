@@ -10,7 +10,7 @@ export class Pace {
     if (!(ms > 0) || ms > 400) { this.skip(); return false; } this.clock += ms / 1000; this.t.push(ms); let sum = 0; for (const v of this.t) sum += v; if (sum < 700) return false;
     const a = this.t.sort((x, y) => x - y), m = this.mid = a[a.length >> 1]; this.t = []; if (this.hold) { this.hold--; return false; }
     if (this.capped) { if (Math.abs(m - this.capped) < this.capped * .15) return false; this.capped = 0; }
-    if (this.down) { const d = this.down; if (m > d.ms * .9) { if (this.scale > this.floor + .01) return this.set(this.floor); this.down = null; this.capped = m; return this.set(d.was); } if (m <= this.slow) this.down = null; }
+    if (this.down) { const d = this.down; if (m > d.ms * .9) { if (this.scale > this.floor + .01) return this.set(this.floor); this.down = null; if (this.stay) return false; this.capped = m; return this.set(d.was); } if (m <= this.slow) this.down = null; }
     if (this.up) { const u = this.up; this.up = null; if (m > this.slow) { this.wait = this.clock + this.rest; this.rest = Math.min(600, this.rest * 2.5); return this.set(u); } }
     this.bad = m > this.slow ? this.bad + (m > this.slow * 1.7 ? 2 : 1) : 0; this.good = m < this.fast ? this.good + 1 : 0;
     if (this.bad > 3 && this.scale > this.floor + .01) { this.down ||= { was: this.scale, ms: m }; return this.set(Math.max(this.floor, this.scale * .72)); }

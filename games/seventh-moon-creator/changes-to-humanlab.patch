@@ -30,10 +30,10 @@ index e73ec89..280c70b 100644
      const bare = this.bare = r.sex === 'm' && h.flat(); h.judge(bare && !r.photo); const wk = JSON.stringify([sewn(c), r.sex, bare, r.photo, h.shape]); if (wk !== this.wk && !this.dragging) { this.wk = wk; const job = this.ready = h.wear({ ...c, sex: r.sex, photo: r.photo }, bare).then(() => { if (this.ready === job) { this.sewing = false; this.onSewn?.(true); } }, e => { console.warn('sewing: ' + e.message); if (this.ready === job) { this.sewing = false; this.onSewn?.(false); } }); this.sewing = true; }
      h.face.user.set(expand(r.expr)); h.motion.handPose = { l: fingered(r.hands.l, r.fingers.l), r: fingered(r.hands.r, r.fingers.r) }; h.motion.userHand = { ...h.motion.handPose }; if (h.face.target !== r.mood) h.face.setEmotion(r.mood); if (st.lightName !== r.light) st.light(r.light);
 diff --git a/js/cloth/client.js b/js/cloth/client.js
-index 8cf05b2..0babb14 100644
+index 8cf05b2..4f7df26 100644
 --- a/js/cloth/client.js
 +++ b/js/cloth/client.js
-@@ -11,58 +11,74 @@ export class Clothes {
+@@ -11,74 +11,90 @@ export class Clothes {
    constructor(human, stage, { base, mode = 'auto', quality = 1 }) { this.h = human; this.stage = stage; this.base = base; this.mode = mode; this.parts = {}; this.leaving = []; this.claims = 0; this.wait = new Map(); this.n = 0; this.busy = false; this.dt = 0; this.bones = new BoneTexture(128); this.live = true; this.cfg = { gravity: 1, wind: [0, 0, 0], damping: 1, steps: 10, quality, on: true, self: true }; this.tools = {}; this.ms = 0; this.keep = null; }
    async init() {
      const h = this.h; this.col = new Collider(bodySets(h, h.rig.joints)); this.col.gather('base'); const wasm = await (await fetch(this.base + 'physics.bin')).arrayBuffer(), topo = { n: this.col.n, tri: this.col.tri, label: this.col.label, si: this.col.si, sw: this.col.sw };
@@ -121,19 +121,26 @@ index 8cf05b2..0babb14 100644
    get any() { for (const _ in this.parts) return true; return false; }
    // everything the physics needs to know about the body right now
 -  pose(dt) { const h = this.h, m = h.motion, o = { dt: Math.min(dt, 1 / 20), bones: h.rig.bones.slice(), rest: this.col.gather('cur', new Float32Array(this.col.n * 4)), ramp: null, path: null, x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw, floor: m.groundY ?? 0, tools: this.toolsNow ? this.toolsNow() : this.tools }; const d = this.settled && this.sent ? this.leap(this.sent.t) : 1e9; if (d > 36) o.ramp = this.ramp(); else if (d > 11) o.path = this.ramp(this.sent.p); this.settled = true; this.sent = { p: h.p.slice(), t: h.rig.t.slice() }; return o; }
-+  pose(dt) { const h = this.h, m = h.motion, o = { dt: Math.min(dt, 1 / 20), bones: h.rig.bones.slice(), rest: this.col.gather('cur', new Float32Array(this.col.n * 4)), ramp: null, path: null, x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw, floor: m.groundY ?? 0, tools: this.toolsNow ? this.toolsNow() : this.tools }; { const J = h.rig.J.c_head, y = h.rig.t[J * 3 + 1]; const k = h.rig.t && `${m.legLen}|${h.p[h.rig.P.scale_spine_length]}`; if (this.tall !== undefined && k !== this.tall) this.growing = 24; this.tall = k; if (this.growing > 0 && this.headY !== undefined) { o.lift = y - this.headY; this.growing--; } this.headY = y; } const d = this.settled && this.sent ? this.leap(this.sent.t) : 1e9; if (d > 36) o.ramp = this.ramp(); else if (d > 11) o.path = this.ramp(this.sent.p); this.settled = true; this.sent = { p: h.p.slice(), t: h.rig.t.slice() }; return o; }
++  pose(dt) { const h = this.h, m = h.motion, o = { dt: Math.min(dt, 1 / 20), bones: h.rig.bones.slice(), rest: this.col.gather('cur', new Float32Array(this.col.n * 4)), ramp: null, path: null, x: m.pos.x, y: m.pos.y, z: m.pos.z, yaw: m.yaw, floor: m.groundY ?? 0, tools: this.toolsNow ? this.toolsNow() : this.tools }; { const J = h.rig.J.c_head, y = h.rig.t[J * 3 + 1]; const k = h.rig.t && `${m.legLen}|${h.p[h.rig.P.scale_spine_length]}`; if (this.tall !== undefined && k !== this.tall) this.growing = 24; this.tall = k; if (this.growing > 0 && this.headY !== undefined) { o.lift = y - this.headY; this.growing--; } this.headY = y; } const d = this.settled && this.sent ? this.leap(this.sent.t) : 1e9; if (h.distant) { o.whole = true; const a = this.sent?.t, b = h.rig.t, q = h.rig.J.c_head * 3; const w = Math.abs(Math.sin((m.yaw - (this.yawWas ?? m.yaw)) / 2)) > .35; this.yawWas = m.yaw; o.comb = !a || w || d > 30 || Math.hypot(a[q] - b[q], a[q + 1] - b[q + 1], a[q + 2] - b[q + 2]) > 18; if (d > 12 || w) this.wild = 7; else if (this.wild > 0 && !--this.wild) o.comb = true; } if (h.distant && d < 1e9) { if (d > 14 && this.any) o.path = this.ramp(this.sent.p, 4); } else if (d > 36) o.ramp = this.ramp(); else if (d > 11) o.path = this.ramp(this.sent.p); /* Seventh Moon: in a fight limbs always leap. Settling everything anew for that took longer than ten frames, which made the next leap larger still */ this.settled = true; this.sent = { p: h.p.slice(), t: h.rig.t.slice() }; return o; }
    // how far the joint that moved most has come since it was at t
    leap(t) { const T = this.h.rig.t; let d = 0; for (let i = 0; i < 381; i += 3) d = Math.max(d, (t[i] - T[i]) ** 2 + (t[i + 1] - T[i + 1]) ** 2 + (t[i + 2] - T[i + 2]) ** 2); return Math.sqrt(d); }
    // called every frame with the pose that is about to be drawn
    step(dt) {
-     const h = this.h, m = h.motion, L = this.at; this.dt += dt; if (L && Math.hypot(m.pos.x - L[0], m.pos.z - L[1]) > 45) this.settled = false; this.at = [m.pos.x, m.pos.z]; if (!this.any && !this.strands) { this.dt = 0; return; }
+-    const h = this.h, m = h.motion, L = this.at; this.dt += dt; if (L && Math.hypot(m.pos.x - L[0], m.pos.z - L[1]) > 45) this.settled = false; this.at = [m.pos.x, m.pos.z]; if (!this.any && !this.strands) { this.dt = 0; return; }
++    const h = this.h, m = h.motion, L = this.at; this.dt += dt; if (L && Math.hypot(m.pos.x - L[0], m.pos.z - L[1]) > (h.distant ? 120 : 45)) this.settled = false; this.at = [m.pos.x, m.pos.z]; if (!this.any && !this.strands) { this.dt = 0; return; }
      if (!this.busy && !this.claims && this.dt > 0) { const o = this.pose(this.dt), bones = o.bones; this.dt = 0;
 -      if (this.w) { this.busy = true; this.flying = performance.now(); this.ask('step', { o }, [o.rest.buffer]).then(r => { this.busy = false; this.flying = 0; this.take(r, bones); this.follow(); }, e => { this.busy = false; this.flying = 0; console.warn('cloth: ' + e.message); }); } else if (this.line) { this.busy = true; this.ask('step', { o }).then(r => { this.busy = false; this.take(r, bones); }, e => { this.busy = false; console.warn('cloth: ' + e.message); }); } else this.take(this.E.step(o), bones); }
 +      if (this.w) { const turn = this.turn; this.busy = true; this.flying = performance.now(); this.ask('step', { o }, [o.rest.buffer]).then(r => { if (turn !== this.turn) return; this.busy = false; this.flying = 0; this.take(r, bones); this.follow(); }, e => { if (turn !== this.turn) return; this.busy = false; this.flying = 0; console.warn('cloth: ' + e.message); }); } else if (this.line) { this.busy = true; this.ask('step', { o }).then(r => { this.busy = false; this.take(r, bones); }, e => { this.busy = false; console.warn('cloth: ' + e.message); }); } else this.take(this.E.step(o), bones); }
      this.follow();
    }
    // The poses between two moments, about three centimetres apart, so that arms and legs move the cloth aside instead of appearing inside it: from the pose
-@@ -75,10 +91,10 @@ export class Clothes {
+   // the clothes were fitted in, after dressing and whenever a limb has leapt too far to be followed (a recording is scrubbed); or from the
+   // pose of the last frame, when it moved farther than a hand's breadth (a slow page)
+-  ramp(from) { const r = this.h.rig, b = this.h.p.slice(), a = from || new Float32Array(204); if (!from) for (let i = 136; i < 204; i++) a[i] = b[i]; r.fk(a); const t = r.t.slice(); r.fk(b); const n = Math.min(40, Math.max(from ? 3 : 16, Math.ceil(this.leap(t) / 3))), out = new Float32Array(n * 1536);
++  ramp(from, most = 40) { const r = this.h.rig, b = this.h.p.slice(), a = from || new Float32Array(204); if (!from) for (let i = 136; i < 204; i++) a[i] = b[i]; r.fk(a); const t = r.t.slice(); r.fk(b); const n = Math.min(most, Math.max(from ? 3 : 16, Math.ceil(this.leap(t) / 3))), out = new Float32Array(n * 1536);
+     for (let k = 0; k < n; k++) { const t = (k + 1) / n, e = from ? t : t * t * (3 - 2 * t); r.fk(b.map((v, i) => a[i] + (v - a[i]) * e)); out.set(r.updateBones(), k * 1536); } r.fk(b); r.updateBones(); return out; }
+   // on: these are the first frames of clothes that have just been put on
+   take(r, bones, on) {
      if (r.second) { this.neural = r.second; if (r.second.why && !this.told) { this.told = true; this.second = null; this.cfg.solver = 'own'; console.warn('NeDO: ' + r.second.why); this.onSolver?.(r.second.why); } }
      // While a slider is moved, the hairdresser is often one style ahead of the picture. Guides of another style would pull these strands all over the place
      if (r.hair && this.strands?.g.made === r.made) this.strands.take(r.hair); if (!r.long && !r.second) { this.ms += (r.ms - this.ms) * .1; if (this.w && (this.eased ? this.ms < 12 : this.ms > 26)) { this.eased = !this.eased; this.set({ steps: this.eased ? 7 : 10 }); } } // a slow or busy processor gets fewer, longer steps
@@ -147,7 +154,7 @@ index 8cf05b2..0babb14 100644
  }
  export { PIECES };
 diff --git a/js/cloth/engine.js b/js/cloth/engine.js
-index f96f3f1..7ef0ed7 100644
+index f96f3f1..c7f7a04 100644
 --- a/js/cloth/engine.js
 +++ b/js/cloth/engine.js
 @@ -21,7 +21,7 @@ export class ClothEngine {
@@ -159,17 +166,21 @@ index f96f3f1..7ef0ed7 100644
    tape() { return this.M ||= measure({ ...this.who.mesh, J: n => this.who.joints[n] }); }
    // --- tailoring. spec: { slot, id, cut, moves, fabric, parts: { sleeve: fabric, ... }, covered: something is worn over it }
    // the flat pieces: drafted for this body, then with every change by hand. over: how thick the clothes are that it goes over
-@@ -152,8 +152,8 @@ export class ClothEngine {
+@@ -152,11 +152,11 @@ export class ClothEngine {
    }
    // one frame. o: { dt, bones, rest, x, y, z, yaw, tools }
    step(o) {
 -    const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
 -    if (jump) { x.body_fresh(); if (o.ramp && (W.length || this.hair.n)) { this.settle(o, c, s); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; this.newborn = false; return this.send(o, c, s, t0, this.hair.step(dt, T)); } }
-+    this.hair.lift = o.lift || 0; const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
++    this.hair.lift = o.lift || 0; if (o.comb && this.hair.n) this.hair.first = true; const x = this.x, t0 = now(), W = this.worn, c = Math.cos(o.yaw), s = Math.sin(o.yaw), cfg = this.cfg, dt = clamp(o.dt, 1 / 240, 1 / 25), L = this.last; if (o.rest) this.f32(x.body_ptr(0), this.topo.n * 4).set(o.rest); const jump = !!o.ramp || !L || hypot(o.x - L.x, o.z - L.z) > 45 || this.newborn, walk = f => { const a = Math.atan2(Math.sin(o.yaw - L.yaw), Math.cos(o.yaw - L.yaw)) * f; return [L.x, L.z, Math.cos(a), Math.sin(a), (o.x - L.x) * f, (o.y - L.y) * f, (o.z - L.z) * f]; }; let T = jump && L ? walk(1) : null; this.now = o;
 +    if (jump) { x.body_fresh(); if (o.ramp && (W.length || this.hair.n)) { this.settle(o, c, s); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; this.newborn = false; this.hair.lift = 0; return this.send(o, c, s, t0, this.hair.step(dt, null)); } }
      if (!jump && o.path && W.length && cfg.on) { T = walk(1); this.along(o, c, s, dt, T); this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; const t1 = now(), hair = this.hair.step(dt, T); this.hairMs = now() - t1; return this.send(o, c, s, t0, hair); }
      this.pose(null, o.bones, c, s, o.x, o.y, o.z); this.time += dt;
-     if (!jump) { T = walk(.8); x.body_carry(...T); for (const G of W) x.cloth_carry(G.k, ...T); }
+-    if (!jump) { T = walk(.8); x.body_carry(...T); for (const G of W) x.cloth_carry(G.k, ...T); }
++    if (!jump) { T = walk(o.whole ? 1 : .8); x.body_carry(...T); for (const G of W) x.cloth_carry(G.k, ...T); }
+     const v = x.body_speed(), slices = jump ? 1 : clamp(max(Math.ceil(v / 2.5), Math.ceil(dt * 60 - .3)), 1, 5);   // a slow page gets longer frames, never longer steps
+     // sleep: whoever stands still for a second or more. What cannot decide between two places stops trying
+     this.stir += (min(1, max(0, v / dt / 60 - .2) / 1.3) - this.stir) * min(1, dt * 7); { const t = o.tools || {}, busy = this.stir > .03 || this.newborn || cfg.wind.some(w => w) || Object.values(t).some(q => q?.grab?.length || q?.pins?.length); this.idle = busy ? 0 : this.idle + dt; this.sleep = clamp((this.idle - 1) / 2, 0, 1) * 9; } const rest = () => { this.newborn = false; this.last = { x: o.x, y: o.y, z: o.z, yaw: o.yaw }; const t1 = now(), hair = this.hair.step(dt, T); this.hairMs = now() - t1; return this.send(o, c, s, t0, hair); };
 @@ -170,7 +170,7 @@ export class ClothEngine {
    // a long way in one frame: the poses in between, one after the other
    along(o, c, s, dt, T) { const x = this.x, n = o.path.length / 1536, e = dt / n; for (let r = 0; r < n; r++) { this.pose(null, o.path.subarray(r * 1536, r * 1536 + 1536), c, s, o.x, o.y, o.z); this.time += e; if (!r) x.body_carry(...T); for (const G of this.worn) { if (!r) x.cloth_carry(G.k, ...T); x.cloth_goal(G.k); x.cloth_begin(G.k); if (!r) this.pull(G.k, o.tools?.[G.spec.slot], dt); this.move(G, { dt: max(e, 1 / 240), steps: 5, slices: 1, damp: 4, floor: (o.floor ?? -900) + .4 }); x.cloth_wear(G.k); } } }
@@ -251,7 +262,7 @@ index 83ddb24..69cb05b 100644
      const f = this.d < 200 ? 46 : 112; const p = this.d < 200 ? this.cur : { x: this.h.motion.pos.x, y: 88, z: this.h.motion.pos.z }; this.st.focus(Math.round(p.x), Math.round(p.y), Math.round(p.z), f);
    }
 diff --git a/js/gfx.js b/js/gfx.js
-index 6b6ad49..dc7521a 100644
+index 6b6ad49..82c9c48 100644
 --- a/js/gfx.js
 +++ b/js/gfx.js
 @@ -68,7 +68,7 @@ const areaShadow = (stage, name, look, soft) => Fn(({ depthTexture, shadowCoord
@@ -310,7 +321,7 @@ index 6b6ad49..dc7521a 100644
    }
    // keep the shadow frustum tight around the subject
    focus(x, y, z, half) {
-@@ -141,16 +144,16 @@ export class Stage {
+@@ -141,33 +144,34 @@ export class Stage {
      for (const l of [this.key, this.rim]) { const d = l === this.key ? this.uKeyD.value : this.uRimD.value; l.target.position.set(x, y, z); l.position.copy(d).multiplyScalar(420).add(l.target.position); const c = l.shadow.camera; if (c.right !== half) { c.left = c.bottom = -half; c.right = c.top = half; c.updateProjectionMatrix(); } }
    }
    post() {
@@ -324,23 +335,38 @@ index 6b6ad49..dc7521a 100644
 +    sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) })); { const M = sp.getMRT(); for (const k of ['skin', 'alb']) M.setBlendMode(k, new THREE.BlendMode(THREE.MaterialBlending)); } // Seventh Moon: what one can see through adds to these layers in place of wiping them out. Not to cover: it has no alpha, and WebGPU refuses that
      const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
 -    const covered = q => max(tO.sample(q).a, tC.sample(q).r);
-+    const covered = q => max(tO.sample(q).a, tC.sample(q).r).min(1); // light that is added on top adds to the alpha as well
++    const at0 = (t, q) => t.sample(q).level(0), covered = q => max(at0(tO, q).a, at0(tC, q).r).min(1); // light that is added on top adds to the alpha as well
      // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
 -    this.jitK = uniform(.9); const K = 9, E = 1.7, X = .62, wd = [.165, .092, .06];
 +    this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];
      const blur = (src, dir, first) => Fn(() => {
-       const c = src.sample(screenUV).toVar(), a = tA.sample(screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
+-      const c = src.sample(screenUV).toVar(), a = tA.sample(screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
++      const c = at0(src, screenUV).toVar(), a = at0(tA, screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
        const z = (first ? c.a.div(cov(screenUV)) : c.a).toVar(), sum = (first ? c.rgb.div(k) : c.rgb).toVar(), w = vec3(1).toVar();
-@@ -167,7 +170,7 @@ export class Stage {
+       const jit = T.interleavedGradientNoise(T.screenCoordinate.xy.add(first ? 0 : 31)).sub(.5).toVar();
+       const st = dir.mul(proj.div(z.max(1)).mul(this.sss).mul(this.sssOn)).toVar();
+-      for (let i = 1; i <= K; i++) for (const s of [-1, 1]) {
+-        const m = X * (i / K) ** E, t = m * s, q = screenUV.add(st.mul(float(t).add(jit.mul(this.jitK).mul(1 * (m - X * ((i - 1) / K) ** E))))), o = src.sample(q).toVar(), oa = tA.sample(q).a.toVar(), ok = oa.max(.02), oz = first ? o.a.div(cov(q)) : o.a;
++      // Seventh Moon: only where there is skin. It is a small part of the picture, and this is the dearest thing in it
++      T.If(a.greaterThan(.004), () => { for (let i = 1; i <= K; i++) for (const s of [-1, 1]) {
++        const m = X * (i / K) ** E, t = m * s, q = screenUV.add(st.mul(float(t).add(jit.mul(this.jitK).mul(1 * (m - X * ((i - 1) / K) ** E))))), o = at0(src, q).toVar(), oa = at0(tA, q).a.toVar(), ok = oa.max(.02), oz = first ? o.a.div(cov(q)) : o.a;
+         const dd = (m - X * ((i - 1) / K) ** E) / (X * (1 / K) ** E);          // sample spacing relative to the first ring
+         const g = vec3(...wd.map(v => (.72 * Math.exp(-t * t / (2 * v * v)) + .28 * Math.exp(-t * t / (2 * (v * .33) ** 2))) * dd)).mul(oa).mul(exp(abs(oz.sub(z)).mul(-1.6)));
+         sum.addAssign((first ? o.rgb.div(ok) : o.rgb).mul(g)); w.addAssign(g);
+-      }
++      } });
+       return vec4(sum.div(w).mul(T.step(.004, a)), z);
+     })();
      const half = { type: THREE.HalfFloatType }, h = T.rtt(blur(tS, vec2(float(1).div(asp), 0), true), null, null, half), v = T.rtt(blur(h, vec2(0, 1), false), null, null, half);
      // contact shade: how much of the space right in front of a surface is taken (scalable ambient obscurance), at half the resolution
-     const zAt = q => { const o = covered(q).toVar(); return tS.sample(q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
+-    const zAt = q => { const o = covered(q).toVar(); return tS.sample(q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
 -    this.shadeK = uniform(1); const AN = 11;
-+    this.shadeK = uniform(1); const AN = fast ? 6 : 11;
++    const zAt = q => { const o = covered(q).toVar(); return at0(tS, q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
++    this.shadeK = uniform(1); this.pain = uniform(0); const AN = fast ? 6 : 11;
      const ao = Fn(() => {
        const q = screenUV, z = zAt(q).toVar(), P = eye(q, z).toVar(), px = vec2(1).div(T.screenSize), dx = vec2(px.x, 0), dy = vec2(0, px.y), side = d => { const a = eye(q.add(d), zAt(q.add(d))).sub(P).toVar(), b = P.sub(eye(q.sub(d), zAt(q.sub(d)))).toVar(); return T.select(a.z.abs().lessThan(b.z.abs()), a, b); };
        const n = normalize(cross(side(dx), side(dy).negate())).toVar(), turn = T.interleavedGradientNoise(T.screenCoordinate.xy).mul(6.2832).toVar(), rad = this.reach.mul(proj).div(z).toVar(), sum = float(0).toVar();
-@@ -177,6 +180,8 @@ export class Stage {
+@@ -177,6 +181,8 @@ export class Stage {
      const aoT = T.rtt(ao, null, null, half); aoT._resolutionScale = .5;
      const calm = Fn(() => { const q = screenUV, c = aoT.sample(q).toVar(), px = vec2(1).div(T.screenSize), s = c.x.toVar(), w = float(1).toVar(); for (let x = -2; x <= 1; x++) for (let y = -2; y <= 1; y++) { const o = aoT.sample(q.add(vec2(x + .5, y + .5).mul(px))).toVar(), g = exp(abs(o.y.sub(c.y)).mul(-1.1)); s.addAssign(o.x.mul(g)); w.addAssign(g); } return vec4(s.div(w), c.y, 0, 1); })();
      const aoB = T.rtt(calm, null, null, half); aoB._resolutionScale = .5;
@@ -349,12 +375,13 @@ index 6b6ad49..dc7521a 100644
      const out = Fn(() => {
        const al = tA.sample(screenUV).toVar(), o = tO.sample(screenUV).toVar(), a = covered(screenUV).toVar(), k = a.max(.004), c = open(o.rgb.div(k)).add(v.sample(screenUV).rgb.mul(al.rgb).div(k)).toVar();
        // where skin shades skin, the shade is warm: light goes round inside before it comes back
-@@ -184,9 +189,30 @@ export class Stage {
+@@ -184,9 +190,31 @@ export class Stage {
        // hair over it. Along the outline of the skin a pixel is only partly skin; what shines through there is the hair behind it, not the page
        const hair = this.hair.node, h = hair.sample(screenUV).toVar(), px = vec2(1.5).div(T.screenSize), u = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => hair.sample(screenUV.add(vec2(x, y).mul(px)))).reduce((p, q) => p.add(q)).toVar(), uk = u.a.mul(.5).min(1).toVar(), under = u.rgb.div(u.a.max(.01)).mul(this.exposure).mul(uk), rest = a.oneMinus();
        const all = h.a.add(h.a.oneMinus().mul(a.add(rest.mul(uk)))).toVar(); c.assign(h.rgb.mul(this.exposure).add(h.a.oneMinus().mul(c.mul(a).add(under.mul(rest)))).div(all.max(.004)));
 -      return vec4(mix(this.page, film(c), all), 1);
-+      return vec4(mix(sky(), film(c), all), 1);
++      // Seventh Moon: pain and low health redden the edge. Done here and not by the page: a browser paints a see-through sheet over the whole screen anew for every change
++      const red = smoothstep(.36, .86, vec2(screenUV.x.sub(.5), screenUV.y.sub(.5)).length()).mul(this.pain); return vec4(mix(mix(sky(), film(c), all), vec3(.20, .010, .005), red.mul(.8)), 1);
      })();
 -    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = out;
 +    this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = fast ? this.smooth(out) : out;
@@ -396,7 +423,7 @@ index 364fa65..a9181fb 100644
    }
  }
 diff --git a/js/hair/fibre.js b/js/hair/fibre.js
-index aa7f477..a3b3d28 100644
+index aa7f477..a045a6b 100644
 --- a/js/hair/fibre.js
 +++ b/js/hair/fibre.js
 @@ -15,7 +15,7 @@ const add = m => { m.transparent = true; m.blending = THREE.CustomBlending; m.bl
@@ -408,17 +435,21 @@ index aa7f477..a3b3d28 100644
      this.mrt = T.mrt(Object.fromEntries(names.map(n => [n, vec4(0)]))); for (const n of names) this.mrt.setBlendMode(n, one).setClearColor(n, 0, 0);
      this.solid = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); this.solid.colorWrite = false; this.size = new THREE.Vector2();
      // the four sheets as one: colour times cover, and cover. In the last one what lies further in counts less, so it needs a second number for its cover; there red
-@@ -25,7 +25,7 @@ export class HairLayer {
+@@ -25,10 +25,10 @@ export class HairLayer {
    tint(c) { this.tone.value = Math.min(4, Math.max(.2, (Math.max(c.g, .002) / Math.sqrt(Math.max(c.r, .002) * Math.max(c.b, .002))) ** .85)); }
    // far: distance to the head. Shadows on hair come from the lamps' maps, which exist once the scene has been drawn
    draw() {
 -    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const w = this.size.x, h = this.size.y; this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
-+    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
++    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? this.stage.behind?.visible ? .5 : .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
      const mask = c.layers.mask, keep = [r.getRenderTarget(), r.getMRT(), r.autoClear, r.transparent]; r.autoClear = true;
      c.layers.set(LAYER.front); r.setMRT(null); r.setRenderTarget(this.front); r.render(scene, c); c.layers.set(LAYER.next); r.setRenderTarget(this.next); r.render(scene, c);
-     c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null;
+-    c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null;
++    const far = this.stage.behind, seen = far?.visible; if (seen) far.visible = false; c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null; if (seen) far.visible = true;
+     c.layers.set(LAYER.hair); r.transparent = true; r.autoClear = false; r.render(scene, c);
+     c.layers.mask = mask; r.setRenderTarget(keep[0]); r.setMRT(keep[1]); r.autoClear = keep[2]; r.transparent = keep[3];
+   }
 diff --git a/js/hair/strands.js b/js/hair/strands.js
-index 70d0b84..0997258 100644
+index 70d0b84..ee7be5d 100644
 --- a/js/hair/strands.js
 +++ b/js/hair/strands.js
 @@ -8,37 +8,39 @@ export const dataTex = (a, w, h, type) => { const t = new THREE.DataTexture(a, w
@@ -440,7 +471,7 @@ index 70d0b84..0997258 100644
 -    this.hairs = make(geo, fibreMaterial(stage, u, V('hair')), LAYER.hair);
 -    const few = share(strip(new THREE.InstancedBufferGeometry(), seg)); few.instanceCount = Math.ceil(n * .4); this.edge = make(few, frontMaterial(stage, u, V('front')), LAYER.front); this.next = make(few, frontMaterial(stage, u, V('front'), true), LAYER.next);
 +    this.hairs = make(geo, kit.mats.hair ||= fibreMaterial(stage, u, V('hair')), LAYER.hair);
-+    const few = share(strip(new THREE.InstancedBufferGeometry(), seg)); few.instanceCount = Math.ceil(n * .4); this.edge = make(few, kit.mats.front ||= frontMaterial(stage, u, V('front')), LAYER.front); this.next = make(few, kit.mats.next ||= frontMaterial(stage, u, V('front'), true), LAYER.next);
++    const few = share(strip(new THREE.InstancedBufferGeometry(), seg)); few.instanceCount = this.most = Math.ceil(n * .4); this.few = few; this.edge = make(few, kit.mats.front ||= frontMaterial(stage, u, V('front')), LAYER.front); this.next = make(few, kit.mats.next ||= frontMaterial(stage, u, V('front'), true), LAYER.next);
      this.mesh = new THREE.Group(); this.mesh.add(this.hairs, this.edge, this.next);
      // a few points all over the hair tell how much room it takes, from the roots on: tied up, a hair leaves the nape and ends at the crown
      this.probe = []; for (let i = 0; i < 260; i++) { const s = Math.floor((i + .5) / 260 * n); for (const f of [0, .35, .7, 1]) this.probe.push([s, Math.round(f * seg)]); }
@@ -473,11 +504,13 @@ index 70d0b84..0997258 100644
    }
    // d: how far the physics has moved the guides
    take(d) { if (d) this.sim.set(d.length === this.sim.length ? d : d.subarray(0, this.sim.length)); const { move, sim, g, edits: E } = this, B = g.baked, K = g.GK; if (!E) { move.set(sim); for (let i = 3; i < move.length; i += 4) move[i] = 1; } else for (let i = 0, m = g.guides * K; i < m; i++) { const o = i * 4, q = i * 3; for (let c = 0; c < 3; c++) move[o + c] = sim[o + c] + E.d[q + c] - (B ? B[q + c] : 0); move[o + 3] = i % K ? 1 : E.l[i / K] / (g.left ? g.left[i / K] : 1); } this.guides.needsUpdate = true; }
-@@ -51,5 +53,5 @@ export class Strands {
+@@ -50,6 +52,6 @@ export class Strands {
+     for (let c = 0; c < 3; c++) { lo[c] -= 2.4; hi[c] += 2.4; if (room) { room[0][c] = lo[c] < room[0][c] ? lo[c] : room[0][c] + (lo[c] - room[0][c]) * .02; room[1][c] = hi[c] > room[1][c] ? hi[c] : room[1][c] + (hi[c] - room[1][c]) * .02; } } return this.room ||= [lo, hi];
    }
    // headM: head joint in the body's frame; far: distance to the camera. Fewer, wider strands when the person is small in the picture
-   frame(headM, far) { this.head.value.copy(headM); this.hairs.geometry = far < 130 ? this.fine : this.geo; const f = Math.min(1, Math.max(.22, 150 / Math.max(1, far))); this.geo.instanceCount = this.fine.instanceCount = Math.max(1, Math.round(this.n * f)); this.fat.value = 1 / Math.sqrt(f); this.thick.value = 1 / f; }
+-  frame(headM, far) { this.head.value.copy(headM); this.hairs.geometry = far < 130 ? this.fine : this.geo; const f = Math.min(1, Math.max(.22, 150 / Math.max(1, far))); this.geo.instanceCount = this.fine.instanceCount = Math.max(1, Math.round(this.n * f)); this.fat.value = 1 / Math.sqrt(f); this.thick.value = 1 / f; }
 -  dispose() { for (const m of this.mesh.children) { m.geometry.dispose(); m.material.dispose(); } this.geo.dispose(); this.fine.dispose(); this.pos.dispose(); this.open.dispose(); this.guides.dispose(); this.dye.dispose(); }
++  frame(headM, far) { this.head.value.copy(headM); this.hairs.geometry = far < 130 ? this.fine : this.geo; const f = Math.min(1, Math.max(this.least ?? .22, (this.least ? 90 : 150) / Math.max(1, far))); this.geo.instanceCount = this.fine.instanceCount = Math.max(1, Math.round(this.n * f)); this.few.instanceCount = Math.max(1, Math.round(this.most * (far < 200 ? 1 : Math.min(1, f * 1.5)))); this.fat.value = 1 / Math.sqrt(f); this.thick.value = 1 / f; }
 +  dispose() { for (const m of this.mesh.children) m.geometry.dispose(); this.geo.dispose(); this.fine.dispose(); this.pos.dispose(); this.open.dispose(); this.guides.dispose(); this.dye.dispose(); }
  }
 diff --git a/js/hair/volume.js b/js/hair/volume.js
@@ -521,7 +554,7 @@ index 0000000..2d2a100
 +[{"id":"dayang","name":"Dayang","meas":{},"bodym":{"weight":-0.35,"arms":-1.0,"shoulders":-0.5,"waist":-1.0,"hips":-0.3,"thigh":-0.2},"r":{"v":1,"name":"Dayang","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.35,"22":-0.3,"24":0.5},"scale":{"height":170,"legs":0.5,"shoulders":-0.5},"face":{"lean":0.9,"hollow":0.35,"cheek":0.45,"chinSlim":0.8,"eyeSize":0.5,"eyeTall":-0.05,"eyeTilt":0.45,"noseSlim":0.7,"noseTip":0.35,"noseBridge":0.3,"lipUpper":0.45,"lipLower":0.5,"smile":0.45,"browHigh":-0.35,"browFierce":0.18},"figure":{"waist":0.85,"hips":0,"bust":0.4,"legs":-0.5,"arms":-0.9,"slope":0.7},"skin":{"relief":1.0,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.6,"stubble":0,"tone":2.0},"eyes":{"color":"#3d2412","inner":"#5a3518","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.2,"gloss":0.4,"lashes":1.45,"brows":1.25,"style":"long","length":1.25,"volume":0.95},"moon":{"muscle":0.35,"cut":0.45},"makeup":{"base":0.35,"blush":0.3,"mascara":0.7,"liner":0.45,"wing":0.4,"lip":0.45,"lipColor":"#9c4a44","shadow":0.25,"shadowColor":"#8c5a42","shadowDeep":"#4a2c22"},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"hiraya","name":"Hiraya","meas":{},"bodym":{"weight":-0.35,"arms":-1.0,"shoulders":-0.5,"waist":-1.0,"hips":-0.3,"thigh":-0.2},"r":{"v":1,"name":"Hiraya","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.35,"21":-0.5,"25":-0.6},"scale":{"height":166,"legs":0.35,"shoulders":-0.55},"face":{"lean":0.6,"hollow":0.05,"cheek":0.2,"chinSlim":0.95,"eyeSize":0.75,"eyeTall":0.08,"eyeTilt":0.2,"noseSlim":0.7,"noseTip":0.7,"noseBridge":0.3,"lipUpper":0.45,"lipLower":0.5,"smile":0.45,"browHigh":-0.1,"browFierce":0.18},"figure":{"waist":0.85,"hips":0,"bust":0.4,"legs":-0.5,"arms":-0.9,"slope":0.7},"skin":{"relief":1.0,"freckles":0.5,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.6,"stubble":0,"tone":1.15},"eyes":{"color":"#7a4a1c","inner":"#9a6a2c","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#3a2014","front":0.35,"gloss":0.4,"lashes":1.45,"brows":1.25,"style":"waves","length":1.1},"moon":{"muscle":0.2,"cut":0.25},"makeup":{"base":0.2,"blush":0.4,"mascara":0.6,"lip":0.3,"lipColor":"#b5685e"},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"urduja","name":"Urduja","meas":{},"bodym":{"weight":-0.35,"arms":-0.4,"shoulders":0.3,"waist":-1.0,"hips":-0.3,"thigh":-0.2},"r":{"v":1,"name":"Urduja","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.0,"23":0.5},"scale":{"height":176,"legs":0.5,"shoulders":-0.2},"face":{"lean":0.9,"hollow":0.8,"cheek":0.9,"chinSlim":0.5,"eyeSize":0.5,"eyeTall":-0.2,"eyeTilt":0.9,"noseSlim":0.7,"noseTip":0.35,"noseBridge":0.8,"lipUpper":0.7,"lipLower":0.8,"smile":0.45,"browHigh":-0.35,"browFierce":0.6,"jaw":0.5},"figure":{"waist":0.7,"hips":0.1,"bust":0.2,"legs":-0.2,"arms":-0.5,"slope":0.3},"skin":{"relief":1.0,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.6,"stubble":0,"tone":3.3},"eyes":{"color":"#24140b","inner":"#3a2010","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.45,"brows":1.25,"style":"pony","tie":0.85,"length":1.3},"moon":{"muscle":0.75,"cut":0.9,"tattoo":3},"makeup":{"base":0.3,"contour":0.35,"mascara":0.7,"liner":0.7,"wing":0.85,"kohl":0.4,"lip":0.5,"lipColor":"#7a332e"},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"alunsina","name":"Alunsina","meas":{},"bodym":{"weight":-0.35,"arms":-1.0,"shoulders":-0.5,"waist":-1.0,"hips":-0.3,"thigh":-0.2},"r":{"v":1,"name":"Alunsina","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.35,"24":0.8,"26":0.5},"scale":{"height":172,"legs":0.55,"shoulders":-0.5},"face":{"lean":1.1,"hollow":0.35,"cheek":0.45,"chinSlim":1.1,"eyeSize":0.5,"eyeTall":-0.05,"eyeTilt":0.7,"noseSlim":0.7,"noseTip":0.35,"noseBridge":0.3,"lipUpper":0.8,"lipLower":0.7,"smile":0.45,"browHigh":-0.15,"browFierce":0.18,"mouthWide":-0.3},"figure":{"waist":0.85,"hips":0,"bust":0.4,"legs":-0.5,"arms":-0.9,"slope":0.7},"skin":{"relief":1.0,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.8,"lips":0.6,"stubble":0,"tone":0.75},"eyes":{"color":"#69767a","inner":"#86807a","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#b9b3a6","front":0.4,"gloss":0.4,"lashes":1.45,"brows":1.1,"style":"long","length":1.4},"moon":{"muscle":0.25,"cut":0.3},"makeup":{"base":0.4,"mascara":0.7,"liner":0.4,"wing":0.6,"shadow":0.45,"shadowColor":"#5f7fa0","shadowDeep":"#28405a","shimmer":0.5,"lip":0.35,"lipColor":"#a65a5e"},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"tala","name":"Tala","meas":{},"bodym":{"weight":-0.35,"arms":-1.0,"shoulders":-0.5,"waist":-1.0,"hips":0.1,"thigh":-0.2},"r":{"v":1,"name":"Tala","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.35,"21":0.4,"28":0.6},"scale":{"height":162,"legs":0.25,"shoulders":-0.5},"face":{"lean":0.5,"hollow":0,"cheek":0.3,"chinSlim":0.8,"eyeSize":0.6,"eyeTall":-0.05,"eyeTilt":0.45,"noseSlim":0.3,"noseTip":0.5,"noseBridge":0.3,"lipUpper":0.45,"lipLower":0.7,"smile":0.7,"browHigh":-0.35,"browFierce":0.18,"mouthWide":0.35},"figure":{"waist":0.7,"hips":0.3,"bust":0.6,"legs":-0.5,"arms":-0.9,"slope":0.7},"skin":{"relief":1.0,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.6,"stubble":0,"tone":2.7},"eyes":{"color":"#3d2412","inner":"#5a3518","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.1,"gloss":0.4,"lashes":1.45,"brows":1.25,"style":"bob","length":0.9},"moon":{"muscle":0.4,"cut":0.4},"makeup":{"blush":0.3,"mascara":0.5,"lip":0.3,"lipColor":"#a4544a"},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"mayari","name":"Mayari","meas":{},"bodym":{"weight":-0.35,"arms":-1.0,"shoulders":-0.5,"waist":-1.0,"hips":-0.3,"thigh":-0.2},"r":{"v":1,"name":"Mayari","sex":"f","coef":{"0":-0.85,"1":1.25,"20":-1.2,"29":-0.6},"scale":{"height":174,"legs":0.5,"shoulders":-0.4},"face":{"lean":0.9,"hollow":0.55,"cheek":0.7,"chinSlim":0.8,"eyeSize":0.5,"eyeTall":-0.2,"eyeTilt":0.6,"noseSlim":0.7,"noseTip":0.35,"noseBridge":0.6,"lipUpper":0.45,"lipLower":0.5,"smile":0.45,"browHigh":-0.35,"browFierce":0.35},"figure":{"waist":0.85,"hips":0,"bust":0.4,"legs":-0.5,"arms":-0.9,"slope":0.7},"skin":{"relief":1.0,"freckles":0.05,"moles":0.35,"oil":1.35,"redness":0.9,"lips":0.6,"stubble":0,"tone":4.6},"eyes":{"color":"#7a4a1c","inner":"#9a6a2c","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.45,"brows":1.25,"style":"coils","length":1.1,"volume":1.1},"moon":{"muscle":0.55,"cut":0.7,"tattoo":2},"makeup":{"base":0.2,"mascara":0.6,"shadow":0.35,"shadowColor":"#b5683a","shadowDeep":"#5a2a18","shimmer":0.7,"lip":0.4,"lipColor":"#7e3b34","gloss":0.5},"clothes":{"top":"sports","bottom":"wide","feet":"bare","tee":"#4a1f1c","jeans":"#1f2a38","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"lapu","name":"Lapu","meas":{},"bodym":{"shoulders":1.2,"chest":0.8,"waist":-1.0,"arms":0.7},"r":{"v":1,"name":"Lapu","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"20":-0.1,"24":-0.6},"scale":{"height":181,"legs":0.2,"shoulders":0.6,"neck":0.45,"hands":0.2},"face":{"lean":0.8,"hollow":0.45,"cheek":0.45,"jaw":0.55,"chinOut":0.5,"eyeSize":0.25,"eyeTall":-0.1,"eyeTilt":0.15,"browFierce":0.5,"browRidge":0.45,"noseSlim":0.45,"noseBridge":0.5,"lipLower":0.2,"smile":0.15},"figure":{"chest":0.3},"skin":{"relief":1.55,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":0.25,"tone":3.0},"eyes":{"color":"#24140b","inner":"#3a2010","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"swept","length":1.15},"moon":{"muscle":0.85,"cut":0.9,"tattoo":1},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"bayani","name":"Bayani","meas":{},"bodym":{"shoulders":0.8,"chest":0.3,"waist":-1.0,"arms":0.7},"r":{"v":1,"name":"Bayani","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"21":-1.1,"22":-0.9,"25":-1.1},"scale":{"height":178,"legs":0.3,"shoulders":0.4,"neck":0.25},"face":{"lean":0.8,"hollow":0.1,"cheek":0.45,"jaw":0.1,"chinOut":0.5,"eyeSize":0.5,"eyeTall":0.15,"eyeTilt":0.15,"browFierce":0.15,"browRidge":0.2,"noseSlim":0.7,"noseBridge":0.5,"lipLower":0.4,"smile":0.35,"chinSlim":0.35,"lipUpper":0.3},"figure":{"chest":0.3},"skin":{"relief":1.55,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":0,"tone":1.9},"eyes":{"color":"#3d2412","inner":"#5a3518","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"curly","length":0.9,"volume":0.9},"moon":{"muscle":0.55,"cut":0.6},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"agila","name":"Agila","meas":{},"bodym":{"shoulders":1.9,"chest":1.5,"waist":-0.7,"arms":1.6,"thigh":0.8},"r":{"v":1,"name":"Agila","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"20":0.5,"23":1.2,"29":1.0},"scale":{"height":188,"legs":0.3,"shoulders":0.8,"neck":0.7,"hands":0.4},"face":{"lean":0.8,"hollow":0.8,"cheek":0.8,"jaw":1.0,"chinOut":0.5,"eyeSize":0.05,"eyeTall":-0.1,"eyeTilt":0.15,"browFierce":0.8,"browRidge":0.9,"noseSlim":0.45,"noseBridge":0.9,"lipLower":0.2,"smile":0.15,"chinLong":0.35},"figure":{"chest":0.3},"skin":{"relief":2.1,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":0.9,"tone":3.9},"eyes":{"color":"#7a4a1c","inner":"#9a6a2c","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"buzz"},"moon":{"muscle":1.15,"cut":1.1,"tattoo":1},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"sulayman","name":"Sulayman","meas":{},"bodym":{"shoulders":1.2,"chest":0.8,"waist":-1.0,"arms":0.7},"r":{"v":1,"name":"Sulayman","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"20":-0.5,"22":1.3,"23":-1.3,"27":0.9},"scale":{"height":184,"legs":0.35,"shoulders":0.5,"neck":0.3},"face":{"lean":1.1,"hollow":0.7,"cheek":0.8,"jaw":0.55,"chinOut":0.5,"eyeSize":0.25,"eyeTall":-0.1,"eyeTilt":0.45,"browFierce":0.6,"browRidge":0.45,"noseSlim":0.45,"noseBridge":0.5,"lipLower":0.2,"smile":0.15,"chinSlim":0.4,"lipUpper":0.35},"figure":{"chest":0.3},"skin":{"relief":1.55,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":0.6,"tone":2.4},"eyes":{"color":"#24140b","inner":"#3a2010","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"bun","tie":0.8},"moon":{"muscle":0.7,"cut":0.85,"tattoo":3},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"balatik","name":"Balatik","meas":{},"bodym":{"shoulders":0.6,"chest":0.2,"waist":-1.0,"arms":0.7},"r":{"v":1,"name":"Balatik","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"21":1.2,"24":1.0,"26":-0.9},"scale":{"height":176,"shoulders":0.3,"neck":0.2},"face":{"lean":0.5,"hollow":0.2,"cheek":0.45,"jaw":0.3,"chinOut":0.5,"eyeSize":0.35,"eyeTall":-0.1,"eyeTilt":0.15,"browFierce":0.5,"browRidge":0.45,"noseSlim":0.1,"noseBridge":0.5,"lipLower":0.2,"smile":0.4,"mouthWide":0.3},"figure":{"chest":0.3},"skin":{"relief":1.55,"freckles":0.35,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":0.15,"tone":1.4},"eyes":{"color":"#56653f","inner":"#7f6f38","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#4a2c1a","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"crop","length":1.1},"moon":{"muscle":0.5,"cut":0.5},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}},{"id":"datu","name":"Datu","meas":{},"bodym":{"shoulders":1.2,"chest":1.2,"waist":-1.0,"arms":0.7},"r":{"v":1,"name":"Datu","sex":"m","coef":{"0":-0.5,"1":-1.15,"2":-0.2,"20":0.2,"24":-1.3,"25":1.1,"30":0.9},"scale":{"height":183,"shoulders":0.7,"neck":0.6,"hands":0.3},"face":{"lean":0.8,"hollow":0.6,"cheek":0.45,"jaw":0.8,"chinOut":0.5,"eyeSize":0.25,"eyeTall":-0.25,"eyeTilt":0.15,"browFierce":0.5,"browRidge":0.8,"noseSlim":0.45,"noseBridge":0.7,"lipLower":0.2,"smile":0.15},"figure":{"chest":0.3},"skin":{"relief":2.6,"freckles":0.05,"moles":0.35,"oil":1.1,"redness":0.9,"lips":0.42,"stubble":1.2,"tone":2.9,"sun":0.7},"eyes":{"color":"#69767a","inner":"#86807a","ring":0.85,"red":0.06,"pupil":0.38},"hair":{"color":"#14100e","front":0.0,"gloss":0.4,"lashes":1.05,"brows":1.45,"style":"swept","grey":0.75,"length":1.0},"moon":{"muscle":0.9,"cut":0.8,"tattoo":2},"makeup":{},"clothes":{"top":"bare","bottom":"wide","feet":"bare","jeans":"#33241c","bottomFabric":"linen"},"light":"moon","asym":0.5}}]
 \ No newline at end of file
 diff --git a/js/human.js b/js/human.js
-index 54f1b4e..7fee0e3 100644
+index 54f1b4e..546e2bc 100644
 --- a/js/human.js
 +++ b/js/human.js
 @@ -1,3 +1,4 @@
@@ -706,6 +739,15 @@ index 54f1b4e..7fee0e3 100644
      this.group.position.set(m.pos.x, m.pos.y, m.pos.z); this.group.rotation.y = m.yaw; this.group.updateMatrixWorld(true); this.refresh(); if (this.actions?.holding) this.actions.hold();
    }
    boneMatrix(j) { const b = this.rig.bones, o = j * 12; return new THREE.Matrix4().set(b[o], b[o + 1], b[o + 2], b[o + 3], b[o + 4], b[o + 5], b[o + 6], b[o + 7], b[o + 8], b[o + 9], b[o + 10], b[o + 11], 0, 0, 0, 1); }
+@@ -208,7 +236,7 @@ export class Human {
+     this.eyes[0].lids(this.pts(D.rimR, H.cur)); this.eyes[1].lids(this.pts(D.rimL, H.cur)); this.group.updateMatrixWorld();
+     for (const w of this.wet) w.update(hm); this.mouth.update(E, hm); { const near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12], hm.elements[13] + 160 * hm.elements[5], hm.elements[14]]))) / lens; this.fh = (this.fh || 0) + 1; if (near < 220 || this.fh % 3 === 1 || !this.live) this.faceHair.update(); this.faceHair.frame(hm); this.stage.hair.ref.value = near; } this.hu.px.value = 2 * Math.tan(this.stage.camera.fov * Math.PI / 360) / this.stage.renderer.domElement.height;
+     this.hair?.frame(hm, (this.near = cam.distanceTo(new THREE.Vector3(...this.motion.toWorld([hm.elements[12] + hm.elements[4] * 165, hm.elements[13] + hm.elements[5] * 165, hm.elements[14] + hm.elements[6] * 165])))) / lens);
+-    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
++    { const on = !!this.hair?.mesh.visible, C = this.stage.cloud; C.on.value = on ? 1 : 0; if (this.hair) this.hair.least = this.distant ? .10 : undefined; if (!(on && this.distant && this.tick % 4)) C.due = on ? [hm, this.group.matrixWorld, this.hair.bounds()] : null; }       // poured when the picture is drawn, not for every step in between
+     for (const e of this.eyes) e.pose(hm, this.gaze.yaw + (this.gaze.verge || 0) * -e.side, this.gaze.pitch, cam);
+   }
+ }
 diff --git a/js/moonface.js b/js/moonface.js
 new file mode 100644
 index 0000000..aab0d57
@@ -763,6 +805,19 @@ index e4b8045..3fbfcdd 100644
    }
    // goes on from this pose, whatever put the body into it
    resume(p) { this.was = p.slice(0, 136); this.shown = p.slice(0, 136); this.ran = this; }
+diff --git a/js/pace.js b/js/pace.js
+index 7925e84..8d96ffd 100644
+--- a/js/pace.js
++++ b/js/pace.js
+@@ -10,7 +10,7 @@ export class Pace {
+     if (!(ms > 0) || ms > 400) { this.skip(); return false; } this.clock += ms / 1000; this.t.push(ms); let sum = 0; for (const v of this.t) sum += v; if (sum < 700) return false;
+     const a = this.t.sort((x, y) => x - y), m = this.mid = a[a.length >> 1]; this.t = []; if (this.hold) { this.hold--; return false; }
+     if (this.capped) { if (Math.abs(m - this.capped) < this.capped * .15) return false; this.capped = 0; }
+-    if (this.down) { const d = this.down; if (m > d.ms * .9) { if (this.scale > this.floor + .01) return this.set(this.floor); this.down = null; this.capped = m; return this.set(d.was); } if (m <= this.slow) this.down = null; }
++    if (this.down) { const d = this.down; if (m > d.ms * .9) { if (this.scale > this.floor + .01) return this.set(this.floor); this.down = null; if (this.stay) return false; this.capped = m; return this.set(d.was); } if (m <= this.slow) this.down = null; }
+     if (this.up) { const u = this.up; this.up = null; if (m > this.slow) { this.wait = this.clock + this.rest; this.rest = Math.min(600, this.rest * 2.5); return this.set(u); } }
+     this.bad = m > this.slow ? this.bad + (m > this.slow * 1.7 ? 2 : 1) : 0; this.good = m < this.fast ? this.good + 1 : 0;
+     if (this.bad > 3 && this.scale > this.floor + .01) { this.down ||= { was: this.scale, ms: m }; return this.set(Math.max(this.floor, this.scale * .72)); }
 diff --git a/js/recipe.js b/js/recipe.js
 index 81efee1..5d787b4 100644
 --- a/js/recipe.js

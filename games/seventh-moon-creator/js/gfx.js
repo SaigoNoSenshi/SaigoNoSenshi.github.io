@@ -151,26 +151,27 @@ export class Stage {
     const squeeze = c => c.div(max(c.r, max(c.g, c.b)).add(1)), open = c => c.div(max(c.r, max(c.g, c.b)).oneMinus().max(.02));
     sp.setMRT(mrt({ output: vec4(squeeze(output.rgb.max(0).min(24)), output.a), skin: vec4(0, 0, 0, positionView.z.negate()), alb: vec4(0), cover: vec4(1) })); { const M = sp.getMRT(); for (const k of ['skin', 'alb']) M.setBlendMode(k, new THREE.BlendMode(THREE.MaterialBlending)); } // Seventh Moon: what one can see through adds to these layers in place of wiping them out. Not to cover: it has no alpha, and WebGPU refuses that
     const tO = sp.getTextureNode('output'), tS = sp.getTextureNode('skin'), tA = sp.getTextureNode('alb'), tC = sp.getTextureNode('cover'); for (const [k, f] of [['alb', THREE.RGBAFormat], ['cover', THREE.RedFormat]]) { const x = sp.getTexture(k); x.type = THREE.UnsignedByteType; x.format = f; }
-    const covered = q => max(tO.sample(q).a, tC.sample(q).r).min(1); // light that is added on top adds to the alpha as well
+    const at0 = (t, q) => t.sample(q).level(0), covered = q => max(at0(tO, q).a, at0(tC, q).r).min(1); // light that is added on top adds to the alpha as well
     // light that enters skin comes out again a little further on: a sum of Gaussians, red travels furthest (cm)
     this.jitK = uniform(.9); const fast = this.opt.fast, K = fast ? 5 : 9, E = 1.7, X = .62, wd = [.165, .092, .06];
     const blur = (src, dir, first) => Fn(() => {
-      const c = src.sample(screenUV).toVar(), a = tA.sample(screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
+      const c = at0(src, screenUV).toVar(), a = at0(tA, screenUV).a.toVar(), k = a.max(.02), cov = o => covered(o).max(.02);
       const z = (first ? c.a.div(cov(screenUV)) : c.a).toVar(), sum = (first ? c.rgb.div(k) : c.rgb).toVar(), w = vec3(1).toVar();
       const jit = T.interleavedGradientNoise(T.screenCoordinate.xy.add(first ? 0 : 31)).sub(.5).toVar();
       const st = dir.mul(proj.div(z.max(1)).mul(this.sss).mul(this.sssOn)).toVar();
-      for (let i = 1; i <= K; i++) for (const s of [-1, 1]) {
-        const m = X * (i / K) ** E, t = m * s, q = screenUV.add(st.mul(float(t).add(jit.mul(this.jitK).mul(1 * (m - X * ((i - 1) / K) ** E))))), o = src.sample(q).toVar(), oa = tA.sample(q).a.toVar(), ok = oa.max(.02), oz = first ? o.a.div(cov(q)) : o.a;
+      // Seventh Moon: only where there is skin. It is a small part of the picture, and this is the dearest thing in it
+      T.If(a.greaterThan(.004), () => { for (let i = 1; i <= K; i++) for (const s of [-1, 1]) {
+        const m = X * (i / K) ** E, t = m * s, q = screenUV.add(st.mul(float(t).add(jit.mul(this.jitK).mul(1 * (m - X * ((i - 1) / K) ** E))))), o = at0(src, q).toVar(), oa = at0(tA, q).a.toVar(), ok = oa.max(.02), oz = first ? o.a.div(cov(q)) : o.a;
         const dd = (m - X * ((i - 1) / K) ** E) / (X * (1 / K) ** E);          // sample spacing relative to the first ring
         const g = vec3(...wd.map(v => (.72 * Math.exp(-t * t / (2 * v * v)) + .28 * Math.exp(-t * t / (2 * (v * .33) ** 2))) * dd)).mul(oa).mul(exp(abs(oz.sub(z)).mul(-1.6)));
         sum.addAssign((first ? o.rgb.div(ok) : o.rgb).mul(g)); w.addAssign(g);
-      }
+      } });
       return vec4(sum.div(w).mul(T.step(.004, a)), z);
     })();
     const half = { type: THREE.HalfFloatType }, h = T.rtt(blur(tS, vec2(float(1).div(asp), 0), true), null, null, half), v = T.rtt(blur(h, vec2(0, 1), false), null, null, half);
     // contact shade: how much of the space right in front of a surface is taken (scalable ambient obscurance), at half the resolution
-    const zAt = q => { const o = covered(q).toVar(); return tS.sample(q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
-    this.shadeK = uniform(1); const AN = fast ? 6 : 11;
+    const zAt = q => { const o = covered(q).toVar(); return at0(tS, q).a.div(o.max(.02)).add(T.step(o, .3).mul(5000)); }, eye = (q, z) => vec3(q.x.mul(2).sub(1).add(shift.x).mul(asp), q.y.oneMinus().mul(2).sub(1).add(shift.y), 0).mul(z).div(proj.mul(2)).add(vec3(0, 0, z.negate())); // shift: the person stands beside the panel, not in the middle of the picture
+    this.shadeK = uniform(1); this.pain = uniform(0); const AN = fast ? 6 : 11;
     const ao = Fn(() => {
       const q = screenUV, z = zAt(q).toVar(), P = eye(q, z).toVar(), px = vec2(1).div(T.screenSize), dx = vec2(px.x, 0), dy = vec2(0, px.y), side = d => { const a = eye(q.add(d), zAt(q.add(d))).sub(P).toVar(), b = P.sub(eye(q.sub(d), zAt(q.sub(d)))).toVar(); return T.select(a.z.abs().lessThan(b.z.abs()), a, b); };
       const n = normalize(cross(side(dx), side(dy).negate())).toVar(), turn = T.interleavedGradientNoise(T.screenCoordinate.xy).mul(6.2832).toVar(), rad = this.reach.mul(proj).div(z).toVar(), sum = float(0).toVar();
@@ -189,7 +190,8 @@ export class Stage {
       // hair over it. Along the outline of the skin a pixel is only partly skin; what shines through there is the hair behind it, not the page
       const hair = this.hair.node, h = hair.sample(screenUV).toVar(), px = vec2(1.5).div(T.screenSize), u = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([x, y]) => hair.sample(screenUV.add(vec2(x, y).mul(px)))).reduce((p, q) => p.add(q)).toVar(), uk = u.a.mul(.5).min(1).toVar(), under = u.rgb.div(u.a.max(.01)).mul(this.exposure).mul(uk), rest = a.oneMinus();
       const all = h.a.add(h.a.oneMinus().mul(a.add(rest.mul(uk)))).toVar(); c.assign(h.rgb.mul(this.exposure).add(h.a.oneMinus().mul(c.mul(a).add(under.mul(rest)))).div(all.max(.004)));
-      return vec4(mix(sky(), film(c), all), 1);
+      // Seventh Moon: pain and low health redden the edge. Done here and not by the page: a browser paints a see-through sheet over the whole screen anew for every change
+      const red = smoothstep(.36, .86, vec2(screenUV.x.sub(.5), screenUV.y.sub(.5)).length()).mul(this.pain); return vec4(mix(mix(sky(), film(c), all), vec3(.20, .010, .005), red.mul(.8)), 1);
     })();
     this.pipe = new THREE.RenderPipeline(r); this.pipe.outputNode = fast ? this.smooth(out) : out;
   }

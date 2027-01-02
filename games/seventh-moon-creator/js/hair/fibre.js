@@ -25,10 +25,10 @@ export class HairLayer {
   tint(c) { this.tone.value = Math.min(4, Math.max(.2, (Math.max(c.g, .002) / Math.sqrt(Math.max(c.r, .002) * Math.max(c.b, .002))) ** .85)); }
   // far: distance to the head. Shadows on hair come from the lamps' maps, which exist once the scene has been drawn
   draw() {
-    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
+    const { renderer: r, scene, camera: c } = this.stage; if (!this.stage.key.shadow.map) return; r.getDrawingBufferSize(this.size); const Q = this.stage.opt.fast ? this.stage.behind?.visible ? .5 : .64 : 1, w = Math.round(this.size.x * Q), h = Math.round(this.size.y * Q); this.sheets.setSize(w, h); for (const t of [this.front, this.next]) t.setSize(Math.max(1, w >> 1), Math.max(1, h >> 1));
     const mask = c.layers.mask, keep = [r.getRenderTarget(), r.getMRT(), r.autoClear, r.transparent]; r.autoClear = true;
     c.layers.set(LAYER.front); r.setMRT(null); r.setRenderTarget(this.front); r.render(scene, c); c.layers.set(LAYER.next); r.setRenderTarget(this.next); r.render(scene, c);
-    c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null;
+    const far = this.stage.behind, seen = far?.visible; if (seen) far.visible = false; c.layers.set(0); scene.overrideMaterial = this.solid; r.transparent = false; r.setMRT(this.mrt); r.setRenderTarget(this.sheets); r.render(scene, c); scene.overrideMaterial = null; if (seen) far.visible = true;
     c.layers.set(LAYER.hair); r.transparent = true; r.autoClear = false; r.render(scene, c);
     c.layers.mask = mask; r.setRenderTarget(keep[0]); r.setMRT(keep[1]); r.autoClear = keep[2]; r.transparent = keep[3];
   }
